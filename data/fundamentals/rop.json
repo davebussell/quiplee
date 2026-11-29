@@ -14,7 +14,7 @@
  "equity": 19881500000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-11-28",
+ "fetched": "2026-11-29",
  "fiftyTwoWeekHigh": 507.24,
  "fiftyTwoWeekLow": 305.96,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 9719700480,
  "totalRevenue": 8434599936,
  "total_debt_bs": 9349300000.0,
- "trailingEps": 25.26,
- "trailingPE": 19.178543,
+ "trailingEps": 25.34,
+ "trailingPE": 19.117996,
  "trailingPegRatio": 1.7627,
  "website": "https://www.ropertech.com"
 }

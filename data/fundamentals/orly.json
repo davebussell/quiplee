@@ -14,7 +14,7 @@
  "equity": -763352000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-11-28",
+ "fetched": "2026-11-29",
  "fiftyTwoWeekHigh": 102.46,
  "fiftyTwoWeekLow": 82.59,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 10296431616,
  "totalRevenue": 18988156928,
  "total_debt_bs": 8491499000.0,
- "trailingEps": 3.26,
- "trailingPE": 29.533743,
+ "trailingEps": 3.25,
+ "trailingPE": 29.624615,
  "trailingPegRatio": 1.7257,
  "website": "https://www.oreillyauto.com"
 }

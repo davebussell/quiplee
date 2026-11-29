@@ -6,7 +6,7 @@
  "currency": "USD",
  "currentRatio": 1.028,
  "debtToEquity": 109.764,
- "dividendYield": 2.4,
+ "dividendYield": 2.38,
  "earningsGrowth": 0.137,
  "ebit": 6189600000.0,
  "ebitda": 6547400192,
@@ -14,7 +14,7 @@
  "equity": 6031200000.0,
  "equity_date": "2026-06-30",
  "exchange": "NMS",
- "fetched": "2026-11-28",
+ "fetched": "2026-11-29",
  "fiftyTwoWeekHigh": 319.92,
  "fiftyTwoWeekLow": 188.16,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 5589300224,
  "totalRevenue": 22262900736,
  "total_debt_bs": 5270800000.0,
- "trailingEps": 11.28,
- "trailingPE": 28.318262,
+ "trailingEps": 11.38,
+ "trailingPE": 28.06942,
  "trailingPegRatio": 2.7776,
  "website": "https://www.adp.com"
 }

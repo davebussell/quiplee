@@ -14,7 +14,7 @@
  "equity": 714054000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-11-28",
+ "fetched": "2026-11-29",
  "fiftyTwoWeekHigh": 157.01,
  "fiftyTwoWeekLow": 68.52,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 925308032,
  "totalRevenue": 808803008,
  "total_debt_bs": 42107000.0,
- "trailingEps": 0.31,
- "trailingPE": 334.25806,
+ "trailingEps": 0.33,
+ "trailingPE": 314.0,
  "trailingPegRatio": null,
  "website": "https://www.latticesemi.com"
 }

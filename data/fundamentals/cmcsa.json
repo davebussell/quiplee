@@ -6,7 +6,7 @@
  "currency": "USD",
  "currentRatio": 0.821,
  "debtToEquity": 94.28,
- "dividendYield": 5.13,
+ "dividendYield": 5.06,
  "earningsGrowth": 0.078,
  "ebit": 30175000000.0,
  "ebitda": 33540999168,
@@ -14,7 +14,7 @@
  "equity": 96903000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-11-28",
+ "fetched": "2026-11-29",
  "fiftyTwoWeekHigh": 32.86,
  "fiftyTwoWeekLow": 20.48,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 87366000640,
  "totalRevenue": 123005001728,
  "total_debt_bs": 98937000000.0,
- "trailingEps": 3.16,
- "trailingPE": 8.253164,
+ "trailingEps": 3.2,
+ "trailingPE": 8.15,
  "trailingPegRatio": 1.37,
  "website": "https://corporate.comcast.com"
 }

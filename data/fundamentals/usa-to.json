@@ -14,7 +14,7 @@
  "equity": 221617000.0,
  "equity_date": "2025-12-31",
  "exchange": "TOR",
- "fetched": "2026-11-28",
+ "fetched": "2026-11-29",
  "fiftyTwoWeekHigh": 14.14,
  "fiftyTwoWeekLow": 2.47,
  "financialCurrency": "USD",
@@ -56,7 +56,7 @@
  "totalDebt": 54958000,
  "totalRevenue": 202399008,
  "total_debt_bs": 55670000.0,
- "trailingEps": -0.2,
+ "trailingEps": -0.21,
  "trailingPE": null,
  "trailingPegRatio": null,
  "website": "https://www.americas-gold.com"

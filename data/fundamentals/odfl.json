@@ -14,9 +14,9 @@
  "equity": 4311057000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-11-28",
+ "fetched": "2026-11-29",
  "fiftyTwoWeekHigh": 252.03,
- "fiftyTwoWeekLow": 134.4,
+ "fiftyTwoWeekLow": 136.0,
  "financialCurrency": "USD",
  "forwardEps": 6.75798,
  "forwardPE": 26.044765,
@@ -56,8 +56,8 @@
  "totalDebt": 19998000,
  "totalRevenue": 5786721792,
  "total_debt_bs": 39995000.0,
- "trailingEps": 5.57,
- "trailingPE": 31.59964,
+ "trailingEps": 5.61,
+ "trailingPE": 31.37433,
  "trailingPegRatio": 2.0794,
  "website": "https://www.odfl.com"
 }
