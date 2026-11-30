@@ -14,7 +14,7 @@
  "equity": 13904000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-11-29",
+ "fetched": "2026-11-30",
  "fiftyTwoWeekHigh": 260.28317,
  "fiftyTwoWeekLow": 196.98,
  "financialCurrency": "USD",
@@ -34,7 +34,7 @@
  "operatingCashflow": 1947000064,
  "operatingMargins": 0.20263,
  "payoutRatio": 0.38869998,
- "pegRatio": 2.06,
+ "pegRatio": 2.08,
  "priceToBook": 3.234611,
  "priceToSalesTrailing12Months": 1.921153,
  "profitMargins": 0.18684,
@@ -56,8 +56,8 @@
  "totalDebt": 17240000512,
  "totalRevenue": 37743001600,
  "total_debt_bs": 35563000000.0,
- "trailingEps": 20.17,
- "trailingPE": 11.327714,
+ "trailingEps": 20.47,
+ "trailingPE": 11.1617,
  "trailingPegRatio": 2.9202,
  "website": "https://www.honeywell.com"
 }

@@ -14,7 +14,7 @@
  "equity": 88051000000.0,
  "equity_date": "2025-10-31",
  "exchange": "TOR",
- "fetched": "2026-11-29",
+ "fetched": "2026-11-30",
  "fiftyTwoWeekHigh": 259.2,
  "fiftyTwoWeekLow": 171.78,
  "financialCurrency": "CAD",
@@ -34,7 +34,7 @@
  "operatingCashflow": -4742000128,
  "operatingMargins": 0.37938,
  "payoutRatio": 0.5444,
- "pegRatio": 6.86,
+ "pegRatio": 6.77,
  "priceToBook": 1.8517151,
  "priceToSalesTrailing12Months": 4.398651,
  "profitMargins": 0.2566,
@@ -56,8 +56,8 @@
  "totalDebt": 338824003584,
  "totalRevenue": 35666001920,
  "total_debt_bs": 280228000000.0,
- "trailingEps": 12.37,
- "trailingPE": 18.245756,
+ "trailingEps": 12.27,
+ "trailingPE": 18.394457,
  "trailingPegRatio": 1.4826,
  "website": "https://www.bmo.com"
 }

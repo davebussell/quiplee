@@ -14,7 +14,7 @@
  "equity": 44366000000.0,
  "equity_date": "2025-12-31",
  "exchange": "TOR",
- "fetched": "2026-11-29",
+ "fetched": "2026-11-30",
  "fiftyTwoWeekHigh": 78.6,
  "fiftyTwoWeekLow": 41.68,
  "financialCurrency": "CAD",
@@ -34,7 +34,7 @@
  "operatingCashflow": 20882999296,
  "operatingMargins": 0.30674,
  "payoutRatio": 0.3637,
- "pegRatio": 0.42,
+ "pegRatio": 0.43,
  "priceToBook": 2.893257,
  "priceToSalesTrailing12Months": 2.8171735,
  "profitMargins": 0.2951,
@@ -56,8 +56,8 @@
  "totalDebt": 19576000512,
  "totalRevenue": 47952998400,
  "total_debt_bs": 16617000000.0,
- "trailingEps": 6.68,
- "trailingPE": 9.937125,
+ "trailingEps": 6.78,
+ "trailingPE": 9.79056,
  "trailingPegRatio": null,
  "website": "https://www.cnrl.com"
 }
