@@ -83,6 +83,50 @@
     var upw = hi.p >= 50 ? 'What helps most: ' : 'Even its best point is weak: ', dnw = lo.p < 50 ? 'What holds it back: ' : 'Its weakest point: ';
     return out + ' ' + upw + friendly(hi.k, hi.v) + '. ' + dnw + friendly(lo.k, lo.v) + '.';
   }
+  // why agreement and Your signal can differ: the same words as factors.vs_words (keep the two in step)
+  function vsWords(k, n, r) {
+    if (!n) return '';
+    var share = Math.round(100 * k / n), w = P.sigWord(r.sig), S = H.s;
+    var others = r.parts.filter(function (p) { return p.k !== 'plays' && p.p != null && !p.stood; });
+    var counts = r.parts.some(function (p) { return p.k === 'plays' && !p.stood; });
+    if (r.s == null) return share + '% of the plays own ' + S + ', but there isn\u2019t enough data for a signal with these weights.';
+    if (!counts) return 'Your weights don\u2019t count the plays, so the ' + share + '% that own ' + S + ' don\u2019t move the ' + w + ' call.';
+    if (!others.length) return 'Your signal rests on the plays alone here, so the two agree: ' + share + '% own it, which reads as ' + w + '.';
+    var lo = others.reduce(function (a, b) { return b.p < a.p ? b : a; }), hi = others.reduce(function (a, b) { return b.p > a.p ? b : a; });
+    if (r.held && ((share >= 60 && r.sig !== 1) || (share <= 40 && r.sig === 1)))
+      return share + '% of the plays own ' + S + '. Your signal is held at ' + w + ' from an earlier call: it scores ' + r.s + ', and a ' + w +
+        ' holds until the score crosses ' + ((P.data() || {}).mid == null ? Math.round((P.weights().buy + P.weights().sell) / 2) : P.data().mid) + '. Meanwhile ' + friendly((r.sig === 1 ? hi : lo).k, (r.sig === 1 ? hi : lo).v) + '.';
+    if (share >= 60 && r.sig !== 1) return 'Most plays own ' + S + ' (' + share + '%), yet Your signal says ' + w + '. The difference: ' + friendly(lo.k, lo.v) + '.';
+    if (share <= 40 && r.sig === 1) return 'Only ' + share + '% of the plays own ' + S + ', yet Your signal says Buy. The difference: ' + friendly(hi.k, hi.v) + '.';
+    if (share <= 40 && r.sig === 0) return 'Only ' + share + '% of the plays own ' + S + ', but Your signal stays at Hold because ' + friendly(hi.k, hi.v) + '.';
+    if (share > 40 && share < 60) return 'The plays are split on ' + S + ' (' + share + '% own it), so the other factors tip it to ' + w + '.';
+    return 'The plays and Your signal point the same way: ' + share + '% own ' + S + ', and the call is ' + w + '.';
+  }
+  var gl = document.querySelector('[data-glance]'), glWhy = document.querySelector('[data-gl-why]');
+  function drawGlance(D, r, c) {
+    if (!gl) return;
+    gl.querySelector('[data-gl-k]').textContent = c.k;
+    gl.querySelector('[data-gl-n]').textContent = c.n;
+    gl.querySelector('[data-gl-pc]').textContent = c.n ? Math.round(100 * c.k / c.n) : 0;
+    var sg = gl.querySelector('[data-gl-sig]');
+    sg.textContent = P.sigWord(r.sig);
+    sg.className = 'sig-txt ' + P.sigClass(r.sig);
+    var best = null, worst = null;
+    D.fams.forEach(function (f, fi) {
+      var k = c.f[fi][0], n = c.f[fi][1];
+      if (!n) return;
+      var v = { r: k / n, nm: f[1], k: k, n: n };
+      if (!best || v.r > best.r) best = v;
+      if (!worst || v.r < worst.r) worst = v;
+    });
+    var fe = gl.querySelector('[data-gl-fam]');
+    if (fe) fe.textContent = best ? 'Most for: ' + best.nm + ' (' + best.k + '/' + best.n + '). Least: ' + worst.nm + ' (' + worst.k + '/' + worst.n + ').' : '';
+    var right = 0, calls = 0;
+    D.plays.forEach(function (p, i) { if (P.on(i)) { var b = H.b[i] || [0, 0]; right += b[0]; calls += b[1]; } });
+    gl.querySelector('[data-gl-rec]').textContent = calls ? Math.round(100 * right / calls) + '%' : '\u2013';
+    gl.querySelector('[data-gl-calls]').textContent = calls.toLocaleString('en-US');
+    if (glWhy) glWhy.textContent = vsWords(c.k, c.n, r);
+  }
   function drawSignal(D) {
     if (!card || !D.x[H.sym]) return;
     var r = P.score(H.sym), W = P.weights();
@@ -111,6 +155,7 @@
     card.querySelector('[data-sig-rows]').innerHTML = r.parts.map(function (p) {
       return '<tr' + (p.stood ? ' class="sig-stood"' : '') + '><td>' + esc(p.n) + (p.stood ? ' <small class="muted">stands down</small>' : '') + '</td><td>' + esc(p.v == null ? '–' : p.v) + '</td><td class="r">' + (p.p == null ? '–' : p.p) + '</td><td class="r">' + p.w + '</td><td class="r">' + (p.add == null ? '–' : p.add) + '</td></tr>';
     }).join('');
+    drawGlance(D, r, P.count(H.sym));
     var pr = card.querySelector('tr[data-sig-f="plays"]');
     if (pr) { var c = P.count(H.sym), v = c.n ? Math.round(100 * c.k / c.n) : null; pr.cells[1].textContent = v == null ? '–' : v + '%'; pr.cells[2].textContent = v == null ? '–' : v; }
   }

@@ -652,6 +652,84 @@ def why(short, s, sig, parts, buy=BUY, sell=SELL):
     return f"{out} {up} {down}"
 
 
+def vs_words(short, k, n, s, sig, parts, buy=BUY, sell=SELL):
+    """Why the plays' agreement and Your signal can say different things (review, Nov 29, 2026): agreement counts the
+    plays alone; the signal weighs them with the reader's other factors. One or two plain sentences.
+    assets/playview.js vsWords() says the same; keep the two in step."""
+    if not n:
+        return ""
+    share = round(100 * k / n)
+    others = [x for x in parts if x.get("k") != "plays" and x["p"] is not None and not x.get("stood")]
+    counts_plays = any(x.get("k") == "plays" and not x.get("stood") for x in parts)
+    word = SIG_WORD.get(sig, "No score")
+    if s is None:
+        return f"{share}% of the plays own {short}, but there isn't enough data for a signal with these weights."
+    if not counts_plays:
+        return f"Your weights don't count the plays, so the {share}% that own {short} don't move the {word} call."
+    if not others:
+        return f"Your signal rests on the plays alone here, so the two agree: {share}% own it, which reads as {word}."
+    fw = lambda x: friendly(x.get("k"), x["v"])
+    lo, hi = min(others, key=lambda x: x["p"]), max(others, key=lambda x: x["p"])
+    plain = 1 if s >= buy else -1 if s <= sell else 0
+    if sig is not None and sig != plain and ((share >= 60 and sig != 1) or (share <= 40 and sig == 1)):
+        return (f"{share}% of the plays own {short}. Your signal is held at {word} from an earlier call: it scores {s}, "
+                f"and a {word} holds until the score crosses {MID}. Meanwhile {fw(hi if sig == 1 else lo)}.")
+    if share >= 60 and sig != 1:
+        return f"Most plays own {short} ({share}%), yet Your signal says {word}. The difference: {fw(lo)}."
+    if share <= 40 and sig == 1:
+        return f"Only {share}% of the plays own {short}, yet Your signal says Buy. The difference: {fw(hi)}."
+    if share <= 40 and sig == 0:
+        return f"Only {share}% of the plays own {short}, but Your signal stays at Hold because {fw(hi)}."
+    if 40 < share < 60:
+        return f"The plays are split on {short} ({share}% own it), so the other factors tip it to {word}."
+    return f"The plays and Your signal point the same way: {share}% own {short}, and the call is {word}."
+
+
+def glance_html(site, t, k, n, s, sig, parts):
+    """At a glance (review, Nov 29, 2026): the plays' agreement beside Your signal, kept visibly apart, with why they
+    differ, which families are for and against, how the plays' calls on this stock have gone, and crash exposure.
+    assets/playview.js redraws the parts that move with the reader's plays and weights."""
+    import html
+    from .plays import FAMILIES
+    e = html.escape
+    fams = []
+    for fk, fname, _ in FAMILIES:
+        ps = [p for p in TIMED if p["family"] == fk]
+        kk, nn = site.consensus(t, ps)
+        if nn:
+            fams.append((kk / nn, fname, kk, nn))
+    fam_txt = ""
+    if fams:
+        best, worst = max(fams, key=lambda x: x[0]), min(fams, key=lambda x: x[0])
+        fam_txt = f"Most for: {best[1]} ({best[2]}/{best[3]}). Least: {worst[1]} ({worst[2]}/{worst[3]})."
+    right = calls = 0
+    for p in TIMED:
+        b = site.r(t["sym"], p["slug"])["batting"]
+        right, calls = right + b["right"], calls + b["n"]
+    rec = f"{round(100 * right / calls)}%" if calls else "–"
+    rk = (site.meta.get(t["sym"]) or {}).get("risk")
+    lvl = rk["level"] if rk else None
+    crash = (f'<a class="glance-i" href="#crash"><span class="glance-k">Crash exposure</span><b class="lvl-{sv.LEVEL_CLASS[lvl]}">{e(lvl)}</b>'
+             f'<span class="glance-n">{rk["score"]} of 10 on the storm test</span></a>') if lvl else ""
+    share = round(100 * k / n) if n else 0
+    return f"""<div class="glance" data-glance>
+<div class="glance-i glance-pl"><span class="glance-k">Strategy agreement</span><b><span data-gl-k>{k}</span> of <span data-gl-n>{n}</span> plays</b><span class="glance-n">own it tonight (<span data-gl-pc>{share}</span>%)</span></div>
+<div class="glance-i"><span class="glance-k">Your signal</span><b class="sig-txt {SIG_CLS[sig]}" data-gl-sig>{SIG_WORD[sig]}</b><span class="glance-n">from the factors you weight</span></div>
+<a class="glance-i" href="#every-play"><span class="glance-k">Families</span><span class="glance-n glance-fam" data-gl-fam>{e(fam_txt)}</span></a>
+<a class="glance-i" href="#every-play"><span class="glance-k">Plays' calls on {e(t["short"])}</span><b data-gl-rec>{rec}</b><span class="glance-n">right since {_grade_year()}, <span data-gl-calls>{calls:,}</span> calls</span></a>
+{crash}
+</div>
+<p class="glance-why"><b>Plays vs Your signal.</b> <span data-gl-why>{e(vs_words(t["short"], k, n, s, sig, parts))}</span></p>"""
+
+
+def _grade_year():
+    try:
+        from .render import GRADE_YEAR
+        return GRADE_YEAR
+    except Exception:
+        return 2005
+
+
 def signal_card(site, t, h):
     """The stock page's Your signal card, drawn with the default weights; assets/playview.js redraws it for the reader's."""
     import html
@@ -670,18 +748,22 @@ def signal_card(site, t, h):
         allrows += (f'<tr data-sig-f="{key}"><td>{e(name)}</td><td>{e(v or "–")}</td><td class="r">{"–" if p is None else p}</td>'
                     f'<td class="small muted">{e(desc)}{(" <b class=sig-src>Source: " + e(src) + ".</b>") if src else ""}</td></tr>')
     pos = 50 if s is None else s
+    glance = glance_html(site, t, k, n, s, sig, parts)
     alert = "" if t.get("index") else (f'<a class="btn sm sig-alert" href="{h("alerts/")}?t={e(t["slug"])}" data-signed-out>Email me when it flips</a>'
                                        f'<a class="btn sm sig-alert" href="{h("me/")}#alerts" data-signed-in hidden>My alerts</a>')
+    follow = "" if t.get("index") else (f'<button type="button" class="btn sm primary sig-follow" data-watch-add="{e(t["sym"])}" '
+                                        f'data-watch-href="{e(h("watchlist/"))}">+ Follow {e(t["short"])}</button>')
     return f"""<section class="card sig-card" id="your-signal">
 <div class="sig-head"><div class="sig-l"><p class="eyebrow">Your signal</p>
 <div class="sig-row"><span class="sig-badge {SIG_CLS[sig]}" data-sig-badge>{SIG_WORD[sig]}</span><span class="sig-score"><b data-sig-score>{"–" if s is None else s}</b><small> / 100</small></span></div></div>
 <div class="sig-scale" aria-hidden="true" data-sig-scale><span class="sig-zone sell" style="width:{SELL}%"></span><span class="sig-zone hold" style="width:{BUY - SELL}%"></span><span class="sig-zone buy" style="width:{100 - BUY}%"></span><i class="sig-dot" style="left:{pos}%"></i></div></div>
+{glance}
 <p class="sig-why" data-sig-why>{e(why(t["short"], s, sig, parts))}</p>
 {state_line}
 <p class="small sig-flip"><span data-sig-flip>{e(flip_words(flip_lines(site, t), t.get("cur", "$"), float(site.R[(t["sym"], "buy-and-hold")]["price"])))}</span> <span class="muted">With the plays and company numbers where they are; each play's own exit price is under Next move.</span></p>
 <div class="sig-acts"><span class="ps-chips"><button type="button" class="ps-chip" data-ps-open="weights" aria-haspopup="dialog"><span class="ps-chip-k">Weights</span><b data-ps-wlabel>Plays + exit rules</b><span class="ps-caret" aria-hidden="true">▾</span></button>
 <button type="button" class="ps-chip" data-ps-open aria-haspopup="dialog"><span class="ps-chip-k">Plays counted</span><b data-ps-label>All {len(TIMED)}</b><span class="ps-caret" aria-hidden="true">▾</span></button></span>
-{alert}</div>
+{follow}{alert}</div>
 <div class="sig-more" data-adv="How the score is worked out"><p class="small sig-tested" data-sig-tested>{e(tested_line(site, parts))}</p>
 <div class="tbl-wrap"><table class="tbl sig-tbl"><thead><tr><th>Factor you weight</th><th>{e(t["short"])}</th><th class="r">Points</th><th class="r">Weight</th><th class="r">Adds</th></tr></thead><tbody data-sig-rows>{rows}</tbody></table></div>
 <p class="small muted sig-note">Your signal is the one call Be The Puck makes on a stock, and you set it: weight the plays, analysts, P/E, growth, debt, trend and more, and move the Buy and Sell lines. Every page follows your choice. <a href="{h("guides/your-plays/")}#your-signal">How the score works</a></p>

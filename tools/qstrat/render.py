@@ -997,7 +997,7 @@ class Site:
         more = [("theory/", "Theory tester", "Test one theory on one stock", "Every play's reason to buy or not, one at a time, with the price that would change its mind."),
                 ("markets/", "Market weather", "All nine crash gauges", "Each one's history back to the 1920s, and where it stood at past market tops."),
                 ("guides/", "Guides", "Which predictions work?", "Every family and every play, graded against buying and holding since 2005."),
-                ("alerts/", "Free email alerts", "Know when a light flips", "An email with the analysis the evening a stock you follow turns Start or Stop.")]
+                ("alerts/", "Free email alerts", "Know when a call flips", "An email with the analysis the evening Your signal on a stock you follow moves between Buy, Hold and Sell.")]
         from .media import WEATHER_IMG
         wx_img = WEATHER_IMG.get((self.macro or {}).get("weather"), "wx-unsettled")
         more_img = {"theory/": "theory-board", "markets/": wx_img, "guides/": "puck-row", "alerts/": "phone-alert"}
@@ -1016,17 +1016,23 @@ class Site:
   <div class="hero-art" aria-hidden="true">{pic(h, "hero-trail", sizes="100vw", cls="hero-art-img", eager=True, decorative=True)}</div>
   <div class="hero-copy">
     {new_html}
-    <p class="eyebrow">Published trading rules, run on real prices every night</p>
+    <p class="eyebrow">What the market's best-known trading strategies are saying</p>
     <h1 class="hero-h1">Don't chase where the stock is. Chase where it's <em>going</em>.</h1>
-    <p class="lede">{len(TIMED)} trading plays from {n_an} named analysts, run after every close on {len(universe())} stocks, funds and coins. Two questions, four steps:</p>
+    <p class="lede">{len(TIMED)} published trading plays from {n_an} named analysts, run after every close on {len(universe())} stocks, funds and coins. One place to see where they agree, where they don't, and what would change their minds. Two questions, four steps:</p>
     <ol class="walk">{walk_html}</ol>
   </div>
   {screen.crash_card(self, depth)}
 </section>
 
+{self.home_key(h)}
+
 {screen.screener(self, depth)}
 
+{self.home_trust(h)}
+
 <section class="more-row" aria-label="More from Be The Puck"><div class="grid grid-4">{more_html}</div></section>
+
+{self.home_follow(h)}
 """
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "Organization", "@id": BASE + "#organization", "name": "Be The Puck", "url": BASE, "logo": BASE + "og-default.png"},
@@ -1035,6 +1041,64 @@ class Site:
         self.add(path, self.shell(path, "Be The Puck · Is the market about to crash? Which stocks do the plays agree on?",
                                   f"Nine crash gauges, then a screener of {len(universe())} stocks, funds and coins: pick buying or selling, where to look and how many of {len(TIMED)} published trading plays from {n_an} analysts must agree.",
                                   body, active="", extra_head=extra, scripts=("assets/plays.js", "assets/screen.js")))
+
+    def home_key(self, h):
+        """How to read it, in plain words, with a live example of the plays and Your signal disagreeing (review, Nov 29, 2026)."""
+        from .factors import score as fx, SIG_WORD, vs_words, held
+        ex, best = "", None
+        for t in universe():
+            if not is_stock(t) or t.get("index") or t.get("unreliable") or t.get("requested"):
+                continue
+            k, n = self.consensus(t)
+            if not n:
+                continue
+            sc, sg, parts = fx(self, t)
+            if sc is None or held(self, t, sc, sg):      # a held call is its own story; show a plain disagreement
+                continue
+            share = k / n
+            # a real disagreement: most plays in but no Buy, or few plays in yet Buy or Hold; the widest gap wins
+            gap = (share - 0.5) if (share >= 0.6 and sg != 1) else (0.5 - share) if (share <= 0.4 and sg in (0, 1)) else None
+            if gap is not None and (best is None or gap + (0.5 if sg == 1 or share >= 0.6 else 0) > best[0]):
+                best = (gap + (0.5 if sg == 1 or share >= 0.6 else 0), t, k, n, sc, sg, parts)
+        if best:
+            _, t, k, n, sc, sg, parts = best
+            ex = (f'<p class="hk-ex"><b>Today\'s example:</b> <a href="{h("stocks/" + t["slug"] + "/")}">{e(t["name"])} ({e(t["short"])})</a>. '
+                  f'Strategy agreement {k} of {n}; Your signal {SIG_WORD[sg]}. {e(vs_words(t["short"], k, n, sc, sg, parts))}</p>')
+        items = [("Trading plays", f"Published buy-and-sell rules from {n_people()} named analysts, each run on every stock after the close. A play either owns a stock tonight or it doesn't."),
+                 ("Strategy agreement", f"How many of the {len(TIMED)} plays own a stock right now. You choose which plays count."),
+                 ("Your signal", "The one call on a stock: Buy, Hold or Sell, scored 0 to 100 from the plays plus other factors you weight, such as trend and distance from the high."),
+                 ("Crash exposure", "How hard a stock has been hit in past market falls, from Low to Very high, using its swings, debt and run-up.")]
+        cells = "".join(f'<div class="card hk-i"><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in items)
+        return (f'<section class="hk" aria-labelledby="hk-h"><div class="sec-head"><h2 class="h2" id="hk-h">How to read it</h2>'
+                f'<p>Agreement and Your signal are two different answers. Agreement counts the plays alone; the signal weighs them with the other factors.</p></div>'
+                f'<div class="hk-grid">{cells}</div>{ex}</section>')
+
+    def home_trust(self, h):
+        """Every play tested against history, with the honest numbers up front (review, Nov 29, 2026)."""
+        sms = [self.strat_summary(p) for p in TIMED]
+        g = sum(m["graded"] for m in sms)
+        if not g:
+            return ""
+        beat = sum(m["beat_cagr"] for m in sms)
+        cut = sum(m["cut_dd"] for m in sms)
+        pc = lambda a, b: f"{round(100 * a / b)}%" if b else "–"
+        tiles = [(f"{g:,}", "play-and-stock tests since 2005"),
+                 (pc(beat, g), "beat buying and holding on yearly return"),
+                 (pc(cut, g), "cut the worst fall versus holding"),
+                 (f"{len(universe())}", "stocks, funds and coins run every night")]
+        th = "".join(f'<div class="card tile"><span class="tile-value">{v}</span><span class="tile-note">{e(n)}</span></div>' for v, n in tiles)
+        return f"""<section class="band" aria-labelledby="tr-h"><div><p class="eyebrow">Tested against history</p>
+<h2 class="h2" id="tr-h">{len(TIMED)} plays, every call graded</h2>
+<p>Each play runs on real prices since 2005, with trading costs, and every call it made is scored. Most plays earn less than simply holding; many lose less in a crash. We publish both, so you can judge each play by the job it does.</p>
+<p class="band-links"><a href="{h('method/')}">How we test</a><a href="{h('guides/')}">Which plays work</a><a href="{h('articles/calls-graded/')}">Your signal, graded weekly</a></p></div>
+<div class="band-stats">{th}</div></section>"""
+
+    def home_follow(self, h):
+        """Follow your stocks and hear when something changes (review, Nov 29, 2026)."""
+        return f"""<section class="band card" aria-labelledby="fl-h"><div><p class="eyebrow">Free account</p>
+<h2 class="h2" id="fl-h">Follow your stocks. Know when something changes.</h2>
+<p>Tap ☆ on any stock to follow it. We email you the evening Your signal on it moves between Buy, Hold and Sell, with the reasons and the price that would flip it back.</p></div>
+<div class="band-acts"><a class="btn primary" href="{h('me/')}" data-signed-out>Create a free account</a><a class="btn primary" href="{h('me/')}" data-signed-in hidden>Your stocks</a><a class="btn" href="{h('alerts/')}">Set up email alerts</a></div></section>"""
 
     def board_html(self, depth, curated=False, top=None):
         """Stocks x play families: how many plays in each family hold each stock.
