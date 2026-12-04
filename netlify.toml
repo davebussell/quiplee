@@ -97,3 +97,14 @@
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
     X-Content-Type-Options = "nosniff"
+
+# Security headers for every page (2026-12-03 portfolio audit: none were sent). Permissions-Policy leaves payment
+# alone because the PayPal buttons may use it. No Content-Security-Policy yet: GA, Clarity, PayPal and the
+# account scripts need an allow-list tested on a deploy preview first.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

@@ -343,7 +343,7 @@
       var iw = W - m.l - m.r, step = iw / cnt, bw = Math.max(1, Math.min(14, step * 0.68));
       var X = function (i) { return m.l + (i - i0 + 0.5) * step; };
       var Y = function (v) { return m.t + ph - (v - lo) / (hi - lo) * ph; };
-      var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': D.label || 'Candlestick chart' }, plot);
+      var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': D.label || 'Candlestick chart' }, plot);
       var cid = 'cdclip' + Math.random().toString(36).slice(2, 8);
       var defs = svgEl('defs', {}, svg), cp = svgEl('clipPath', { id: cid }, defs);
       svgEl('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: ph }, cp);
