@@ -1,5 +1,5 @@
 {
- "beta": 1.383,
+ "beta": 1.394,
  "bookValue": 30.087,
  "cash_bs": 5431000000.0,
  "country": "United States",
@@ -10,11 +10,11 @@
  "earningsGrowth": 0.105,
  "ebit": 8997000000.0,
  "ebitda": 9916999680,
- "enterpriseValue": 87862648832,
+ "enterpriseValue": 85916655616,
  "equity": 11623000000.0,
  "equity_date": "2025-11-30",
  "exchange": "NMS",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 362.71,
  "fiftyTwoWeekLow": 190.12,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 6786999808,
  "totalRevenue": 25969999872,
  "total_debt_bs": 6648000000.0,
- "trailingEps": 17.91,
- "trailingPE": 12.161363,
+ "trailingEps": 17.51,
+ "trailingPE": 12.4391775,
  "trailingPegRatio": 0.5395,
  "website": "https://www.adobe.com"
 }

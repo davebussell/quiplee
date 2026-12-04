@@ -1,5 +1,5 @@
 {
- "beta": 1.184,
+ "beta": 1.201,
  "bookValue": 162.587,
  "cash_bs": 2888030000.0,
  "country": "United States",
@@ -10,11 +10,11 @@
  "earningsGrowth": 0.893,
  "ebit": 1839871000.0,
  "ebitda": 2075485952,
- "enterpriseValue": 89128878080,
+ "enterpriseValue": 88860590080,
  "equity": 28327602000.0,
  "equity_date": "2025-10-31",
  "exchange": "NMS",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 539.48,
  "fiftyTwoWeekLow": 362.55,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 10841789440,
  "totalRevenue": 9416465408,
  "total_debt_bs": 14293418000.0,
- "trailingEps": 5.66,
- "trailingPE": 75.25619,
+ "trailingEps": 5.64,
+ "trailingPE": 75.523056,
  "trailingPegRatio": 2.0609,
  "website": "https://www.synopsys.com"
 }

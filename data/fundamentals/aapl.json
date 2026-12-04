@@ -1,5 +1,5 @@
 {
- "beta": 1.089,
+ "beta": 1.071,
  "bookValue": 7.713,
  "cash_bs": 36305000000.0,
  "country": "United States",
@@ -10,11 +10,11 @@
  "earningsGrowth": 0.141,
  "ebit": 158063000000.0,
  "ebitda": 171486003200,
- "enterpriseValue": 5137826316288,
+ "enterpriseValue": 5078244130816,
  "equity": 112093000000.0,
  "equity_date": "2026-09-30",
  "exchange": "NMS",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 360.83,
  "fiftyTwoWeekLow": 243.42,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 94478999552,
  "totalRevenue": 478833999872,
  "total_debt_bs": 80111000000.0,
- "trailingEps": 8.98,
- "trailingPE": 38.624725,
+ "trailingEps": 8.88,
+ "trailingPE": 39.059685,
  "trailingPegRatio": 2.8397,
  "website": "https://www.apple.com"
 }

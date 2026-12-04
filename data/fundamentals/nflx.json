@@ -1,5 +1,5 @@
 {
- "beta": 1.606,
+ "beta": 1.59,
  "bookValue": 7.132,
  "cash_bs": 9033681000.0,
  "country": "United States",
@@ -10,11 +10,11 @@
  "earningsGrowth": 0.475,
  "ebit": 13499062000.0,
  "ebitda": 15957057536,
- "enterpriseValue": 256507658240,
+ "enterpriseValue": 254782996480,
  "equity": 26615488000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 108.95,
  "fiftyTwoWeekLow": 56.56,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 17529788416,
  "totalRevenue": 49734631424,
  "total_debt_bs": 14462836000.0,
- "trailingEps": 3.46,
- "trailingPE": 17.277456,
+ "trailingEps": 3.44,
+ "trailingPE": 17.377907,
  "trailingPegRatio": 0.9051,
  "website": "https://www.netflix.com"
 }

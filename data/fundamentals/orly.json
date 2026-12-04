@@ -1,5 +1,5 @@
 {
- "beta": 0.554,
+ "beta": 0.527,
  "bookValue": -2.601,
  "cash_bs": 193793000.0,
  "country": "United States",
@@ -10,11 +10,11 @@
  "earningsGrowth": 0.141,
  "ebit": 3475235000.0,
  "ebitda": 4263847936,
- "enterpriseValue": 84756684800,
+ "enterpriseValue": 82968117248,
  "equity": -763352000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 102.11,
  "fiftyTwoWeekLow": 82.59,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 10296431616,
  "totalRevenue": 18988156928,
  "total_debt_bs": 8491499000.0,
- "trailingEps": 3.26,
- "trailingPE": 27.868097,
+ "trailingEps": 3.18,
+ "trailingPE": 28.569181,
  "trailingPegRatio": 1.7257,
  "website": "https://www.oreillyauto.com"
 }

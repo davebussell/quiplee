@@ -1,5 +1,5 @@
 {
- "beta": 0.496,
+ "beta": 0.463,
  "bookValue": 12.243,
  "cash_bs": 1450000000.0,
  "country": "Canada",
@@ -10,11 +10,11 @@
  "earningsGrowth": 1.728,
  "ebit": 4751000000.0,
  "ebitda": 7071000064,
- "enterpriseValue": 70817587200,
+ "enterpriseValue": 70929227776,
  "equity": 5280000000.0,
  "equity_date": "2025-12-31",
  "exchange": "TOR",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 119.7,
  "fiftyTwoWeekLow": 92.96,
  "financialCurrency": "CAD",
@@ -56,8 +56,8 @@
  "totalDebt": 20298999808,
  "totalRevenue": 66389000192,
  "total_debt_bs": 19579000000.0,
- "trailingEps": 4.01,
- "trailingPE": 29.192019,
+ "trailingEps": 4.0,
+ "trailingPE": 29.265,
  "trailingPegRatio": null,
  "website": "https://www.weston.ca"
 }

@@ -1,5 +1,5 @@
 {
- "beta": 2.247,
+ "beta": 2.318,
  "bookValue": 11.062,
  "cash_bs": 10605000000.0,
  "country": "United States",
@@ -10,11 +10,11 @@
  "earningsGrowth": 1.077,
  "ebit": 141709000000.0,
  "ebitda": 243280003072,
- "enterpriseValue": 3597779337216,
+ "enterpriseValue": 3570057347072,
  "equity": 157293000000.0,
  "equity_date": "2026-01-31",
  "exchange": "NMS",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 243.37,
  "fiftyTwoWeekLow": 124.5,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 38148001792,
  "totalRevenue": 361808003072,
  "total_debt_bs": 11040000000.0,
- "trailingEps": 9.31,
- "trailingPE": 16.172932,
+ "trailingEps": 9.24,
+ "trailingPE": 16.295456,
  "trailingPegRatio": 0.1519,
  "website": "https://www.nvidia.com"
 }

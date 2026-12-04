@@ -1,5 +1,5 @@
 {
- "beta": 2.498,
+ "beta": 2.212,
  "bookValue": 9.956,
  "cash_bs": 2487096000.0,
  "country": "United States",
@@ -10,11 +10,11 @@
  "earningsGrowth": 0.755,
  "ebit": 4159926000.0,
  "ebitda": 6043955200,
- "enterpriseValue": 140282871808,
+ "enterpriseValue": 133146206208,
  "equity": 2134671000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 738.01,
  "fiftyTwoWeekLow": 225.19,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 3516135936,
  "totalRevenue": 7608893952,
  "total_debt_bs": 3544741000.0,
- "trailingEps": 14.85,
- "trailingPE": 26.991917,
+ "trailingEps": 14.09,
+ "trailingPE": 28.447834,
  "trailingPegRatio": 0.7333,
  "website": "https://www.applovin.com"
 }

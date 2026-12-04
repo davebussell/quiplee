@@ -1,5 +1,5 @@
 {
- "beta": 0.042,
+ "beta": 0.107,
  "bookValue": -0.732,
  "cash_bs": 1887000.0,
  "country": "Cayman Islands",
@@ -10,11 +10,11 @@
  "earningsGrowth": null,
  "ebit": 110459000.0,
  "ebitda": 39791000,
- "enterpriseValue": 41826176,
+ "enterpriseValue": 44187192,
  "equity": -39275000.0,
  "equity_date": "2025-12-31",
  "exchange": "NGM",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 7.42,
  "fiftyTwoWeekLow": 0.532,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 7931000,
  "totalRevenue": 97048000,
  "total_debt_bs": 5183000.0,
- "trailingEps": 1.99,
- "trailingPE": 0.34301507,
+ "trailingEps": 2.12,
+ "trailingPE": 0.32198116,
  "trailingPegRatio": null,
  "website": "https://www.namibminerals.com"
 }

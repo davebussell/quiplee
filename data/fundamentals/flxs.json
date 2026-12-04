@@ -1,5 +1,5 @@
 {
- "beta": 0.629,
+ "beta": 0.662,
  "bookValue": 31.699,
  "cash_bs": 16678000.0,
  "country": "United States",
@@ -10,11 +10,11 @@
  "earningsGrowth": -0.053,
  "ebit": 43838000.0,
  "ebitda": 44545000,
- "enterpriseValue": 328033952,
+ "enterpriseValue": 329240928,
  "equity": 133495000.0,
  "equity_date": "2026-06-30",
  "exchange": "NMS",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 90.65,
  "fiftyTwoWeekLow": 38.22,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 49843000,
  "totalRevenue": 462704992,
  "total_debt_bs": 51896000.0,
- "trailingEps": 6.0,
- "trailingPE": 11.365001,
+ "trailingEps": 6.03,
+ "trailingPE": 11.308457,
  "trailingPegRatio": 1.0543,
  "website": "https://www.flexsteel.com"
 }

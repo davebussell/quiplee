@@ -1,5 +1,5 @@
 {
- "beta": 0.441,
+ "beta": 0.443,
  "bookValue": 26.92,
  "cash_bs": 1657250000.0,
  "country": "United States",
@@ -10,11 +10,11 @@
  "earningsGrowth": 6.335,
  "ebit": 575779000.0,
  "ebitda": 1033027008,
- "enterpriseValue": 21463764992,
+ "enterpriseValue": 23108517888,
  "equity": 789176000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-03",
+ "fetched": "2026-12-04",
  "fiftyTwoWeekHigh": 477.06,
  "fiftyTwoWeekLow": 143.4,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 2996858112,
  "totalRevenue": 5013241856,
  "total_debt_bs": 1278389000.0,
- "trailingEps": 19.8,
- "trailingPE": 8.936364,
+ "trailingEps": 21.28,
+ "trailingPE": 8.31485,
  "trailingPegRatio": 0.2596,
  "website": "https://www.alnylam.com"
 }
