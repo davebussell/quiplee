@@ -128,6 +128,10 @@
 1701605,
 "Baker Hughes Co"
 ],
+"BN.TO": [
+2161815,
+"Brookfield Corp Ltd."
+],
 "BNS.TO": [
 9631,
 "BANK OF NOVA SCOTIA"
@@ -857,7 +861,7 @@
 "XCEL ENERGY INC"
 ]
 },
-"map_date": "2026-11-27",
+"map_date": "2026-12-05",
 "no_cik": [
 "AAV.TO",
 "ABRA.TO",
@@ -951,6 +955,7 @@
 "MTL.TO",
 "NA.TO",
 "NFI.TO",
+"NG.TO",
 "NGEX.TO",
 "NPI.TO",
 "NWC.TO",
@@ -1000,5 +1005,5 @@
 "X.TO",
 "XOM"
 ],
-"run": "2026-12-04T19:09Z"
+"run": "2026-12-05T03:11Z"
 }
