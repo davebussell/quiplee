@@ -14,7 +14,7 @@
  "equity": 15736000000.0,
  "equity_date": "2026-06-30",
  "exchange": "NMS",
- "fetched": "2026-12-05",
+ "fetched": "2026-12-06",
  "fiftyTwoWeekHigh": 294.29874,
  "fiftyTwoWeekLow": 24.9375,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 201000000,
  "totalRevenue": 28970999808,
  "total_debt_bs": 177000000.0,
- "trailingEps": 17.56,
- "trailingPE": 5.834852,
+ "trailingEps": 15.64,
+ "trailingPE": 6.551151,
  "trailingPegRatio": null,
  "website": "https://www.sandisk.com"
 }
