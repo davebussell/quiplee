@@ -93,7 +93,7 @@ export default async (req, context) => {
 export const config = {
   path: ["/picks", "/picks/*", "/articles/*", "/rules", "/rules/*"],
   // the hub, the free pieces on risk and selling (tools/qstrat/riskpieces.py FREE), before-you-automate (automate.py FREE)
-  // what-has-an-edge (edgepiece.py) and the two sell-off pieces (selloff.py PATHS)
+  // what-has-an-edge (edgepiece.py), the two sell-off pieces (selloff.py PATHS) and the Dec 7 pieces (dec2026.py FREE)
   excludedPath: ["/articles/", "/articles/index.html",
     "/articles/why-your-signal-changed", "/articles/why-your-signal-changed/", "/articles/why-your-signal-changed/index.html",
     "/articles/when-to-sell", "/articles/when-to-sell/", "/articles/when-to-sell/index.html",
@@ -103,5 +103,8 @@ export const config = {
     "/articles/before-you-automate", "/articles/before-you-automate/", "/articles/before-you-automate/index.html",
     "/articles/what-has-an-edge", "/articles/what-has-an-edge/", "/articles/what-has-an-edge/index.html",
     "/articles/the-ai-sell-off", "/articles/the-ai-sell-off/", "/articles/the-ai-sell-off/index.html",
-    "/articles/did-we-see-it-coming", "/articles/did-we-see-it-coming/", "/articles/did-we-see-it-coming/index.html"],
+    "/articles/did-we-see-it-coming", "/articles/did-we-see-it-coming/", "/articles/did-we-see-it-coming/index.html",
+    "/articles/correction-to-coin-flip", "/articles/correction-to-coin-flip/", "/articles/correction-to-coin-flip/index.html",
+    "/articles/trading-the-holidays", "/articles/trading-the-holidays/", "/articles/trading-the-holidays/index.html",
+    "/articles/the-23-hour-market", "/articles/the-23-hour-market/", "/articles/the-23-hour-market/index.html"],
 };
