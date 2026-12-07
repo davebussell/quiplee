@@ -14,7 +14,7 @@
  "equity": 13904000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 260.28317,
  "fiftyTwoWeekLow": 196.98,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 17240000512,
  "totalRevenue": 37743001600,
  "total_debt_bs": 35563000000.0,
- "trailingEps": 20.47,
- "trailingPE": 11.36981,
- "trailingPegRatio": null,
+ "trailingEps": 20.17,
+ "trailingPE": 11.538919,
+ "trailingPegRatio": 2.9202,
  "website": "https://www.honeywell.com"
 }

@@ -14,7 +14,7 @@
  "equity": 20415000000.0,
  "equity_date": "2025-10-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 739.67,
  "fiftyTwoWeekLow": 246.92,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 7050000000.0,
  "trailingEps": 12.62,
  "trailingPE": 25.48336,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.7191,
  "website": "https://www.appliedmaterials.com"
 }

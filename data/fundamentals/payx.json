@@ -14,7 +14,7 @@
  "equity": 3735100000.0,
  "equity_date": "2026-05-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 127.98,
  "fiftyTwoWeekLow": 85.45,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 4608300000.0,
  "trailingEps": 5.04,
  "trailingPE": 23.073414,
- "trailingPegRatio": null,
+ "trailingPegRatio": 2.1033,
  "website": "https://www.paychex.com"
 }

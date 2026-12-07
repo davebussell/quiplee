@@ -14,12 +14,12 @@
  "equity": -3771000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 433.3,
  "fiftyTwoWeekLow": 282.03,
  "financialCurrency": "USD",
- "forwardEps": 13.44827,
- "forwardPE": 31.45609,
+ "forwardEps": 13.48586,
+ "forwardPE": 31.368412,
  "freeCashflow": 2646874880,
  "fullTimeEmployees": 414000,
  "grossMargins": 0.78829,
@@ -58,6 +58,6 @@
  "total_debt_bs": 17083000000.0,
  "trailingEps": 10.03,
  "trailingPE": 42.17647,
- "trailingPegRatio": null,
+ "trailingPegRatio": 1.8186,
  "website": "https://www.marriott.com"
 }

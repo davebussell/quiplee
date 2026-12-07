@@ -14,7 +14,7 @@
  "equity": -5578000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 220.806,
  "fiftyTwoWeekLow": 143.55,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 19293000000.0,
  "trailingEps": 9.22,
  "trailingPE": 16.32321,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.54,
  "website": "https://www.bookingholdings.com"
 }

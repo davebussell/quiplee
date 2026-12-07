@@ -14,12 +14,12 @@
  "equity": 6093000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 52.96,
  "fiftyTwoWeekLow": 23.25,
  "financialCurrency": "USD",
- "forwardEps": 5.79519,
- "forwardPE": 7.8271813,
+ "forwardEps": 5.86124,
+ "forwardPE": 7.738977,
  "freeCashflow": 2110249984,
  "fullTimeEmployees": 1791,
  "grossMargins": 0.78976,
@@ -58,6 +58,6 @@
  "total_debt_bs": 4590000000.0,
  "trailingEps": 6.15,
  "trailingPE": 7.37561,
- "trailingPegRatio": null,
+ "trailingPegRatio": 1.0845,
  "website": "https://www.apacorp.com"
 }

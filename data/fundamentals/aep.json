@@ -14,12 +14,12 @@
  "equity": 31138000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 140.58,
  "fiftyTwoWeekLow": 112.54,
  "financialCurrency": "USD",
- "forwardEps": 6.8981,
- "forwardPE": 18.79938,
+ "forwardEps": 6.9039,
+ "forwardPE": 18.783585,
  "freeCashflow": -7771250176,
  "fullTimeEmployees": 17581,
  "grossMargins": 0.46616,
@@ -58,6 +58,6 @@
  "total_debt_bs": 49508000000.0,
  "trailingEps": 6.12,
  "trailingPE": 21.18954,
- "trailingPegRatio": null,
+ "trailingPegRatio": 2.7108,
  "website": "https://www.aep.com"
 }

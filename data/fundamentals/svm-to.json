@@ -14,7 +14,7 @@
  "equity": 941006000.0,
  "equity_date": "2026-03-31",
  "exchange": "TOR",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 21.61,
  "fiftyTwoWeekLow": 8.71,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 122075000,
  "totalRevenue": 484232992,
  "total_debt_bs": 118393000.0,
- "trailingEps": 0.29,
- "trailingPE": 37.413795,
+ "trailingEps": 0.26,
+ "trailingPE": 41.730774,
  "trailingPegRatio": null,
  "website": "https://silvercorpmetals.com"
 }

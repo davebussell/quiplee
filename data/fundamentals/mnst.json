@@ -14,12 +14,12 @@
  "equity": 8254108000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 50.17,
  "fiftyTwoWeekLow": 35.43,
  "financialCurrency": "USD",
- "forwardEps": 1.29993,
- "forwardPE": 34.732643,
+ "forwardEps": 1.29933,
+ "forwardPE": 34.74868,
  "freeCashflow": 1450303616,
  "fullTimeEmployees": 5773,
  "grossMargins": 0.55265,
@@ -58,6 +58,6 @@
  "total_debt_bs": 373951000.0,
  "trailingEps": 1.1,
  "trailingPE": 41.045456,
- "trailingPegRatio": null,
+ "trailingPegRatio": 28.0064,
  "website": "https://www.monsterbevcorp.com"
 }

@@ -14,12 +14,12 @@
  "equity": 10056000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 339.95,
  "fiftyTwoWeekLow": 184.68,
  "financialCurrency": "USD",
- "forwardEps": 18.356,
- "forwardPE": 14.632817,
+ "forwardEps": 18.34022,
+ "forwardPE": 14.645409,
  "freeCashflow": 4086625024,
  "fullTimeEmployees": 32169,
  "grossMargins": 0.56457,
@@ -58,6 +58,6 @@
  "total_debt_bs": 12222000000.0,
  "trailingEps": 12.71,
  "trailingPE": 21.132967,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.4722,
  "website": "https://www.nxp.com"
 }

@@ -14,12 +14,12 @@
  "equity": 18992000000.0,
  "equity_date": "2026-07-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 681.2,
  "fiftyTwoWeekLow": 252.84,
  "financialCurrency": "USD",
- "forwardEps": 25.8455,
- "forwardPE": 10.70399,
+ "forwardEps": 25.90136,
+ "forwardPE": 10.680906,
  "freeCashflow": 6919499776,
  "fullTimeEmployees": 18600,
  "grossMargins": 0.80627,
@@ -58,6 +58,6 @@
  "total_debt_bs": 8421000000.0,
  "trailingEps": 17.57,
  "trailingPE": 15.745589,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.8582,
  "website": "https://www.intuit.com"
 }

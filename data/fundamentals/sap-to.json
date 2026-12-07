@@ -14,7 +14,7 @@
  "equity": 6805000000.0,
  "equity_date": "2026-03-31",
  "exchange": "TOR",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 46.37,
  "fiftyTwoWeekLow": 37.51,
  "financialCurrency": "CAD",
@@ -56,8 +56,8 @@
  "totalDebt": 3094000128,
  "totalRevenue": 17798000640,
  "total_debt_bs": 3272000000.0,
- "trailingEps": 1.79,
- "trailingPE": 25.24581,
+ "trailingEps": 1.78,
+ "trailingPE": 25.38764,
  "trailingPegRatio": null,
  "website": "https://www.saputo.com"
 }

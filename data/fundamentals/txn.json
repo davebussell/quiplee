@@ -14,7 +14,7 @@
  "equity": 16273000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 334.03,
  "fiftyTwoWeekLow": 173.44,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 14048000000.0,
  "trailingEps": 7.71,
  "trailingPE": 36.600517,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.7995,
  "website": "https://www.ti.com"
 }

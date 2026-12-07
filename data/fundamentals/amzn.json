@@ -14,7 +14,7 @@
  "equity": 411065000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 287.2,
  "fiftyTwoWeekLow": 196.0,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 152987000000.0,
  "trailingEps": 12.37,
  "trailingPE": 20.575586,
- "trailingPegRatio": null,
+ "trailingPegRatio": 1.1455,
  "website": "https://www.amazon.com"
 }

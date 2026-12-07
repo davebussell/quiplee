@@ -14,7 +14,7 @@
  "equity": 17824000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 603.88,
  "fiftyTwoWeekLow": 328.57,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 87000000.0,
  "trailingEps": 8.11,
  "trailingPE": 51.988907,
- "trailingPegRatio": null,
+ "trailingPegRatio": 1.7971,
  "website": "https://www.intuitive.com"
 }

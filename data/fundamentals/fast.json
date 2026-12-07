@@ -14,7 +14,7 @@
  "equity": 3943600000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 56.27,
  "fiftyTwoWeekLow": 39.86,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 441900000.0,
  "trailingEps": 1.23,
  "trailingPE": 44.170734,
- "trailingPegRatio": null,
+ "trailingPegRatio": 3.2685,
  "website": "https://www.fastenal.com"
 }

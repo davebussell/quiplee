@@ -14,12 +14,12 @@
  "equity": 31256900000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 1022.69,
  "fiftyTwoWeekLow": 591.52,
  "financialCurrency": "USD",
- "forwardEps": 72.18748,
- "forwardPE": 14.113806,
+ "forwardEps": 72.19319,
+ "forwardPE": 14.112689,
  "freeCashflow": 2579912448,
  "fullTimeEmployees": 15410,
  "grossMargins": 0.46734002,
@@ -58,6 +58,6 @@
  "total_debt_bs": 2705900000.0,
  "trailingEps": 45.24,
  "trailingPE": 22.520779,
- "trailingPegRatio": null,
+ "trailingPegRatio": 1.1223,
  "website": "https://www.regeneron.com"
 }

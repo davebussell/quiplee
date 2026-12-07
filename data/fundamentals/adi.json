@@ -14,7 +14,7 @@
  "equity": 33815755000.0,
  "equity_date": "2025-10-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 445.91,
  "fiftyTwoWeekLow": 270.14,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 8664610000.0,
  "trailingEps": 10.21,
  "trailingPE": 34.288933,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.5111,
  "website": "https://www.analog.com"
 }

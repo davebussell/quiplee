@@ -14,12 +14,12 @@
  "equity": 3732206000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 300.68,
  "fiftyTwoWeekLow": 98.01,
  "financialCurrency": "USD",
- "forwardEps": 3.18868,
- "forwardPE": 58.500694,
+ "forwardEps": 3.1829,
+ "forwardPE": 58.60693,
  "freeCashflow": 1066487872,
  "fullTimeEmployees": 8100,
  "grossMargins": 0.79609,
@@ -58,6 +58,6 @@
  "total_debt_bs": 1279005000.0,
  "trailingEps": 0.72,
  "trailingPE": 259.0833,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.7625,
  "website": "https://www.datadoghq.com"
 }

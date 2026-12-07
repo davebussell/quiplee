@@ -14,7 +14,7 @@
  "equity": 1721854000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 151.0,
  "fiftyTwoWeekLow": 42.12,
  "financialCurrency": "USD",
@@ -56,7 +56,7 @@
  "totalDebt": 120284000,
  "totalRevenue": 881900032,
  "total_debt_bs": 253955000.0,
- "trailingEps": -0.34,
+ "trailingEps": -0.37,
  "trailingPE": null,
  "trailingPegRatio": null,
  "website": "https://rocketlabcorp.com"

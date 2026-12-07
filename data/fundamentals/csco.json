@@ -14,12 +14,12 @@
  "equity": 50285000000.0,
  "equity_date": "2026-07-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 130.37,
  "fiftyTwoWeekLow": 72.8,
  "financialCurrency": "USD",
- "forwardEps": 6.04935,
- "forwardPE": 18.094507,
+ "forwardEps": 6.05685,
+ "forwardPE": 18.0721,
  "freeCashflow": 10410250240,
  "fullTimeEmployees": 82400,
  "grossMargins": 0.64074,
@@ -58,6 +58,6 @@
  "total_debt_bs": 29533000000.0,
  "trailingEps": 3.76,
  "trailingPE": 29.111702,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.8034,
  "website": "https://www.cisco.com"
 }

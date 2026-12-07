@@ -14,7 +14,7 @@
  "equity": 1093000000.0,
  "equity_date": "2025-12-31",
  "exchange": "TOR",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 39.95,
  "fiftyTwoWeekLow": 19.63,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 607000000,
  "totalRevenue": 2416000000,
  "total_debt_bs": 654000000.0,
- "trailingEps": 0.83,
- "trailingPE": 35.421688,
+ "trailingEps": 0.82,
+ "trailingPE": 35.853657,
  "trailingPegRatio": null,
  "website": "https://www.enerflex.com"
 }

@@ -14,12 +14,12 @@
  "equity": 2167000000.0,
  "equity_date": "2026-06-30",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 1145.0,
  "fiftyTwoWeekLow": 274.27,
  "financialCurrency": "USD",
- "forwardEps": 65.34157,
- "forwardPE": 8.312014,
+ "forwardEps": 64.32727,
+ "forwardPE": 8.443075,
  "freeCashflow": 2296750080,
  "fullTimeEmployees": 30000,
  "grossMargins": 0.50351,
@@ -58,6 +58,6 @@
  "total_debt_bs": 3858000000.0,
  "trailingEps": 19.07,
  "trailingPE": 28.480335,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.2603,
  "website": "https://www.seagate.com"
 }

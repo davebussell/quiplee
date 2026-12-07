@@ -14,12 +14,12 @@
  "equity": 442387000000.0,
  "equity_date": "2026-06-30",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 559.15,
  "fiftyTwoWeekLow": 349.2,
  "financialCurrency": "USD",
- "forwardEps": 24.20376,
- "forwardPE": 18.592152,
+ "forwardEps": 24.22781,
+ "forwardPE": 18.573696,
  "freeCashflow": 2994125056,
  "fullTimeEmployees": 223000,
  "grossMargins": 0.67657,
@@ -58,6 +58,6 @@
  "total_debt_bs": 56826000000.0,
  "trailingEps": 19.16,
  "trailingPE": 23.486431,
- "trailingPegRatio": null,
+ "trailingPegRatio": 1.4334,
  "website": "https://www.microsoft.com"
 }

@@ -14,7 +14,7 @@
  "equity": 367245000.0,
  "equity_date": "2025-12-31",
  "exchange": "TOR",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 230.43,
  "fiftyTwoWeekLow": 125.57,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 0,
  "totalRevenue": 409729984,
  "total_debt_bs": 24237000.0,
- "trailingEps": 6.1,
- "trailingPE": 24.408197,
+ "trailingEps": 6.15,
+ "trailingPE": 24.209755,
  "trailingPegRatio": null,
  "website": "https://www.sprott.com"
 }

@@ -14,12 +14,12 @@
  "equity": 22702000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 179.68,
  "fiftyTwoWeekLow": 116.88,
  "financialCurrency": "USD",
- "forwardEps": 10.12271,
- "forwardPE": 17.279957,
+ "forwardEps": 10.1491,
+ "forwardPE": 17.235025,
  "freeCashflow": 10676875264,
  "fullTimeEmployees": 17000,
  "grossMargins": 0.79947,
@@ -58,6 +58,6 @@
  "total_debt_bs": 24936000000.0,
  "trailingEps": -3.13,
  "trailingPE": null,
- "trailingPegRatio": null,
+ "trailingPegRatio": 2.2379,
  "website": "https://www.gilead.com"
 }

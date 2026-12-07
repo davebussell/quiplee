@@ -14,12 +14,12 @@
  "equity": 82137000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 498.83,
  "fiftyTwoWeekLow": 297.38,
  "financialCurrency": "USD",
- "forwardEps": 2.16378,
- "forwardPE": 189.78362,
+ "forwardEps": 2.15922,
+ "forwardPE": 190.18442,
  "freeCashflow": 5210999808,
  "fullTimeEmployees": 134785,
  "grossMargins": 0.19285999,
@@ -58,6 +58,6 @@
  "total_debt_bs": 14719000000.0,
  "trailingEps": 0.91,
  "trailingPE": 451.2637,
- "trailingPegRatio": null,
+ "trailingPegRatio": 4.4952,
  "website": "https://www.tesla.com"
 }

@@ -14,7 +14,7 @@
  "equity": 645208000.0,
  "equity_date": "2025-12-31",
  "exchange": "TOR",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 31.97,
  "fiftyTwoWeekLow": 19.43,
  "financialCurrency": "CAD",
@@ -56,8 +56,8 @@
  "totalDebt": 0,
  "totalRevenue": 149622000,
  "total_debt_bs": null,
- "trailingEps": 1.12,
- "trailingPE": 18.883928,
+ "trailingEps": 1.09,
+ "trailingPE": 19.40367,
  "trailingPegRatio": null,
  "website": "https://labradorironore.com"
 }

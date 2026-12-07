@@ -14,12 +14,12 @@
  "equity": 25838000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 68.92,
  "fiftyTwoWeekLow": 51.2,
  "financialCurrency": "USD",
- "forwardEps": 3.36316,
- "forwardPE": 19.78199,
+ "forwardEps": 3.36284,
+ "forwardPE": 19.783873,
  "freeCashflow": 2783624960,
  "fullTimeEmployees": 91000,
  "grossMargins": 0.3426,
@@ -58,6 +58,6 @@
  "total_debt_bs": 21804000000.0,
  "trailingEps": 3.17,
  "trailingPE": 20.987381,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.9742,
  "website": "https://www.mondelezinternational.com"
 }

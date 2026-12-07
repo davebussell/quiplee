@@ -14,7 +14,7 @@
  "equity": 6031200000.0,
  "equity_date": "2026-06-30",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 324.46,
  "fiftyTwoWeekLow": 188.16,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 5270800000.0,
  "trailingEps": 11.28,
  "trailingPE": 28.374113,
- "trailingPegRatio": null,
+ "trailingPegRatio": 2.7776,
  "website": "https://www.adp.com"
 }

@@ -14,7 +14,7 @@
  "equity": 138378000000.0,
  "equity_date": "2026-08-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 1255.0,
  "fiftyTwoWeekLow": 221.69,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 5179000000.0,
  "trailingEps": 74.33,
  "trailingPE": 9.781784,
- "trailingPegRatio": null,
+ "trailingPegRatio": 0.16,
  "website": "https://www.micron.com"
 }

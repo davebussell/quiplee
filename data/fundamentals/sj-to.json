@@ -14,7 +14,7 @@
  "equity": 2039000000.0,
  "equity_date": "2025-12-31",
  "exchange": "TOR",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 101.31,
  "fiftyTwoWeekLow": 58.37,
  "financialCurrency": "CAD",
@@ -56,8 +56,8 @@
  "totalDebt": 1558000000,
  "totalRevenue": 3539000064,
  "total_debt_bs": 1642000000.0,
- "trailingEps": 4.07,
- "trailingPE": 16.700245,
+ "trailingEps": 4.04,
+ "trailingPE": 16.824259,
  "trailingPegRatio": null,
  "website": "https://www.stella-jones.com"
 }

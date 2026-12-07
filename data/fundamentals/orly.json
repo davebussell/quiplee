@@ -14,7 +14,7 @@
  "equity": -763352000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 102.11,
  "fiftyTwoWeekLow": 82.59,
  "financialCurrency": "USD",
@@ -40,8 +40,8 @@
  "profitMargins": 0.14273,
  "quickRatio": 0.092,
  "quoteType": "EQUITY",
- "recommendationKey": "none",
- "recommendationMean": null,
+ "recommendationKey": "buy",
+ "recommendationMean": 1.56667,
  "returnOnAssets": 0.13707,
  "returnOnEquity": null,
  "revenueGrowth": 0.088,
@@ -58,6 +58,6 @@
  "total_debt_bs": 8491499000.0,
  "trailingEps": 3.26,
  "trailingPE": 27.935583,
- "trailingPegRatio": null,
+ "trailingPegRatio": 1.7257,
  "website": "https://www.oreillyauto.com"
 }

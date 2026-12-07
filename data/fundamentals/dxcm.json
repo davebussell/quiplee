@@ -14,7 +14,7 @@
  "equity": 2746000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fiftyTwoWeekHigh": 92.59,
  "fiftyTwoWeekLow": 56.72,
  "financialCurrency": "USD",
@@ -58,6 +58,6 @@
  "total_debt_bs": 1389700000.0,
  "trailingEps": 2.54,
  "trailingPE": 28.55118,
- "trailingPegRatio": null,
+ "trailingPegRatio": 1.299,
  "website": "https://www.dexcom.com"
 }
