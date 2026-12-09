@@ -179,3 +179,12 @@ so GitHub emails Dave when something breaks.
 `tools/qstrat/quality.py` checks fundamentals before they're published (P/E over 1,000,
 yields over 25%, currency mix-ups, stale data). A failed number is replaced by the last
 good one or dropped, and the build log lists what was held back.
+
+## Fact corrections log
+
+- 2026-12-09, commit `01f8628a`, Netlify deploy `6b19b1396fe111ca35fc62f1` (project `bethepuck`, built from this repo's `main`):
+  six facts found in Dave's Dec 9 ChatGPT review, each checked at its source. Nvidia's 8-K dates Huang's resignation
+  Nov 11; the 2018 Santa window gained 1.3%; wash-sale and superficial-loss rules (IRS, CRA T4037); the 23-hour market
+  is exchange trading with an 8 to 9 p.m. ET break, EDGX's first night per Cboe via Reuters; the CAPE card shows its
+  reading date and the record; the long-rates card no longer says "highest since 2007" when the 12-month high was
+  higher (`macro.py`). Checked live at 390 and 1280 and with `tools/smoke.py` (all clear).
