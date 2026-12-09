@@ -119,10 +119,11 @@ def build(results=None, plays_in=None):
     # 2. valuation
     if cape is not None:
         v = float(cape.iloc[-1])
+        cd, cmx_d, cmx = cape.index[-1], cape.idxmax(), float(cape.max())
         rank = pct_rank(cape, v)
         status = "warning" if v >= 35 else ("watch" if v >= 25 else "calm")
         out.append(gauge("cape", "Valuation (CAPE)", "How expensive are stocks against ten years of earnings?", v, "num", status,
-                         f"The S&P 500's cyclically adjusted P/E is {v:.1f}, higher than {rank * 100:.0f}% of months since 1871. Only the 1999–2000 dot-com peak (44.2) was higher; the long-run average is about 17.",
+                         f"The S&P 500's cyclically adjusted P/E was {v:.1f} on {cd:%B} {cd.day}, {cd.year} (multpl.com's latest reading), higher than {rank * 100:.0f}% of months since 1871. The record is {cmx:.1f}, in {cmx_d:%B %Y}; the long-run average is about 17.",
                          "High valuations have been followed by low returns over the next ten years. They say little about next month: CAPE was 'high' through most of the late 1990s while prices doubled.",
                          [("Campbell & Shiller, Valuation Ratios and the Long-Run Stock Market Outlook (NBER, 2001)", "https://www.nber.org/papers/w8221"),
                           ("Shiller CAPE by month (multpl.com)", "https://www.multpl.com/shiller-pe/table/by-month")],
@@ -214,8 +215,17 @@ def build(results=None, plays_in=None):
         prev = hi_since[hi_since.index < asof - pd.DateOffset(months=6)]
         status = "warning" if v >= 5 and ch >= 0.75 else ("watch" if v >= 4.5 or ch >= 0.75 else "calm")
         since = prev.index[-1].strftime("%Y") if len(prev) else None
+        # "the highest since" only when today is the 12-month high; otherwise name that high
+        yr = tnx[tnx.index > asof - pd.DateOffset(years=1)]
+        pk_d, pk = yr.idxmax(), float(yr.max())
+        if v >= pk - 0.005:
+            tail = f", the highest since {since}." if since else "."
+        else:
+            pk_prev = tnx[(tnx >= pk) & (tnx.index < pk_d - pd.DateOffset(months=6))]
+            tail = (f", down from {pk:.2f}% on {pk_d:%B} {pk_d.day}"
+                    + (f", its highest since {pk_prev.index[-1]:%Y}." if len(pk_prev) else "."))
         out.append(gauge("rates", "Long rates", "Are rising bond yields squeezing what stocks are worth?", v, "pctpt", status,
-                         f"The 10-year Treasury yields {v:.2f}% ({ch:+.2f} points in a year)" + (f", the highest since {since}." if since else "."),
+                         f"The 10-year Treasury yields {v:.2f}% ({ch:+.2f} points in a year)" + tail,
                          "Higher long-term rates make future profits worth less today and give investors a safer alternative to stocks. Rising rates have punctured many bubbles, from Japan in 1989–90 to the 2000 and 2022 tops.",
                          [("FRED: 10-Year Treasury yield", "https://fred.stlouisfed.org/series/DGS10")],
                          monthly(tnx), levels=[5.0], peaks={p: at(tnx, d) for p, d in PEAKS}, unit="%"))

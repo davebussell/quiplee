@@ -32,7 +32,7 @@ PIECES = [
     ("macro", HOLS, "Trading the holidays: what the calendar says for December 2026",
      "Seventeen sessions left in the year. The dates that matter, the seasonal indicators and their records, and why this year's setup is less friendly than the averages."),
     ("macro", NIGHT, "The 23-hour market: what longer trading hours change",
-     "Since December 6, U.S. stocks trade from 9 p.m. Sunday to 8 p.m. Friday. Who trades at night, what it costs, and seven ways it changes how news reaches prices."),
+     "Since December 6, U.S. exchanges trade stocks from 9 p.m. Sunday to 8 p.m. Friday, with a daily 8 to 9 p.m. ET break. Who trades at night, what it costs, and seven ways it changes how news reaches prices."),
 ]
 
 
@@ -177,7 +177,7 @@ def market(arts):
 {chart}
 <div class="prose">
 <h2 class="h2">Week one, Nov 16–20: the break</h2>
-{arts_p("The S&amp;P 500 fell every session, lost 8.6% and closed Friday in a correction, a fall of 10% or more from a record. The ground had shifted the week before: Jensen Huang resigned as Nvidia's chief executive on November 12, and the losing streak started the same day.")}
+{arts_p("The S&amp;P 500 fell every session, lost 8.6% and closed Friday in a correction, a fall of 10% or more from a record. The ground had shifted the week before: Nvidia's board accepted Jensen Huang's resignation as chief executive on November 11, effective at once, and the losing streak started the next day.")}
 </div>
 {wk1}
 <div class="prose">
@@ -202,7 +202,7 @@ def market(arts):
 </div>
 {score}
 <div class="prose">
-{arts_p("This week: the Fed decides on Wednesday, Dec 9, under Chair Kevin Warsh, with new projections. Nvidia's extended deadline for its quarterly report is the same day, and Broadcom and Adobe report after the close. November consumer prices follow on Thursday morning, the day after the Fed acts. And for the first time, the reactions can run all night: <a href=\"" + h(NIGHT) + "\">the 23-hour market</a>.")}
+{arts_p("This week: the Fed decides on Wednesday, Dec 9, under Chair Kevin Warsh, with new projections. Nvidia's extended deadline for its quarterly report is the same day, and Broadcom and Adobe report after the close. November consumer prices follow on Thursday morning, the day after the Fed acts. And with the main exchanges now open overnight, the reactions can run all night: <a href=\"" + h(NIGHT) + "\">the 23-hour market</a>.")}
 <h2 class="h2">The gauges tonight</h2>
 {arts_p("The table above is fixed at the Dec 4 close. These rebuild every night from the <a href=\"" + h("markets/") + "\">Markets page</a>.")}
 </div>
@@ -230,7 +230,8 @@ def market(arts):
 <li><b>Exposure is checkable.</b> The <a href="{h('watchlist/')}">watchlist</a> shows the crash column for any list of stocks, and the 10-month rule on the S&amp;P 500 fund has <a href="{h('stocks/spy/')}">its own record</a>.</li>
 </ul>
 </div>"""
-    src = [("Portfolio Terminal: week in review, Nov 16–20, 2026", "https://portfolio-terminal.com/blog/stock-market-week-in-review-november-20-2026"),
+    src = [("NVIDIA Form 8-K, Nov 11, 2026: the board accepted Jen-Hsun Huang's resignation, effective immediately", "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm"),
+           ("Portfolio Terminal: week in review, Nov 16–20, 2026", "https://portfolio-terminal.com/blog/stock-market-week-in-review-november-20-2026"),
            ("Portfolio Terminal: week in review, Nov 23–27, 2026", "https://portfolio-terminal.com/blog/stock-market-week-in-review-november-27-2026"),
            ("Portfolio Terminal: week in review, Nov 30–Dec 4, 2026", "https://portfolio-terminal.com/blog/stock-market-week-in-review-december-4-2026"),
            ("CNBC: stock market news, Dec 4, 2026", "https://www.cnbc.com/2026/12/03/stock-market-today-live-updates.html"),
@@ -289,7 +290,7 @@ def holidays(arts):
 </div>
 {cal}
 <div class="prose">
-{arts_p("One new wrinkle: since December 6, Nasdaq and NYSE Arca trade 23 hours a day on weekdays. Holidays and weekends stay closed, but news over the Christmas and New Year breaks now reaches prices in the overnight session that opens the evening before the next trading day, not at 9:30 the next morning. <a href=\"" + h(NIGHT) + "\">What the 23-hour market changes</a>.")}
+{arts_p("One new wrinkle: since December 6, Nasdaq and NYSE Arca trade 23 hours a day on weekdays. Holidays and weekends stay closed, but news over the Christmas and New Year breaks now reaches exchange prices in the overnight session that opens the evening before the next trading day. Some brokers already offered night trading in some stocks through alternative trading systems. <a href=\"" + h(NIGHT) + "\">What the 23-hour market changes</a>.")}
 <h2 class="h2">The seasonal indicators and their records</h2>
 {arts_p("Seasonal edges are real but small. They tilt the odds about three to one in December's favour, they guarantee nothing, and news can swamp them.")}
 </div>
@@ -306,7 +307,7 @@ def holidays(arts):
 </ul>
 <h3 class="h3">Against</h3>
 <ul>
-<li><b>A Fed raising rates into Christmas.</b> An increase on December 9, with the 10-year yield above 5%, is a rare December backdrop. The closest match is 2018, when a Fed increase and trade fears killed the Santa rally and stocks fell hard into Christmas Eve. This year has new tariff proposals on 14 economies on the table too.</li>
+<li><b>A Fed raising rates into Christmas.</b> An increase on December 9, with the 10-year yield above 5%, is a rare December backdrop. The closest match is 2018, when a Fed increase and trade fears sent stocks down hard into Christmas Eve. The Santa window that year still gained 1.3%, most of it on December 26, so a bad run into the holiday doesn't settle the window. This year has new tariff proposals on 14 economies on the table too.</li>
 <li><b>A softer job market.</b> November payrolls fell by 6,000. Raising rates into a weakening labour market feeds the story of a policy mistake.</li>
 <li><b>A big late-November bounce.</b> In 2022, 2023 and 2024, strong Novembers came before December pullbacks. November 2026 was down overall, which helps, but the last week's rally was large.</li>
 <li><b>A top-heavy index.</b> The AI giants that weigh most are the stocks under pressure. A rally in the average stock may not show up in the S&amp;P 500 itself.</li>
@@ -315,7 +316,7 @@ def holidays(arts):
 <h2 class="h2">What the calendar means in practice</h2>
 <ol>
 <li><b>The edge comes late.</b> The seasonal gain has been strongest after mid-month, and this year's Fed decision and inflation report both land before it.</li>
-<li><b>Tax losses run on deadlines.</b> In a U.S. account a loss counts for 2026 if the sale trades by December 31, and buying the same security back within 30 days voids it (the wash-sale rule); a similar but not identical fund doesn't. In a Canadian account the sale has to trade by Wednesday, December 30, and the superficial-loss rule looks 30 days before and after the sale, including purchases by a spouse or in an RRSP. An accountant has the last word on either.</li>
+<li><b>Tax losses run on deadlines.</b> This is general information, not tax advice. In a U.S. account a loss counts for 2026 if the sale trades by December 31. Buying the same or a substantially identical security within 30 days before or after the sale makes it a wash sale: the loss can't be deducted now and is added to the cost of the new shares instead. In a Canadian account the sale has to trade by Wednesday, December 30. The superficial-loss rule applies when you, or a person affiliated with you such as your spouse or a corporation you control, buy the same property within 30 days before or after the sale and still own it 30 days after: the loss is denied and is usually added to the cost of the new shares. An accountant has the last word on either.</li>
 <li><b>December 18's close is noisy.</b> Expiry and index rebalancing move prices for mechanical reasons that day.</li>
 <li><b>The holiday sessions are thin.</b> December 24 and the last week trade on low volume, which widens spreads and exaggerates moves, more so overnight. A limit order caps the price paid; a market order doesn't.</li>
 <li><b>The Santa window doubles as a signal.</b> A positive December 24 – January 5 window followed by a positive first five days has historically been read as an all-clear; a miss, as a reason for caution.</li>
@@ -333,7 +334,10 @@ def holidays(arts):
            ("Benzinga via Webull: Bank of America on the midterm-year cycle", "https://www.webull.com/news/14157021287711745"),
            ("AARP: 2026 U.S. stock market holidays and early closes", "https://www.aarp.org/money/personal-finance/stock-market-holidays/"),
            ("TMX Group: 2026 holiday operating schedule", "https://www.financialcontent.com/article/newsfile-2026-12-2-tmx-group-holiday-operating-schedule"),
-           ("Portfolio Terminal: tax-loss harvesting deadline 2026", "https://portfolio-terminal.com/blog/tax-loss-harvesting-deadline-2026")]
+           ("Portfolio Terminal: tax-loss harvesting deadline 2026", "https://portfolio-terminal.com/blog/tax-loss-harvesting-deadline-2026"),
+           ("FRED: S&P 500 daily closes (SP500); the 2018 Santa window ran from the Dec 21 close of 2,416.62 to 2,447.89 on Jan 3, 2019", "https://fred.stlouisfed.org/series/SP500"),
+           ("IRS: wash sales (30 days before or after; the loss is added to the new shares' basis)", "https://apps.irs.gov/app/vita/content/10s/10_04_011.jsp"),
+           ("Canada Revenue Agency: Capital Gains (T4037), superficial loss", "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4037/capital-gains.html")]
     arts.shell(path, "macro", PIECES[1][2], PIECES[1][3], body, src, date=DATE, free=True,
                related=_keep_reading(arts, depth, path))
 
@@ -352,8 +356,8 @@ def night(arts):
         ["8 p.m. – 9 p.m.", "–", "One-hour pause for maintenance; Friday's 8 p.m. ends the week"],
     ])
     start = _table(["Measure", "Starting point", "Source"], [
-        ["Overnight share of volume", "About 0.9% of average daily shares; 0.8% of dollar volume in August 2026", "SEC staff data, via Reuters"],
-        ["Growth", "Overnight volume up 359% in a year", "SEC staff data"],
+        ["Overnight share of volume, before the launch", "About 0.9% of average daily shares; 0.8% of dollar volume in August 2026", "SEC staff data, via Reuters"],
+        ["Growth before the launch", "Overnight volume up 359% in a year", "SEC staff data"],
         ["Who trades", "Foreign accounts: about 37% of overnight shares and 24% of dollars. Asian retail investors are the main demand", "SEC; Citi's Michael Masone"],
         ["What trades", "The 10 busiest names, mostly large technology stocks and leveraged ETFs, are about half the volume", "J.P. Morgan"],
         ["Cost", "S&amp;P 500 stocks' bid-ask spreads about 3.1 times wider than in the day", "Citadel Securities, via J.P. Morgan"],
@@ -362,7 +366,7 @@ def night(arts):
     ])
     body = f"""
 <div class="prose">
-{arts_p("At 9 p.m. Eastern on Sunday, December 6, U.S. stocks started trading 23 hours a day, five days a week. Nasdaq, NYSE Arca, Cboe EDGX, MEMX and the 24X National Exchange all opened overnight sessions. The first night ran smoothly and quietly.",
+{arts_p("At 9 p.m. Eastern on Sunday, December 6, U.S. exchanges started trading stocks 23 hours a day, five days a week, with a daily 8 to 9 p.m. break. Nasdaq, NYSE Arca and Cboe EDGX opened overnight sessions, and MEMX and the 24X National Exchange moved to the same hours. On the first night EDGX alone handled about 33.1 million shares across about 132,000 trades, Cboe said. Overnight trading itself isn't new: some stocks already traded at night on alternative trading systems such as Blue Ocean, through some brokers. What changed is that the main exchanges now run the session. Which stocks and order types you can use at night still varies by broker and by stock.",
         "The short verdict: longer hours change <em>when</em> news reaches prices far more than <em>how much</em> gets traded. For now the night session is thin, costly and best used sparingly. Over time it will change how gaps, earnings reactions and news from Asia show up in U.S. stocks.")}
 <h2 class="h2">The new trading day</h2>
 {arts_p("The only gap left is one hour each evening. NYSE-listed stocks trade overnight through NYSE Arca and the other venues; the NYSE's main floor keeps its hours.")}
@@ -370,14 +374,14 @@ def night(arts):
 {sessions}
 <div class="prose">
 <h2 class="h2">Where night trading starts from</h2>
-{arts_p("It launches small: under 1% of daily volume, with spreads about three times wider than during the day.")}
+{arts_p("It starts small: before the launch, overnight trading was under 1% of daily volume, with spreads about three times wider than during the day.")}
 </div>
 {start}
 <div class="prose">
 {arts_p("The big institutions are waiting. Citi said it would not trade the new session on day one, and BlackRock's head of electronic trading said overnight liquidity isn't yet good enough for institutional orders. That leaves the night largely to individual traders, many of them overseas, and the market makers serving them.")}
 <h2 class="h2">Seven ways it changes trading</h2>
 <ol>
-<li><b>The open moves to Sunday night.</b> Weekend news used to hit at 9:30 Monday morning. Now the first reaction comes at 9 p.m. Sunday, in thin trading, and much of the gap is set before New York wakes up.</li>
+<li><b>The open moves to Sunday night.</b> On the main exchanges, weekend news used to reach prices only on Monday morning. Now the first exchange reaction comes at 9 p.m. Sunday, in thin trading, and much of the gap is set before New York wakes up.</li>
 <li><b>Earnings get a second act.</b> A company that reports at 4:05 p.m. now trades through after-hours, an hour's pause, and all night. Reactions can overshoot in thin books and partly reverse once regular volume returns, so the overnight price is a weaker guide to the next close than it looks.</li>
 <li><b>Asia gets a vote.</b> The overnight session runs through Asian business hours. Investors there can react to their own markets, to Taiwan chip news or to yen moves directly in U.S. stocks, not just through futures. On weekdays that ties U.S. stocks more closely to Asia and to crypto, which never closes.</li>
 <li><b>The 4 p.m. close matters more, not less.</b> Index closes, fund values and the prices benchmarks use are still set at 4 p.m. With overnight volume spread thin, the closing auction stays the deepest pool of the day.</li>
@@ -388,7 +392,7 @@ def night(arts):
 <h2 class="h2">What it means for this site</h2>
 {arts_p(f"The plays here run on daily closes, so nothing in their rules changes. An overnight move counts only if it holds into the next 4 p.m. close, which is a sensible filter for headlines that hit at 2 a.m. The <a href=\"{h('markets/')}\">Markets page</a> and every stock page still update after the close each night.")}
 <h2 class="h2">This week</h2>
-{arts_p("The first full week of 23-hour trading lands on the Fed decision (Wednesday, 2 p.m.), Nvidia's filing deadline and November consumer prices (Thursday, 8:30 a.m.). For the first time, investors in Asia can reposition in U.S. stocks overnight between the Fed and the inflation report. Expect bigger, faster moves off-hours around both, and judge the result by the regular-session close. <a href=\"" + h(COIN) + "\">Where the market stands going in</a>.")}
+{arts_p("The first full week of 23-hour trading lands on the Fed decision (Wednesday, 2 p.m.), Nvidia's filing deadline and November consumer prices (Thursday, 8:30 a.m.). With the main exchanges open overnight, investors in Asia can reposition in U.S. stocks between the Fed and the inflation report. Expect bigger, faster moves off-hours around both, and judge the result by the regular-session close. <a href=\"" + h(COIN) + "\">Where the market stands going in</a>.")}
 <h2 class="h2">For Canadian investors</h2>
 {arts_p("Canadian companies with U.S. listings trade in the U.S. night session like any other stock, while the TSX keeps its own hours. An interlisted stock's U.S. price can move overnight before Toronto opens, as it already could in U.S. pre-market trading, just over a longer stretch. Whether a broker offers the night session at all, and which order types it allows, varies from one to the next.")}
 <h2 class="h2">What trading at night costs</h2>
@@ -412,6 +416,10 @@ def night(arts):
            ("CNBC: 23/5 stock trading risks for retail investors", "https://www.cnbc.com/2026/12/07/23-5-stock-trading-risks-retail-investors.html"),
            ("QUE.com: the first night of 23-hour trading", "https://que.com/wall-street-just-stopped-sleeping-23-hour-trading-is-live-and-the-first-night-was-quieter-than-the-headlines/"),
            ("Trading and Investment News: five exchanges and overnight volume, Dec 7, 2026", "https://www.tradingandinvestmentnews.co.uk/fed-decision-cpi-futures-slide/"),
-           ("Robinhood: extended-hours order rules", "https://robinhood.com/us/en/support/articles/360001226766/extendedhours-trading/")]
+           ("Robinhood: extended-hours order rules", "https://robinhood.com/us/en/support/articles/360001226766/extendedhours-trading/"),
+           ("Dow Jones via Morningstar: NYSE and Nasdaq open overnight, alternative trading systems such as Blue Ocean came first, Dec 4, 2026", "https://www.morningstar.com/news/dow-jones/202612045049/nyse-and-nasdaq-are-about-to-open-overnight-its-only-the-beginning"),
+           ("Cboe: EDGX moves to 23x5 trading, effective December 6, 2026", "https://www.cboe.com/notices/content/?id=60738"),
+           ("Cboe: EDGX overnight trading FAQ (daily one-hour pause, 8 to 9 p.m. ET)", "https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-u.s.-equities-overnight-trading-faq/cboe-edgx-equities-overnight-trading-faq"),
+           ("Reuters via Kitco: Wall Street extends the day, first-night EDGX volume, Dec 7, 2026", "https://www.kitco.com/news/off-the-wire/2026-12-07/wall-street-extends-day-faces-test-overnight-liquidity")]
     arts.shell(path, "macro", PIECES[2][2], PIECES[2][3], body, src, date=DATE, free=True,
                related=_keep_reading(arts, depth, path))
