@@ -14,7 +14,7 @@
  "equity": -7669100000.0,
  "equity_date": "2026-09-30",
  "exchange": "NMS",
- "fetched": "2026-12-13",
+ "fetched": "2026-12-14",
  "fiftyTwoWeekHigh": 112.12,
  "fiftyTwoWeekLow": 83.02,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 22435999744,
  "totalRevenue": 37910601728,
  "total_debt_bs": 22413600000.0,
- "trailingEps": 2.2,
- "trailingPE": 46.70909,
+ "trailingEps": 2.21,
+ "trailingPE": 46.497738,
  "trailingPegRatio": null,
  "website": "https://www.starbucks.com"
 }
