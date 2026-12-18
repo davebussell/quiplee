@@ -25,7 +25,7 @@ from .media import page_art, PAGE_ART
 e = html.escape
 PRICE = "$5"
 LOCKED_PREFIXES = ("picks/", "articles/", "rules/")
-OPEN_PATHS = {"articles/"}          # the hub stays open
+OPEN_PATHS = {"articles/", "articles/choosing-stocks-when-ai-gets-cheaper/"}
 LOCK_SVG = ('<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" '
             'stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>')
 

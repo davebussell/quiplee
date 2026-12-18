@@ -106,5 +106,6 @@ export const config = {
     "/articles/did-we-see-it-coming", "/articles/did-we-see-it-coming/", "/articles/did-we-see-it-coming/index.html",
     "/articles/correction-to-coin-flip", "/articles/correction-to-coin-flip/", "/articles/correction-to-coin-flip/index.html",
     "/articles/trading-the-holidays", "/articles/trading-the-holidays/", "/articles/trading-the-holidays/index.html",
+    "/articles/choosing-stocks-when-ai-gets-cheaper", "/articles/choosing-stocks-when-ai-gets-cheaper/", "/articles/choosing-stocks-when-ai-gets-cheaper/index.html",
     "/articles/the-23-hour-market", "/articles/the-23-hour-market/", "/articles/the-23-hour-market/index.html"],
 };
