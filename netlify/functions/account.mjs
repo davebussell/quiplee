@@ -36,6 +36,7 @@ import {
   FREE_UNTIL_LABEL, ptCookie, cleanRules, memberCookie, hasPaidCookie,
 } from "../lib/account.mjs";
 import { checkPassword } from "../lib/qm.mjs";
+import { researchAccess } from "../lib/research-access.mjs";
 import { confirmMsg, resetMsg, ownerMsg } from "../lib/accountmail.mjs";
 import { enqueue, VALID, EXCLUDED } from "../lib/watchq.mjs";
 import { createKey, revokeKey } from "../lib/agentkeys.mjs";
@@ -386,6 +387,7 @@ export default async (req, context) => {
     if (route === "confirm" && req.method === "GET") return await confirm(url, s);
     if (route === "unsubscribe") return await unsubscribe(req, url, s);
     if (req.method === "GET") {
+      if (route === "research-access") return await researchAccess(req, s, session);
       if (route === "me") {
         const sess = await session(req, s);
         if (!sess) return reply({ signed_in: false, free_until: FREE_UNTIL_LABEL });
