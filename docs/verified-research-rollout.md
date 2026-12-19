@@ -27,3 +27,7 @@ Before and after, capture public homepage, educational articles, methodology, re
 ## First public rendering slice
 
 `tools/qstrat/public_research.py` builds anonymous homepage and stock-detail candidates without accepting signal values or charts. They render at existing canonical URL shapes, give a deliberately fictional example and attach no screener assets. Production does not yet call these renderers. Test with `python -m unittest discover -s tests -p 'test_public_research.py'`; the stub asserts content stays useful without reading live results. Before activation, wire these as anonymous variants, authorize the matching current data server-side, validate exact ticker metadata against the public universe, then use a staging browser and actual public snapshots for SEO/AEO parity. These fixtures do not establish parity, live crawlability or index coverage.
+
+## Proposed sign-in notice
+
+The two draft-only public research templates place a short permitted-use notice immediately before “Sign in or create an account.” This is informational draft copy, not a replacement for applicable terms or a new click-through agreement. It covers protected live analysis only, retains legal exceptions, third-party rights and separate paid/API agreements, and does not change billing, terms or public educational crawler access. Review against current terms and data-provider agreements before activating any gate.

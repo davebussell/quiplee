@@ -9,6 +9,14 @@ import re
 
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,79}\Z", re.ASCII)
 FREE_ARTICLE = "articles/choosing-stocks-when-ai-gets-cheaper/"
+PERMITTED_USE = (
+    "A free account permits personal use of the site's protected live analysis. "
+    "Except where permitted by applicable law or by a separate agreement, you need "
+    "prior written permission for automated access (including AI agents, scripts and bulk "
+    "scraping), reproduction, redistribution, resale or use for training AI. "
+    "Third-party data providers retain their rights. This notice does not change "
+    "existing paid subscriber or API rights."
+)
 
 
 def _educational(h):
@@ -35,7 +43,9 @@ def _login(h):
     return ('<section id="screen" class="card" aria-labelledby="research-title">'
             '<h2 id="research-title">Current research</h2>'
             '<p>Open the current readings with a free account and verified email.</p>'
-            f'<p><a class="btn primary" href="{escape(h("me/"), quote=True)}">Sign in or create an account</a></p></section>')
+            f'<p class="small muted" id="research-permitted-use">{escape(PERMITTED_USE)}</p>'
+            f'<p><a class="btn primary" aria-describedby="research-permitted-use" '
+            f'href="{escape(h("me/"), quote=True)}">Sign in or create an account</a></p></section>')
 
 
 def public_home(site):

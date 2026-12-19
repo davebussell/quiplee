@@ -3,7 +3,7 @@ import unittest
 from html import escape
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from qstrat.public_research import FREE_ARTICLE, public_home, public_stock
+from qstrat.public_research import FREE_ARTICLE, PERMITTED_USE, public_home, public_stock
 
 class Fixture:
     def __getattr__(self, key):
@@ -34,6 +34,17 @@ class PublicResearchTest(unittest.TestCase):
         self.assertIn('&lt;Example Co&gt; (EX)', response)
         self.assertNotIn('<Example Co>', response)
         self.assertIn('../../method/', response)
+
+    def test_notice_appears_before_cta_on_both_previews(self):
+        for page in (public_home(Fixture()), public_stock(
+                Fixture(), slug="example-co", name="Example Co", symbol="EX")):
+            self.assertIn('aria-describedby="research-permitted-use"', page)
+            self.assertIn(escape(PERMITTED_USE), page)
+            self.assertLess(page.index('id="research-permitted-use"'), page.index('Sign in or create an account'))
+            for text in ('prior written permission', 'AI agents', 'bulk scraping',
+                         'reproduction', 'redistribution', 'resale', 'training AI',
+                         'applicable law', 'Third-party data providers', 'subscriber or API rights'):
+                self.assertIn(text, page)
 
     def test_invalid_stock_path_rejected(self):
         with self.assertRaises(ValueError):
