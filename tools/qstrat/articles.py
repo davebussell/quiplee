@@ -126,6 +126,13 @@ class Articles:
         crumbs = f'<nav class="crumbs"><a href="{h("articles/")}">Articles</a><span>/</span><a href="{h("articles/")}#{bucket}">{e(bname)}</a></nav>'
         head = f'<header class="pair-head{art_cls}">{art}<p class="eyebrow">{e(bname)} · {e(when)}</p><h1 class="h1">{title}</h1><p class="lede">{dek}</p></header>'
         if not free:      # free pieces are left out of the paywall (member-gate.js excludedPath)
+            if path.startswith("articles/stocks/"):
+                public_ticker = next((t for t in self.s.universe if t["slug"] == slug), None)
+                if not public_ticker:
+                    return
+                plain = public_ticker["name"] + " (" + public_ticker["short"] + ") · stock brief"
+                desc = "Verify your email to read the latest trading signals, business trends and risk analysis for " + public_ticker["name"] + "."
+                head = f'<header class="pair-head"><h1 class="h1">{e(plain)}</h1><p class="lede">{e(desc)}</p></header>'
             locked_page(self.s, path, plain, desc or html.unescape(dek), head, what="report", active="articles/", crumbs=crumbs)
 
     def gauge_table(self, depth):

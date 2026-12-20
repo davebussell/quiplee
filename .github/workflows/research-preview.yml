@@ -1,0 +1,35 @@
+name: Verify research preview
+on:
+  push:
+    branches: [verified-research-foundation]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check verified access and public rendering
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          node --test tests/*.test.mjs
+          python -m compileall -q tools
+          python -m unittest discover -s tests
+      - name: Inspect this commit's public Netlify preview
+        env:
+          BASE: https://deploy-preview-2--bethepuck.netlify.app
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python -c 'import os,sys; sys.path.insert(0, "tools"); import smoke; sys.exit(0 if smoke.wait_for_commit(os.environ["BASE"],os.environ["GITHUB_SHA"],24) else 1)'
+          python tools/check_research.py "$BASE"
+          python tools/smoke.py "$BASE"
