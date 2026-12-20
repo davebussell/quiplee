@@ -14,7 +14,7 @@
  "equity": 998387000.0,
  "equity_date": "2025-12-31",
  "exchange": "TOR",
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "fiftyTwoWeekHigh": 18.22,
  "fiftyTwoWeekLow": 14.57,
  "financialCurrency": "CAD",
@@ -34,7 +34,7 @@
  "operatingCashflow": 268649984,
  "operatingMargins": 0.58583,
  "payoutRatio": 1.1489,
- "pegRatio": 0.72,
+ "pegRatio": 0.71,
  "priceToBook": 2.677305,
  "priceToSalesTrailing12Months": 7.8220544,
  "profitMargins": 0.43857,
@@ -56,8 +56,8 @@
  "totalDebt": 250415008,
  "totalRevenue": 348167008,
  "total_debt_bs": 284652000.0,
- "trailingEps": 0.94,
- "trailingPE": 17.670214,
+ "trailingEps": 0.93,
+ "trailingPE": 17.860216,
  "trailingPegRatio": null,
  "website": "https://www.freeholdroyalties.com"
 }

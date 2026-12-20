@@ -14,9 +14,9 @@
  "equity": 17828000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NYQ",
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "fiftyTwoWeekHigh": 81.42,
- "fiftyTwoWeekLow": 25.8,
+ "fiftyTwoWeekLow": 25.9,
  "financialCurrency": "USD",
  "forwardEps": 2.77172,
  "forwardPE": 16.982235,
@@ -56,8 +56,8 @@
  "totalDebt": 3427000064,
  "totalRevenue": 13669000192,
  "total_debt_bs": 2354000000.0,
- "trailingEps": 0.57,
- "trailingPE": 82.57895,
+ "trailingEps": 0.58,
+ "trailingPE": 81.155174,
  "trailingPegRatio": null,
  "website": "https://www.st.com"
 }

@@ -14,7 +14,7 @@
  "equity": 10444865000.0,
  "equity_date": "2026-09-30",
  "exchange": "TOR",
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "fiftyTwoWeekHigh": 131.97,
  "fiftyTwoWeekLow": 83.34,
  "financialCurrency": "CAD",
@@ -34,7 +34,7 @@
  "operatingCashflow": 2479406080,
  "operatingMargins": 0.16320999,
  "payoutRatio": 0.0594,
- "pegRatio": 1.44,
+ "pegRatio": 1.45,
  "priceToBook": 2.3482523,
  "priceToSalesTrailing12Months": 1.4803027,
  "profitMargins": 0.10937,
@@ -56,8 +56,8 @@
  "totalDebt": 4073341952,
  "totalRevenue": 16573608960,
  "total_debt_bs": 3955847000.0,
- "trailingEps": 8.58,
- "trailingPE": 14.009324,
+ "trailingEps": 8.52,
+ "trailingPE": 14.10798,
  "trailingPegRatio": null,
  "website": "https://www.cgi.com"
 }

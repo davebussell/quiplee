@@ -14,7 +14,7 @@
  "equity": 3052000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NYQ",
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "fiftyTwoWeekHigh": 307.04,
  "fiftyTwoWeekLow": 185.02,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 8178999808,
  "totalRevenue": 13080999936,
  "total_debt_bs": 8680000000.0,
- "trailingEps": 13.13,
- "trailingPE": 20.49581,
+ "trailingEps": 12.66,
+ "trailingPE": 21.256714,
  "trailingPegRatio": null,
  "website": "https://www.ryder.com"
 }

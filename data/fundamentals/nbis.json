@@ -14,7 +14,7 @@
  "equity": 4594000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "fiftyTwoWeekHigh": 299.86,
  "fiftyTwoWeekLow": 73.52,
  "financialCurrency": "USD",
@@ -56,7 +56,7 @@
  "totalDebt": 16096600064,
  "totalRevenue": 2189799936,
  "total_debt_bs": 4973100000.0,
- "trailingEps": -0.26,
+ "trailingEps": -0.28,
  "trailingPE": null,
  "trailingPegRatio": null,
  "website": "https://nebius.com"

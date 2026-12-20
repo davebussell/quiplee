@@ -14,7 +14,7 @@
  "equity": 3531497000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "fiftyTwoWeekHigh": 1714.09,
  "fiftyTwoWeekLow": 906.33,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 21371000,
  "totalRevenue": 3738391040,
  "total_debt_bs": 19972000.0,
- "trailingEps": 18.24,
- "trailingPE": 84.302086,
+ "trailingEps": 18.13,
+ "trailingPE": 84.813576,
  "trailingPegRatio": null,
  "website": "https://www.monolithicpower.com"
 }

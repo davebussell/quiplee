@@ -14,7 +14,7 @@
  "equity": 10379000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "fiftyTwoWeekHigh": 89.77,
  "fiftyTwoWeekLow": 58.75,
  "financialCurrency": "USD",
@@ -41,7 +41,7 @@
  "quickRatio": 0.881,
  "quoteType": "EQUITY",
  "recommendationKey": "buy",
- "recommendationMean": 2.04,
+ "recommendationMean": 2.0,
  "returnOnAssets": 0.04992,
  "returnOnEquity": 0.20014,
  "revenueGrowth": 0.072,
@@ -56,8 +56,8 @@
  "totalDebt": 10407000064,
  "totalRevenue": 21636999168,
  "total_debt_bs": 10463000000.0,
- "trailingEps": 4.73,
- "trailingPE": 16.473572,
+ "trailingEps": 4.8,
+ "trailingPE": 16.233332,
  "trailingPegRatio": null,
  "website": "https://www.gehealthcare.com"
 }

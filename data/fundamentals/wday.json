@@ -14,7 +14,7 @@
  "equity": 7805000000.0,
  "equity_date": "2026-01-31",
  "exchange": "NMS",
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "fiftyTwoWeekHigh": 227.49,
  "fiftyTwoWeekLow": 110.36,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 6200999936,
  "totalRevenue": 10428999680,
  "total_debt_bs": 3821000000.0,
- "trailingEps": 4.87,
- "trailingPE": 33.677616,
+ "trailingEps": 4.94,
+ "trailingPE": 33.200405,
  "trailingPegRatio": null,
  "website": "https://www.workday.com"
 }

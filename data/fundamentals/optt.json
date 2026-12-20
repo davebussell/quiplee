@@ -14,7 +14,7 @@
  "equity": 12476000.0,
  "equity_date": "2026-04-30",
  "exchange": "ASE",
- "fetched": "2026-12-19",
+ "fetched": "2026-12-20",
  "fiftyTwoWeekHigh": 143.04636,
  "fiftyTwoWeekLow": 0.17,
  "financialCurrency": "USD",
@@ -56,7 +56,7 @@
  "totalDebt": 9818000,
  "totalRevenue": 4258000,
  "total_debt_bs": 12467000.0,
- "trailingEps": -50.03,
+ "trailingEps": -37.9,
  "trailingPE": null,
  "trailingPegRatio": null,
  "website": "https://www.oceanpowertechnologies.com"
