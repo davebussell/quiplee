@@ -313,14 +313,14 @@ async function resend(req, context, s, sess) {
 async function confirm(url, s) {
   const p = readLink(url.searchParams.get("t"), "ec");
   if (!p) return redirectWith("/me/?confirm=expired");
-  let ok = false;
+  let firstConfirmation = false;
   const result = await updateAccount(s, p.u, (a) => {
     if (!a.email || emailTag(a.email) !== p.e) return { error: "changed" };
-    ok = true;
+    firstConfirmation = !a.email_ok;
     return { ...a, email_ok: true, email_confirmed: a.email_confirmed || new Date().toISOString() };
   });
-  if (ok && !result.error) await metric(s, p.u, updateAccount, "verified");
-  return redirectWith(ok && !result.error ? "/me/?confirmed=1" : "/me/?confirm=expired");
+  if (firstConfirmation && !result.error) await metric(s, p.u, updateAccount, "verified");
+  return redirectWith(!result.error ? "/me/?confirmed=1" : "/me/?confirm=expired");
 }
 
 async function forgot(req, context, s) {

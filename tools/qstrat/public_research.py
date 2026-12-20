@@ -55,7 +55,9 @@ def public_home(site):
 <section class="pair-head"><p class="eyebrow">Market research, explained</p>
 <h1 class="h1">Learn what trading strategies measure and why they disagree.</h1>
 <p class="lede">Be The Puck separates market conditions, agreement among published trading rules,
-and a rating that considers other factors. Learn each measure before comparing them.</p></section>
+and a rating that considers other factors. Learn each measure before comparing them.</p>
+<div class="hero-links"><a class="btn primary" href="#screen">Open live research</a>
+<a class="btn" href="{h('stocks/')}">Browse covered stocks</a></div></section>
 <section class="card prose" aria-labelledby="measure-title"><h2 id="measure-title">What each measure tells you</h2>
 <dl><dt>Market weather</dt><dd>Broad indicators put market conditions in historical context.
 They do not forecast the date of a correction.</dd>
@@ -69,7 +71,7 @@ depend on the method, not the label alone.</dd></dl>{_educational(h)}</section>
                       body, active="")
 
 
-def public_stock(site, *, slug, name, symbol):
+def public_stock(site, *, slug, name, symbol, group=None):
     """Render durable educational copy at the stock's existing canonical URL.
 
     Call with separately selected public metadata, never a result mapping; requested
@@ -80,11 +82,14 @@ def public_stock(site, *, slug, name, symbol):
     path = "stocks/" + slug + "/"
     h = lambda p: site.href(path.count("/"), p)
     label = f"{name} ({symbol})"
+    category = escape(group or "Stock research")
     body = f"""
-<section class="pair-head"><p class="eyebrow">Stock research guide</p>
+<section class="pair-head"><p class="eyebrow">{category} · Research guide</p>
 <h1 class="h1">{escape(label)}</h1>
 <p class="lede">How to read research for {escape(label)}: understand the difference between
-published-rule agreement, a combined rating and the risk of a large decline.</p></section>
+published-rule agreement, a combined rating and the risk of a large decline.</p>
+<div class="hero-links"><a class="btn primary" href="#screen">Open {escape(symbol)} research</a>
+<a class="btn" href="{h('articles/stocks/'+slug+'/')}">View stock brief</a></div></section>
 <section class="card prose" aria-labelledby="how-title"><h2 id="how-title">Questions to ask before comparing stocks</h2>
 <ol><li>Do the rules use the same price history and return window?</li>
 <li>Did tests account for trading costs and compare against holding?</li>
@@ -130,7 +135,7 @@ def build_previews(site):
                 if parts[0] == "stocks" and not t:
                     continue  # never advertise a reader-requested ticker
                 if t and len(parts)==2:
-                    site.add("locked/"+path, public_stock(site, slug=t["slug"], name=t["name"], symbol=t["short"]))
+                    site.add("locked/"+path, public_stock(site, slug=t["slug"], name=t["name"], symbol=t["short"], group=t.get("group")))
                     continue
                 play = plays.get(parts[-1])
                 if not play:

@@ -59,8 +59,8 @@
     return true;
   }
   function notices() {
-    if (q.get('welcome')) { toast('Welcome to Be The Puck. Add a few stocks to My stocks to get started.'); clean(['welcome']); }
-    if (q.get('confirmed')) { toast('Email confirmed. Alerts can reach you now.'); clean(['confirmed']); }
+    if (q.get('welcome')) { toast('Check your email to confirm your address and open live research.'); clean(['welcome']); }
+    if (q.get('confirmed')) { toast('Email confirmed. Your free research is ready.'); clean(['confirmed']); }
     if (q.get('confirm') === 'expired') { toast('That confirm link has expired or was replaced. Send a new one below.', 'warn'); clean(['confirm']); }
     if (q.get('pwreset')) { toast('New password saved. You are signed in.'); clean(['pwreset']); }
   }
@@ -414,7 +414,7 @@
     }
     if (!A.email_ok) {
       return '<div class="me-note"><b>Confirm your email</b> to open current research. Alerts are optional. ' +
-        (A.mail_on ? 'We sent a link to ' + esc(A.email) + '. <button type="button" class="linkish" data-resend>Send it again</button>'
+        (A.mail_on ? 'Check your inbox for a link at ' + esc(A.email) + '. <button type="button" class="linkish" data-resend>Send it again</button>'
           : 'Emails switch on shortly; your link to ' + esc(A.email) + ' will arrive as soon as they do.') + '</div>';
     }
     return '';
@@ -598,6 +598,13 @@
   function draw() {
     NEAR = {};                                     // weights or plays may have changed: work the flip prices out again
     var box = $('[data-me-in]');
+    if (!A.email_ok) {
+      box.innerHTML = '<section class="pair-head"><h1 class="h1">Verify your email to open research</h1>' +
+        notice() + '<p>Already confirmed on another device? <a href="/me/">Check again</a></p></section>' + accountCard();
+      box.hidden = false;
+      wire(box, []);
+      return;
+    }
     var local = [];
     try { var v = JSON.parse(localStorage.getItem('quiplee.watch.v1') || 'null'); local = ((v && v.items) || []).map(function (x) { return x.sym; }).filter(function (s) { return R.t[s] && (A.follow || []).indexOf(s) < 0; }); } catch (e) { /* storage off */ }
     box.innerHTML =
@@ -697,7 +704,7 @@
   function wire(box, local) {
     LOCAL = local;
     var input = $('[data-add-q]', box), sug = $('[data-sug]', box);
-    input.addEventListener('input', function () {
+    if (input) input.addEventListener('input', function () {
       var ps = pieces(input.value), multi = ps.length > 1 || /[,;]\s*$/.test(input.value);
       var last = /[,;]\s*$/.test(input.value) ? '' : (ps[ps.length - 1] || '');
       var list = suggest(last), html = '';
@@ -711,7 +718,7 @@
       sug.innerHTML = html;
       sug.hidden = !html;
     });
-    input.addEventListener('keydown', function (e) {
+    if (input) input.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;
       e.preventDefault();
       var ps = pieces(input.value);
@@ -847,7 +854,7 @@
           if (kind === 'delete') { location.href = '/me/'; return; }
           if (kind === 'password') { out.className = 'auth-msg ok'; out.textContent = 'Password changed.'; f.reset(); return; }
           var after = body.alerts ? BP.post('alerts', { on: true }) : Promise.resolve();
-          after.then(function () { return BP.me(true); }).then(function (a) { A = a; draw(); toast(j.mail ? 'Check your inbox to confirm the new address.' : 'Email saved.'); });
+          after.then(function () { location.replace('/me/'); });
         });
       });
     });

@@ -223,6 +223,12 @@ def main():
             fails.append(f"stale data: prices as of {b['asof']}, {age} days ago")
     except Exception as ex:
         fails.append(f"no build.json: {ex}")
+    if not args.local and "bethepuck.com" in base:
+        from check_research import verify
+        try:
+            verify(base)
+        except Exception as err:
+            fails.append(f"research access: {err!r}")
     fails += agent_checks(base)
     fails += asyncio.run(run(base, args.local))
     print()

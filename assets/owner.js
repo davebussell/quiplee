@@ -28,6 +28,15 @@
         tile('New this week', a.new_7d, a.new_30d + ' in the last 30 days') +
         tile('Signal emails', s.total, s.confirmed + ' confirmed, without an account');
       t.hidden = false;
+      if (Array.isArray(x.j.research_days) && $('[data-research-summary]')) {
+        $('[data-research-rows]').innerHTML = x.j.research_days.map(function (row) {
+          var cells = ['registered','verified','research','research_return','follow'].map(function (event) {
+            return '<td class="r">' + (row[event] == null ? '–' : esc(row[event])) + '</td>';
+          });
+          return '<tr><td class="nowrap">' + esc(row.day) + '</td>' + cells.join('') + '</tr>';
+        }).join('');
+        $('[data-research-summary]').hidden = false;
+      }
       $('[data-owner-rows]').innerHTML = (x.j.recent || []).map(function (u) {
         return '<tr><td><b>' + esc(u.name) + '</b></td><td class="nowrap">' + esc(when(u.created)) + '</td><td>' + esc(u.email || '–') + '</td>' +
           '<td>' + (u.email_confirmed ? 'Yes' : '<span class="muted">Not yet</span>') + '</td><td class="r">' + esc(u.follows) + '</td>' +

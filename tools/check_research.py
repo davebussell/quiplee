@@ -26,6 +26,8 @@ def verify(base):
         assert "data-research-login" in html and "data-sig-why" not in html and "data/screen.json" not in html, path
         assert 'rel="canonical" href="https://bethepuck.com' + path + '"' in html, path
         assert "January 1, 2027" not in html, path
+    assert "Fictional example" in read(base, "/rules/")
+    assert "plays in" not in read(base, "/articles/stocks/mu/").split("</title>")[0].lower()
     for path in ["/members/", "/me/", "/method/", "/learn/", "/articles/choosing-stocks-when-ai-gets-cheaper/"]:
         html = read(base, path)
         assert "January 1, 2027" not in html and "data-research-login" not in html, path

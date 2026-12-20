@@ -97,7 +97,7 @@ def page(site, c):
     for s in c["trial_plays"] + c["related_plays"]:
         p = PLAY[s]
         sm = site.strat_summary(p) if not p.get("benchmark") else None
-        rec = (f'<span class="classic-rec"><b>{pct(sm["bat"], sign=False, d=0)}</b> of {sm["calls"]:,} calls right · in on {sm["in_now"]} of {sm["n"]} stocks now</span>'
+        rec = (f'<span class="classic-rec"><b>{pct(sm["bat"], sign=False, d=0)}</b> of {sm["calls"]:,} calls right against completed market moves</span>'
                if sm and sm.get("bat") is not None else "")
         plays += (f'<a class="card classic-play" href="{h("strategies/" + s + "/")}"><span class="eyebrow">{"Coded from it · being graded · " if p.get("trial") else ""}{e(FAMILY[p["family"]][0] if p["family"] in FAMILY else "The benchmark")}</span>'
                   f'<span class="play-nm">{play_name_html(p)}</span><span class="small">{e(p.get("oneline") or "")}</span>{rec}</a>')
