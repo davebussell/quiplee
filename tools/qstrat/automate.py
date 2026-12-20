@@ -309,7 +309,7 @@ def with_claude(A):
 <p>It isn't a robot that trades for you. Be The Puck is not a broker or an adviser and never places trades: its connector and API can only read. Claude isn't a broker either. A few brokers now let an AI place orders without asking; they're described at the end, factually, and none of the setups here uses them.</p></section>
 
 <section class="card prose auto-need"><p class="eyebrow">What you need</p><ul>
-<li><b>A Be The Puck member key.</b> Membership is {PRICE} a month, and every member tool is free for any account until {FREE_UNTIL}. The key unlocks your own weights, the factor points behind each score, the closes that would flip each call, the screener and market conditions. Without one, the free sample still answers the standard signal on one stock at a time. <a href="{h('developers/')}#key">How to get a key</a>.</li>
+<li><b>A Be The Puck member key.</b> Verify your email and request a personal key on the account page. The key unlocks your own weights, the factor points behind each score, the closes that would flip each call, the screener and market conditions. Without one, the free sample lists covered names and research links. <a href="{h('developers/')}#key">How to get a key</a>.</li>
 <li><b>Claude, with Be The Puck added as a connector.</b> Custom connectors work on every Claude plan; a free account can add one. Steps below.</li>
 <li><b>An account at a registered broker.</b> <a href="{h(DIR)}">The broker directory</a> lists {len(BROKERS)} in Canada and the U.S., with which ones take a practice account, your own program or an AI assistant.</li>
 <li><b>Your rules, written down</b>, before any of the rest.</li></ul></section>

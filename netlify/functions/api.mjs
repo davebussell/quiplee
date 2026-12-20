@@ -27,7 +27,7 @@ function send(ans, extra = {}) {
   if (A.bannedHit(JSON.stringify(body))) ({ status, body } = A.errorAnswer(404, A.NOT_COVERED, body.tier === "member" ? "member" : "free"));
   const ok = status < 300;
   return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8",
-    "cache-control": ok ? "private, max-age=300" : "no-store", vary: "authorization", ...CORS, ...extra } });
+    "cache-control": "private, no-store", vary: "authorization", ...CORS, ...extra } });
 }
 
 function about(tier) {
@@ -39,7 +39,7 @@ function about(tier) {
     docs: A.DEV_URL, openapi: A.SITE + "/openapi.json", mcp: A.SITE + "/mcp", llms: A.SITE + "/llms.txt",
     tiers: { free: `No key: stock and search, ${FREE_PER_DAY} calls a day from one address.`,
       member: `A personal key from your account page (Authorization: Bearer <key>): everything, ${KEY_PER_DAY.toLocaleString("en-US")} calls a day.` },
-    endpoints: [ep("/api/v1/stock/{ticker}", "The standard signal, score, plays in and the read on one name", "free"),
+    endpoints: [ep("/api/v1/stock/{ticker}", "Company profile and research link. Signal and score require a verified key.", "free"),
       ep("/api/v1/search?q=", "Covered names by ticker or company name", "free"),
       ep("/api/v1/screen", "Filter and sort every public name by signal, market, group and plays in", "member"),
       ep("/api/v1/plays", "Every play, its family, the people behind it and how often it has been right", "member"),

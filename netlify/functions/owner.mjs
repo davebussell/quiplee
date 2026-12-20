@@ -83,6 +83,20 @@ export async function stats({ withEmail = false, since = null } = {}) {
     subscribers: subs,
     recent: rows.slice(0, withEmail ? 50 : 10).map(pick),
   };
+  if (withEmail) {
+    // Aggregate counts only. Keep these off the monitoring token and subscriber lists.
+    out.research_days = await Promise.all(Array.from({length:7}, async (_, i) => {
+      const day = new Date(t - i * DAY).toISOString().slice(0,10);
+      const events = ["registered", "verified", "research", "research_return", "follow"];
+      const counts = await Promise.all(events.map(async event => {
+        try {
+          const row = await s.get("metrics/" + day + "/" + event, {type:"json"});
+          return [event, row?.count ?? 0];
+        } catch { return [event, null]; }
+      }));
+      return {day, ...Object.fromEntries(counts)};
+    }));
+  }
   if (since !== null) out.new = rows.filter((r) => r.created && r.created > since).map(pick).reverse();
   return out;
 }

@@ -3,14 +3,14 @@
  *   resetMsg     a one-hour link to set a new password
  *   ownerMsg     to the site owner (QM_OWNER_EMAIL): a new account, with the running total
  *   nightlyMsg   "your stocks tonight": your signal's flips (always free) and, for members
- *                (free for every account until FREE_UNTIL), every play that got in or out
+ *                (free with verification), every play that got in or out
  * Each returns {to, subject, html, text, headers}. Senders: freealerts.sendAll / sendOne.
  */
 import { env, siteUrl } from "./qm.mjs";
 import * as mail from "./mail.mjs";
 import { SIG_WORD, SIG_COLOR } from "./signal.mjs";
 import { sigLine } from "./freealerts.mjs";
-import { confirmUrl, resetUrl, stopUrl, manageUrl, FREE_UNTIL_LABEL, freeNow } from "./account.mjs";
+import { confirmUrl, resetUrl, stopUrl, manageUrl } from "./account.mjs";
 
 const esc = mail.esc;
 const DISCLAIMER = "This analysis does not constitute trading advice. Please meet with an advisor or independently review sources before making any decision.";
@@ -20,10 +20,10 @@ const sender = () => { const a = env("QM_MAIL_ADDRESS"); return `Be The Puck (be
 export function confirmMsg(u, acct) {
   const url = confirmUrl(u, acct.email);
   const html = mail.shell("Confirm your email",
-    `<p>Hi ${esc(acct.name)}. Tap the button to confirm this is your address. Once it's confirmed, Be The Puck can email you when your signal flips on the stocks you follow, and you can reset your password if you ever forget it.</p>` +
+    `<p>Hi ${esc(acct.name)}. Tap the button to confirm this is your address. Confirming opens live research and lets you reset your password. Stock alerts are optional.</p>` +
     mail.button(url, "Confirm my email") +
     `<p style="color:#6b7385;font-size:13px">The link works for 14 days. If you didn't make a Be The Puck account, ignore this email and nothing more will be sent.</p>`,
-    `${DISCLAIMER}<br><br>${sender()}`, "One tap to switch on your stock alerts.");
+    `${DISCLAIMER}<br><br>${sender()}`, "Verify your email to open live research.");
   const text = `Hi ${acct.name}. Confirm your email for Be The Puck: ${url}\n\nIf you didn't make an account, ignore this email.\n\n${DISCLAIMER}`;
   return { to: acct.email, subject: "Confirm your email for Be The Puck", html, text };
 }
@@ -52,8 +52,8 @@ export function ownerMsg(acct, total, to) {
 }
 
 function footer(u, member) {
-  const tier = member && freeNow()
-    ? `<br><br>Play-by-play alerts are a member tool, free for every account until ${FREE_UNTIL_LABEL}, then $5 a month. Signal flip emails stay free.`
+  const tier = member
+    ? "<br><br>Play-by-play alerts are free with a verified email."
     : "";
   return `${DISCLAIMER}${tier}<br><br>You're getting this because email alerts are on in your Be The Puck account. ` +
     `<a href="${esc(manageUrl())}">Change your stocks or alerts</a> · <a href="${esc(stopUrl(u))}">Stop these emails</a><br>${sender()}`;

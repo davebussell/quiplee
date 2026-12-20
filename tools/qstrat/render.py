@@ -167,7 +167,7 @@ def foot_cta(h, path=""):
     return (f'<section class="foot-cta" data-signed-out><div class="wrap foot-cta-in"><div><p class="eyebrow">Free account</p>'
             f'<p class="foot-cta-h">Know the moment the light flips on your stocks.</p>'
             f'<p class="muted">Follow your stocks and get an email with the analysis the evening a light flips. '
-            f'Member tools are free until January 1, 2027.</p></div>'
+            f'Verify your email to open live research for free.</p></div>'
             f'<div class="foot-cta-act"><a class="btn primary glow" href="{h("me/")}">Create your free account</a>'
             f'{second}</div></div></section>')
 
@@ -1356,7 +1356,7 @@ class Site:
                 sm = self.strat_summary(s)
                 score = lambda t: ((self.r(t["sym"], slug)["stats"]["full"]["strat"] or {}).get("sharpe") or -9) - ((self.r(t["sym"], slug)["stats"]["full"]["bh"] or {}).get("sharpe") or -9)
                 best = sorted(universe(), key=score, reverse=True)[:12]
-                chips = "".join(f'<a href="{h(self.pair_or_stock(t, s))}">{e(t["short"])}{pill(self.r(t["sym"], slug)["state"])}</a>' for t in best)
+                chips = "".join(f'<a href="{h(self.pair_or_stock(t, s))}">{e(t["short"])}</a>' for t in best)
                 co = [a for a in s["analysts"] if a != th["slug"]]
                 with_ = (" · with " + ", ".join(f'<a href="{h("thinkers/" + a + "/")}">{e(THINKER[a]["name"])}</a>' for a in co)) if co else ""
                 extra += f"""<section><div class="sec-head"><h2 class="h2">{e(s.get('plain') or s['long'])}</h2><a class="btn" href="{h('strategies/' + slug + '/')}">Rule and full record</a></div>
@@ -1365,7 +1365,7 @@ class Site:
 <div class="tiles">
 <div class="card tile"><span class="tile-label">Calls right</span><span class="tile-value">{pct(sm['bat'], sign=False, d=0)}</span><span class="tile-note">{sm['calls']:,} closed calls on {sm['n']} stocks.</span></div>
 <div class="card tile"><span class="tile-label">Beat buy and hold (Sharpe)</span><span class="tile-value">{sm['beat_sharpe']} of {sm['graded']}</span><span class="tile-note">On raw return: {sm['beat_cagr']} of {sm['graded']}.</span></div>
-<div class="card tile"><span class="tile-label">In right now</span><span class="tile-value">{sm['in_now']} of {sm['n']}</span><span class="tile-note">As of the {dlong(self.asof)} close.</span></div>
+<div class="card tile"><span class="tile-label">Current positions</span><a href="{h('strategies/' + slug + '/')}">See the latest readings with a verified account</a></div>
 </div>
 <p class="muted small">Best risk-adjusted results against buy and hold:</p><div class="chips">{chips}<a href="{h('strategies/' + slug + '/')}">All {len(universe())} stocks →</a></div></section>"""
         body = f"""

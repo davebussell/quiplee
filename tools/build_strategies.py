@@ -40,7 +40,7 @@ GENERATED = {"index.html", "404.html", "sitemap.xml", "strategies", "thinkers", 
 GENERATED_DATA = {"signals.json", "glossary.json", "practice.json", "watch.json", "names.json", "plays.json", "tickers.json", "screen.json", "reads.json", "theory", "hist",
                   "playset.json", "events.json", "events", "build.json", "quality.json", "factorgrade.json", "sec", "px", "articles.json",
                   "api.json"}   # data/events/ (earnings and rating history) is only read at build time; api.json: AI tools (qstrat/agents.py)
-NOT_PUBLISHED = {".git", ".github", ".ship", ".netlify", "netlify", "tools", "node_modules", "_site", "__pycache__",
+NOT_PUBLISHED = {"tests", "docs", ".git", ".github", ".ship", ".netlify", "netlify", "tools", "node_modules", "_site", "__pycache__",
                  "netlify.toml", "requirements.txt", "README.md", "BRAND.md", ".gitignore", "SHIP-QUIPLEE.cmd",
                  "package.json", "package-lock.json", "CLAUDE.md", ".cache"}
 
@@ -296,7 +296,15 @@ def write_data(site, out, quick=False):
     put("glossary.json", glossary_json())
     put("names.json", site.names_json())
     put("plays.json", site.plays_json())
-    put("playset.json", playset_json(site))
+    playset = playset_json(site)
+    put("playset.json", playset)
+    # Historical grades and controls only. Never send per-company values to public guides.
+    data = json.loads(playset)
+    chooser = {k: data[k] for k in "asof since n min fams plays fx fg wp wd wo mv gs uc pk mid ms gt".split() if k in data}
+    chooser.update({k: {} for k in "t x v pi rk gd gb st".split()})
+    put("chooser.json", json.dumps(chooser))
+    from qstrat.render import universe
+    put("lookup.json", json.dumps({"names": {t["sym"]: [t["short"], t["name"], t["slug"]] for t in universe() if not t.get("index")}}))
     put("events.json", events_json(site))
     put("reads.json", reads_json(site))
     put("tickers.json", screen.tickers_json(site))
@@ -412,6 +420,8 @@ def main():
         site.out = out
         site.on_page = lambda path, html: note_banned(path + "index.html", html)
         pages = site.build()
+        from qstrat.public_research import build_previews
+        build_previews(site)
         print(f"rendered and wrote {len(pages)} pages in {time.time() - t1:.0f}s", flush=True)
         return site, pages
     site, pages = stage("render", 4, render)

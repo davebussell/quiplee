@@ -153,7 +153,10 @@ async def run(base, local):
                         errs.append("no disclaimer")
                     if got["named"]:
                         errs.append(f"names an excluded company: {got['named']!r}")
-                    if path.startswith("/stocks/") and path.count("/") == 3:
+                    if path.startswith("/stocks/") and path.count("/") == 3 and not local:
+                        if not await pg.locator("[data-research-login]").count() or await pg.locator("[data-sig-why]").count():
+                            errs.append("expected a public research preview without a live rating")
+                    elif path.startswith("/stocks/") and path.count("/") == 3:
                         badge = await pg.evaluate(STOCK_CHECK)
                         for _ in range(10):            # the signal redraws once data/playset.json has loaded
                             if badge in ("Buy", "Hold", "Sell", "No score"):
@@ -220,6 +223,12 @@ def main():
             fails.append(f"stale data: prices as of {b['asof']}, {age} days ago")
     except Exception as ex:
         fails.append(f"no build.json: {ex}")
+    if not args.local and "bethepuck.com" in base:
+        from check_research import verify
+        try:
+            verify(base)
+        except Exception as err:
+            fails.append(f"research access: {err!r}")
     fails += agent_checks(base)
     fails += asyncio.run(run(base, args.local))
     print()

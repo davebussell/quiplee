@@ -9,7 +9,7 @@
   var app = document.getElementById('me-app');
   if (!app || !window.BPAuth) return;
   var BP = window.BPAuth;
-  var STOCK = app.getAttribute('data-stock'), FREE = app.getAttribute('data-free') || 'January 1, 2027';
+  var STOCK = app.getAttribute('data-stock');
   var POPULAR = ['NVDA', 'AAPL', 'MSFT', 'SHOP.TO', 'RY.TO', 'BTC-USD', 'TSLA', 'TD.TO'];
   var q = new URLSearchParams(location.search);
   var R = null, A = null;
@@ -59,8 +59,8 @@
     return true;
   }
   function notices() {
-    if (q.get('welcome')) { toast('Welcome to Be The Puck. Add a few stocks to My stocks to get started.'); clean(['welcome']); }
-    if (q.get('confirmed')) { toast('Email confirmed. Alerts can reach you now.'); clean(['confirmed']); }
+    if (q.get('welcome')) { toast('Check your email to confirm your address and open live research.'); clean(['welcome']); }
+    if (q.get('confirmed')) { toast('Email confirmed. Your free research is ready.'); clean(['confirmed']); }
     if (q.get('confirm') === 'expired') { toast('That confirm link has expired or was replaced. Send a new one below.', 'warn'); clean(['confirm']); }
     if (q.get('pwreset')) { toast('New password saved. You are signed in.'); clean(['pwreset']); }
   }
@@ -413,8 +413,8 @@
         ' <a href="#account">Add it below</a></div>';
     }
     if (!A.email_ok) {
-      return '<div class="me-note"><b>Confirm your email</b> to switch on alerts. ' +
-        (A.mail_on ? 'We sent a link to ' + esc(A.email) + '. <button type="button" class="linkish" data-resend>Send it again</button>'
+      return '<div class="me-note"><b>Confirm your email</b> to open current research. Alerts are optional. ' +
+        (A.mail_on ? 'Check your inbox for a link at ' + esc(A.email) + '. <button type="button" class="linkish" data-resend>Send it again</button>'
           : 'Emails switch on shortly; your link to ' + esc(A.email) + ' will arrive as soon as they do.') + '</div>';
     }
     return '';
@@ -443,7 +443,7 @@
         '<label class="switch"><input type="checkbox" data-al-on' + (al.on ? ' checked' : '') + '><span class="sw" aria-hidden="true"></span><span>Email me when something changes on my stocks</span></label>' +
         '<fieldset class="me-level"' + (al.on ? '' : ' disabled') + '><legend class="small muted">What to send</legend>' +
         '<label class="radio"><input type="radio" name="lvl" value="light"' + (al.level === 'light' ? ' checked' : '') + '><span><b>When your signal flips</b><small>Free for good</small></span></label>' +
-        '<label class="radio"><input type="radio" name="lvl" value="all"' + (al.level !== 'light' ? ' checked' : '') + (member ? '' : ' disabled') + '><span><b>Flips, every play that moves, and prices near a play\'s line</b><small>Member tool · free until ' + esc(FREE) + '</small></span></label>' +
+        '<label class="radio"><input type="radio" name="lvl" value="all"' + (al.level !== 'light' ? ' checked' : '') + (member ? '' : ' disabled') + '><span><b>Flips, every play that moves, and prices near a play\'s line</b><small>Free with verification</small></span></label>' +
         '</fieldset><p class="small muted">Sent after the U.S. close, only when something changed. Every email has a one-click unsubscribe.</p>';
     }
     if (stop) {
@@ -457,11 +457,11 @@
     var m = A.member || {}, k = A.apikey, body;
     var how = '<a class="small" href="/developers/">How to connect Claude, ChatGPT and others</a>';
     if (!m.active) {
-      body = '<p class="small muted">A personal key lets Claude, ChatGPT and other AI tools read Be The Puck\'s full data for you: the screener, factor points, every play and market conditions. Keys come with a Be The Puck membership ($5 a month).</p>' +
+      body = '<p class="small muted">A personal key lets Claude, ChatGPT and other AI tools read Be The Puck\'s full data for you: the screener, factor points, every play and market conditions. Confirm your email before requesting a key.</p>' +
         '<p class="small"><a class="btn sm" href="/members/">Membership</a> ' + how + '</p>';
     } else {
       body = '<p class="small muted">Let Claude, ChatGPT and other AI tools read Be The Puck\'s full data for you: the screener, factor points, every play, market conditions and your own weights, 2,000 calls a day. ' +
-        (m.kind === 'free' ? 'Included free until ' + esc(FREE) + '.' : 'Included with your membership.') + '</p>';
+        (m.kind === 'free' ? 'Included with a verified account.' : 'Included with your membership.') + '</p>';
       if (NEWKEY) {
         body += '<div class="me-key-new" role="status"><p class="small"><b>Copy your key now.</b> It is shown once: Be The Puck keeps only a fingerprint of it.</p>' +
           '<label class="small muted" for="me-key-v">API key (send as Authorization: Bearer)</label><div class="me-key-row"><input id="me-key-v" readonly value="' + esc(NEWKEY.key) + '"><button type="button" class="btn sm" data-key-copy="me-key-v">Copy</button></div>' +
@@ -521,12 +521,12 @@
   }
   function toolsCard() {
     var m = A.member || {};
-    var badge = m.kind === 'paid' ? '<span class="tag live">Member</span>' : m.active ? '<span class="tag mem">Free until ' + esc(FREE) + '</span>' : '<span class="tag">$5 a month</span>';
+    var badge = m.kind === 'paid' ? '<span class="tag live">Member</span>' : m.active ? '<span class="tag mem">Verified</span>' : '<span class="tag">Confirm email</span>';
     var tools = [['/picks/', 'Top picks', 'Five rule-based picks, reviewed every Friday.'], ['/rules/', 'Portfolio limits', rulesLine()],
       ['/articles/', 'Reports', 'Every long read and plain-English stock brief.'], ['/guides/', 'Which predictions work?', 'Guides to all ' + (R && R.n ? R.n : 100) + ' plays. Free for everyone.']];
     return '<section class="me-tools"><div class="sec-head"><h2 class="h2">Member tools</h2>' + badge + '</div><div class="grid grid-4">' +
       tools.map(function (t) { return '<a class="card mem-card" href="' + t[0] + '"><span class="name">' + esc(t[1]) + '</span><span class="muted small">' + esc(t[2]) + '</span></a>'; }).join('') +
-      '</div>' + (m.kind === 'free' ? '<p class="small muted">From ' + esc(FREE) + ' member tools are $5 a month. We\'ll email you before then; nothing is charged unless you choose to subscribe.</p>' : '') + '</section>';
+      '</div></section>';
   }
   function accountCard() {
     return '<section class="card me-card me-acct" id="account"><div class="me-card-h"><h2 class="h3">Account</h2><button type="button" class="btn sm" data-signout>Sign out</button></div>' +
@@ -598,6 +598,13 @@
   function draw() {
     NEAR = {};                                     // weights or plays may have changed: work the flip prices out again
     var box = $('[data-me-in]');
+    if (!A.email_ok) {
+      box.innerHTML = '<section class="pair-head"><h1 class="h1">Verify your email to open research</h1>' +
+        notice() + '<p>Already confirmed on another device? <a href="/me/">Check again</a></p></section>' + accountCard();
+      box.hidden = false;
+      wire(box, []);
+      return;
+    }
     var local = [];
     try { var v = JSON.parse(localStorage.getItem('quiplee.watch.v1') || 'null'); local = ((v && v.items) || []).map(function (x) { return x.sym; }).filter(function (s) { return R.t[s] && (A.follow || []).indexOf(s) < 0; }); } catch (e) { /* storage off */ }
     box.innerHTML =
@@ -697,7 +704,7 @@
   function wire(box, local) {
     LOCAL = local;
     var input = $('[data-add-q]', box), sug = $('[data-sug]', box);
-    input.addEventListener('input', function () {
+    if (input) input.addEventListener('input', function () {
       var ps = pieces(input.value), multi = ps.length > 1 || /[,;]\s*$/.test(input.value);
       var last = /[,;]\s*$/.test(input.value) ? '' : (ps[ps.length - 1] || '');
       var list = suggest(last), html = '';
@@ -711,7 +718,7 @@
       sug.innerHTML = html;
       sug.hidden = !html;
     });
-    input.addEventListener('keydown', function (e) {
+    if (input) input.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;
       e.preventDefault();
       var ps = pieces(input.value);
@@ -847,7 +854,7 @@
           if (kind === 'delete') { location.href = '/me/'; return; }
           if (kind === 'password') { out.className = 'auth-msg ok'; out.textContent = 'Password changed.'; f.reset(); return; }
           var after = body.alerts ? BP.post('alerts', { on: true }) : Promise.resolve();
-          after.then(function () { return BP.me(true); }).then(function (a) { A = a; draw(); toast(j.mail ? 'Check your inbox to confirm the new address.' : 'Email saved.'); });
+          after.then(function () { location.replace('/me/'); });
         });
       });
     });
@@ -859,9 +866,19 @@
     BP.me().then(function (a) {
       if (!a || !a.signed_in) { $('[data-me-out]').hidden = false; return; }
       A = a;
+      if (A.email_ok && !location.hash && !q.has('stop') && !q.has('reset')) {
+        try {
+          var back = JSON.parse(localStorage.getItem('btp.research.return') || 'null');
+          localStorage.removeItem('btp.research.return');
+          if (back && back.at <= Date.now() && Date.now()-back.at < 3600000 &&
+            /^\/(?:index\.html|(?:stocks|strategies|markets|earnings|watchlist|theory|rules|picks|articles)\/(?:[a-z0-9_.-]+\/)*(?:index\.html)?)?$/.test(back.path) &&
+            back.path.indexOf('..') < 0) { location.replace(back.path); return; }
+        } catch (_) {}
+      }
       $('[data-me-out]').hidden = true;
       $('[data-me-in]').hidden = false;
       $('[data-me-in]').innerHTML = '<div class="me-skel"><div></div><div></div><div></div></div>';
+      if (!a.email_ok) { R = {asof:null,t:{}}; draw(); return; }
       return getJSON(app.getAttribute('data-reads')).catch(function () { return { asof: null, t: {} }; }).then(function (res) {
         R = res;
         draw();

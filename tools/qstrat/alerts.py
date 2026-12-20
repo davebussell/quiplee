@@ -17,42 +17,13 @@ e = html.escape
 
 
 def _example(site, depth):
-    """What an alert looks like, with tonight's numbers for the covered stock with the highest standard score."""
-    h = lambda x: site.href(depth, x)
-    best = None
-    for t in TICKERS:
-        if t.get("index") or t.get("requested") or (t["sym"], "buy-and-hold") not in site.R or t["crypto"]:
-            continue
-        sc, sg, _ = fx_score(site, t)
-        if sc is not None and (best is None or sc > best[1]):
-            best = (t, sc, sg)
-    if not best:
-        return ""
-    t, sc, sg = best
-    k, n = site.consensus(t)
-    meta = site.meta.get(t["sym"])
-    read = sv.read_lines(site, t, meta, site.fund.get(t["sym"])) if meta else []
-    where = (f"at or above the Buy line of {BUY}" if sg == 1 else f"at or below the Sell line of {SELL}" if sg == -1
-             else f"between the Sell line ({SELL}) and the Buy line ({BUY})")
-    line = f"The score is {sc}, {where}."
-    if held(site, t, sc, sg):           # the sticky rule holds the call (netlify/lib/freealerts.mjs sigLine says the same)
-        line = (f"Held at Buy: the score is {sc}, under the Buy line of {BUY}, and a Buy holds until it drops below {MID}." if sg == 1
-                else f"Held at Sell: the score is {sc}, over the Sell line of {SELL}, and a Sell holds until it rises above {MID}.")
-    if guard_on(site, t["sym"]):
-        line += " The market guard is on: its market is 15% or more below its 1-year high, so the price factors stand down."
-    lis = "".join(f"<li>{e(x)}</li>" for x in read)
-    return f"""<section class="card al-example" aria-label="Example alert"><p class="eyebrow">Example: an alert with the {dlong(site.asof)} numbers</p>
-<p class="al-subj"><b>Subject:</b> {e(t['name'])} ({e(t['short'])}): the signal turned {SIG_WORD[sg].upper()}</p>
-<div class="al-mail"><p class="al-head">{e(t['name'])} {sig_pill(sg)}</p>
-<p>{k} of {n} plays hold it. {e(line)}</p><ul>{lis}</ul>
-<p><a href="{h('stocks/' + t['slug'] + '/')}">See the full analysis for {e(t['short'])}</a></p>
-<p class="small muted">{e(DISCLAIMER)}</p></div></section>"""
+    return '<section class="card prose"><h2 class="h3">Fictional alert example</h2><p>Example Co moved from Hold to Buy after its trend improved. An alert describes a rule change. It cannot predict the next move.</p></section>'
 
 
 def alerts_page(site):
     path, depth = "alerts/", 1
     h = lambda x: site.href(depth, x)
-    uni = h("data/tickers.json") + "?v=" + site.ver
+    uni = h("data/lookup.json") + "?v=" + site.ver
     body = f"""<section class="pair-head has-art">{page_art(h, PAGE_ART["alerts/"], "50% 60%")}<p class="eyebrow">Free email alerts</p><h1 class="h1">Get an email when the signal flips</h1>
 <p class="lede">Pick the stocks you care about. When Be The Puck's signal on one of them changes between Buy, Hold and Sell, we email you the change and the analysis after the close. Free, and you can stop any time.</p></section>
 
@@ -69,7 +40,7 @@ def alerts_page(site):
 <button class="btn primary" type="submit">Email me the flips</button>
 <p class="pt-msg" role="alert" data-al-msg></p>
 <p class="small muted">We'll send one email to confirm. After that you only hear from us when the signal on a stock on your list flips: one email per close at most, with every change in it.</p>
-<p class="small">Want alerts on your own signal (your weights and plays), play-by-play emails and the member tools? <a href="{h('me/')}">Create a free account</a> instead; member tools are free until January 1, 2027.</p>
+<p class="small">Want alerts on your own signal (your weights and plays), play-by-play emails and the member tools? <a href="{h('me/')}">Create a free account</a> instead. Verify your email for free access.</p>
 </form>
 </section>
 <section class="card al-card" data-al-manage hidden></section>

@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var API = '/api/account/';
-  var FREE = 'January 1, 2027';
+
 
   function cookie(name) {
     var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
@@ -52,7 +52,7 @@
   // ------------------------------------------------------------ the widget
   var COPY = {
     theory: { go: 'Create my free account', lead: 'Follow the stocks you test and get an email when your signal on one flips.' },
-    member: { go: 'Create my free account', lead: 'Member tools open straight away and stay free until ' + FREE + '.' },
+    member: { go: 'Create my free account', lead: 'Verify your email to open member tools.' },
     alerts: { go: 'Create my free account', lead: 'Follow your stocks and get an email when your signal on one flips.' },
     me: { go: 'Create my free account', lead: 'One account for your stocks, your emails and every member tool.' }
   };
@@ -75,7 +75,7 @@
       '<label class="auth-check"><input type="checkbox" name="alerts"><span>Email me when my signal flips on stocks I follow. I can stop any time.</span></label>' +
       '<button class="btn primary glow" type="submit">' + esc(c.go) + '</button>' +
       '<p class="auth-msg" role="alert"></p>' +
-      '<p class="auth-fine">' + esc(c.lead) + ' From ' + FREE + ', member tools are $5 a month; the screener, the Theory tester and signal emails stay free.</p>' +
+      '<p class="auth-fine">' + esc(c.lead) + ' Live research is free after email verification. No payment is required.</p>' +
       '</form>' +
       '<form class="auth-form" data-form="login" novalidate hidden>' +
       '<label for="' + uid + 'i">Email or username</label><input id="' + uid + 'i" name="id" autocomplete="username" required>' +
@@ -131,6 +131,18 @@
   }
 
   function init() {
+    // Remember the requested research page on this device, never a token or arbitrary URL.
+    document.querySelectorAll('[data-research-login]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        try { localStorage.setItem('btp.research.return', JSON.stringify({path: location.pathname, at:Date.now()})); } catch (_) {}
+      });
+    });
+    if (/^\/(stocks|strategies|markets|earnings|watchlist|theory|rules|picks)\//.test(location.pathname) &&
+        !document.querySelector('[data-research-login]') && BP.name()) {
+      post('research-view', {}).catch(function () {});
+    }
+    window.addEventListener('pageshow', function (event) { if (event.persisted) location.reload(); });
+
     paintHeader();
     [].forEach.call(document.querySelectorAll('[data-auth]'), widget);
   }

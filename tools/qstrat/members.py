@@ -41,14 +41,14 @@ def paypal_conf():
     return (cid, plan) if cid and plan else (None, None)
 
 
-FREE_UNTIL = "January 1, 2027"
+FREE_UNTIL = None
 
 
 def free_bar(site, depth):
-    """The notice on member pages: free with an account until 2027, then $5 a month."""
+    """The notice on member pages: free after verification."""
     h = lambda x: site.href(depth, x)
     return (f'<div class="free-bar"><div class="wrap"><span class="tag mem">{LOCK_SVG}Members</span> '
-            f'<span>Free with an account until <b>{FREE_UNTIL}</b>, then {PRICE} a month. '
+            f'<span>Free with a verified email. '
             f'The screener, the Theory tester and your signal stay free.</span> <a href="{h("members/")}">Details</a></div></div>')
 
 
@@ -71,10 +71,10 @@ def lock_card(site, depth, next_path, what="report"):
         "Portfolio limits checked against your own rules", "Play-by-play emails on the stocks you follow",
         f'Be The Puck\'s full data in Claude, ChatGPT and other AI tools (<a href="{h("developers/")}">how</a>)'))
     return f"""<section class="card lock-card" id="lock" aria-labelledby="lock-h">
-<div class="lock-top">{member_tag()}<h2 class="h2" id="lock-h">This {e(what)} is for members, and it's free until {FREE_UNTIL}</h2>
-<p class="muted">Create a free Be The Puck account and it opens straight away. From {FREE_UNTIL}, membership is {PRICE} a month; nothing is charged unless you choose to subscribe.</p></div>
+<div class="lock-top">{member_tag()}<h2 class="h2" id="lock-h">This {e(what)} is for members, and it’s free with a verified email</h2>
+<p class="muted">Sign in and confirm your email to open this page. No payment is required.</p></div>
 <div class="lock-split">
-<div class="auth-slot" data-auth data-auth-next="reload" data-auth-context="member"><noscript><p><a class="btn primary" href="{h('me/')}">Create your free account</a></p></noscript></div>
+<div><a class="btn primary" data-research-login href="{h('me/')}">Sign in or create an account</a></div>
 <div class="lock-join"><p class="eyebrow">Members get</p><ul class="check-list">{perks}</ul>
 <p class="small muted">The screener, the Theory tester, your signal and its flip emails are free for good. <a href="{h('members/')}">What's included</a></p>
 {pw_details(next_path, "lock-pw")}</div>
@@ -103,13 +103,6 @@ def members_page(site):
     path, depth = "members/", 1
     h = lambda x: site.href(depth, x)
     cid, plan = paypal_conf()
-    if cid:
-        join = (f'<div id="pp-box" class="pp-box" data-client="{e(cid)}" data-plan="{e(plan)}" data-api="/api/paypal/subscribed">'
-                f'<p class="small muted">Pay with PayPal or a card through PayPal. You can cancel from your PayPal account at any time.</p>'
-                f'<div id="pp-buttons"></div><p class="small" data-pp-msg hidden></p></div>')
-    else:
-        join = ('<div class="pp-box pp-soon"><p><b>Sign-up opens soon.</b> Subscriptions run through PayPal: '
-                f'{PRICE} a month, cancel any time from your PayPal account.</p></div>')
     sub_note = ('<form class="lock-form mem-link" method="post" action="/api/member/link"><label for="mem-em">Subscribed through PayPal? '
                 'Get a sign-in link for this device</label><div class="lock-row"><input id="mem-em" type="email" name="email" autocomplete="email" '
                 'placeholder="The email on your PayPal account" required><button type="submit" class="btn">Email me a link</button></div></form>') if cid else ""
@@ -125,36 +118,27 @@ def members_page(site):
     ]
     cards = "".join(f'<a class="card mem-card" href="{h(u)}"><span class="eyebrow">Included</span><span class="name">{t}</span><span class="muted small">{d}</span></a>'
                     for t, d, u in benefits)
-    body = f"""<section class="pair-head has-art">{page_art(h, PAGE_ART["members/"], "55% 55%")}<p class="eyebrow">Be The Puck Members</p><h1 class="h1">Every member tool, free until {FREE_UNTIL}</h1>
-<p class="lede">Everything on Be The Puck's stock and play pages stays free, and so do the screener, the Theory tester, your signal and its flip emails. Members also get the top-picks tracker, every report, their own rules and play-by-play emails. Create a free account and they're yours until {FREE_UNTIL}; after that, {PRICE} a month.</p>
+    body = f"""<section class="pair-head has-art">{page_art(h, PAGE_ART["members/"], "55% 55%")}<p class="eyebrow">Be The Puck Members</p><h1 class="h1">Free research with a verified email</h1>
+<p class="lede">Browse guides and examples without signing in. Verify your email to see current ratings, research tables and reports. No payment or subscription is required.</p>
 <div class="mem-state" data-mem-state hidden><span class="tag live">You're a member</span> <a href="{h('me/')}">Open your account</a> · <a href="{h('picks/')}">Top picks</a> · <a href="{h('rules/')}">Your rules</a> · <a href="{h('articles/')}">Reports</a></div></section>
 
 <section><div class="grid grid-4">{cards}</div></section>
 
 <section class="split mem-split">
-<div class="card prose" id="join"><p class="eyebrow">Join free</p><h2 class="h2">Free until {FREE_UNTIL}</h2>
-<p>One account for everything: the stocks you follow, your emails and every member tool.</p>
-<div data-signed-out><div class="auth-slot" data-auth data-auth-next="/me/?welcome=1" data-auth-context="member"></div></div>
-<div class="mem-in" data-signed-in hidden><p><span class="tag live">Signed in</span> Member tools are open on this account until {FREE_UNTIL}.</p>
-<div class="hero-links"><a class="btn primary" href="{h('me/')}">Open your account</a><a class="btn" href="{h('picks/')}">Top picks</a><a class="btn" href="{h('rules/')}">Your rules</a></div></div>
-{join if cid else ""}</div>
-<div class="card" id="signin"><p class="eyebrow">What happens when</p><h2 class="h2">Free now, {PRICE} a month from {FREE_UNTIL}</h2>
-<ol class="mem-tl">
-<li><b>Today</b><span>Create a free account with your email. Top picks, reports, your own rules and play-by-play emails open straight away.</span></li>
-<li><b>Before then</b><span>We'll email every member about the switch, with the date and the price, before anything changes.</span></li>
-<li><b>From {FREE_UNTIL}</b><span>Member tools are {PRICE} a month through PayPal, cancel any time. Nothing is charged unless you choose to subscribe.</span></li>
-<li><b>Always free</b><span>Your account, the screener, the Theory tester, every stock page and play, your signal and its flip emails.</span></li>
-</ol>
+<div class="card prose" id="join"><h2 class="h2">Open your free account</h2>
+<p>Save your watchlist and choose which alerts you receive. You can change these settings in your account.</p>
+<a class="btn primary" href="{h('me/')}">Sign in or create an account</a></div>
+<div class="card" id="signin"><h2 class="h2">Existing access</h2>
+<p>Existing PayPal subscriptions are separate. Manage or cancel yours in PayPal. Creating a free account does not change any existing subscription.</p>
 {pw_details("picks/", "mem-pw")}
 {sub_note}</div>
 </section>
 
 <section class="card prose"><p class="eyebrow">Good to know</p><ul>
 <li><b>What's free for good.</b> Every stock page, every play, your signal and its flip emails, the markets page, the screener, the Theory tester, the watchlist, the guides and the Learn tracks.</li>
-<li><b>What the picks are.</b> The top five names on Be The Puck's public <a href="{h('stocks/?sort=score')}">strongest-setups list</a>, held by a fixed rule and tracked from the close they go in. A rule, not anyone's opinion, and not advice for you.</li>
-<li><b>From {FREE_UNTIL}.</b> {PRICE} a month, billed through PayPal, cancel any time. Your account, the Theory tester and signal emails carry on either way.</li>
-<li><b>Privacy.</b> Be The Puck keeps your email, your username and what you choose to follow, and nothing else. Payments will be handled by PayPal; Be The Puck never sees your card.</li>
+<li><b>What the picks are.</b> The top five names on Be The Puck's <a href="{h('stocks/?sort=score')}">strongest-setups list</a>, held by a fixed rule and tracked from the close they go in. A rule, not anyone's opinion, and not advice for you.</li>
+<li><b>Privacy.</b> Alerts are optional. We measure registrations, confirmations and repeat use separately.</li>
 </ul><p class="small muted">This analysis does not constitute trading advice. Please meet with an advisor or independently review sources before making any decision. Be The Puck doesn't know your goals, taxes or timeline, and takes no positions in the names it covers.</p></section>"""
-    site.add(path, site.shell(path, "Members · free until January 1, 2027",
-                              f"Be The Puck Members: the top-picks tracker, every report and stock brief, portfolio limits and play-by-play emails. Free with an account until January 1, 2027, then {PRICE} a month.",
+    site.add(path, site.shell(path, "Members · free verified access",
+                              f"Be The Puck Members: the top-picks tracker, every report and stock brief, portfolio limits and play-by-play emails. Free with a verified email.",
                               body, scripts=("assets/members.js",)))

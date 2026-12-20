@@ -1,3 +1,4 @@
+import { snapshot } from "../lib/snapshot.mjs";
 /* account.mjs: one Be The Puck account for the account page (/me/), alerts and member tools.
  *
  *   GET  /api/account/me                       -> {signed_in, name, email, email_ok, follow, alerts, rules, member, ...}
@@ -33,9 +34,11 @@ import { sendOne } from "../lib/freealerts.mjs";
 import {
   store, lc, emailKey, emailTag, hashPassword, nameProblem, passwordProblem, signInCookies, signOutCookies, reply, redirectWith,
   session, updateAccount, overLimit, ipKey, crossSite, membership, readLink, NAME_RX, EMAIL_RX, MAX_FOLLOW, keepWas,
-  FREE_UNTIL_LABEL, ptCookie, cleanRules, memberCookie, hasPaidCookie,
+  FREE_UNTIL_LABEL, ptCookie, cleanRules, hasPaidCookie,
 } from "../lib/account.mjs";
 import { checkPassword } from "../lib/qm.mjs";
+import { metric } from "../lib/research-metrics.mjs";
+import { researchAccess } from "../lib/research-access.mjs";
 import { confirmMsg, resetMsg, ownerMsg } from "../lib/accountmail.mjs";
 import { enqueue, VALID, EXCLUDED } from "../lib/watchq.mjs";
 import { createKey, revokeKey } from "../lib/agentkeys.mjs";
@@ -46,7 +49,7 @@ const MAX_ASKED = 50;
 async function reads(req) {
   const origin = new URL(req.url).origin;
   if (READS.data && READS.origin === origin && Date.now() - READS.at < 10 * 60 * 1000) return READS.data;
-  const r = await fetch(origin + "/data/reads.json", { headers: { accept: "application/json" } });
+  const r = await snapshot(origin + "/data/reads.json", { headers: { accept: "application/json" } });
   if (!r.ok) throw new Error("reads " + r.status);
   READS = { at: Date.now(), data: await r.json(), origin };
   return READS.data;
@@ -116,6 +119,7 @@ async function signup(req, context, s) {
   const we = await s.setJSON(emailKey(email), { u }, { onlyIfNew: true });
   if (we.modified === false) { await s.delete("u/" + u).catch(() => {}); return reply({ error: "That email already has an account. Sign in, or reset your password." }, 409); }
   const sent = await sendConfirm(s, u, acct).catch(() => false);
+  await metric(s, u, updateAccount, "registered");
   await tellOwner(s, acct).catch((e) => console.error("owner email", e));
   return reply({ ok: true, name, mail: sent }, 200, signInCookies(req, u, acct));
 }
@@ -202,6 +206,9 @@ async function follow(req, s, sess) {
     return next;
   });
   if (out.error) return reply({ error: out.error }, out.status || 400);
+  if (sess.acct.email_ok && out.acct.follow.some(x => !(sess.acct.follow || []).includes(x))) {
+    await metric(s, sess.u, updateAccount, "follow");
+  }
   if (ask.length) { try { await enqueue(ask); } catch (e) { console.log("follow: queue unavailable", e.message); } }
   return reply({ ok: true, follow: out.acct.follow, asked: out.acct.asked || [] });
 }
@@ -269,7 +276,7 @@ async function apikey(req, s, sess) {
     return reply({ ok: true, apikey: null });
   }
   if (b.action !== "create") return reply({ error: 'Send {"action": "create"} or {"action": "revoke"}.' }, 400);
-  if (!membership(sess.acct).active) return reply({ error: "API keys come with a Be The Puck membership ($5 a month).", member: false }, 403);
+  if (!membership(sess.acct).active) return reply({ error: "Confirm your email to request a personal API key.", member: false }, 403);
   // a confirmed email first, so free accounts can't be made in bulk for keys
   if (!sess.acct.email || !sess.acct.email_ok) return reply({ error: "Confirm your email first: API keys need a confirmed address.", confirm: true }, 403);
   if (await overLimit(s, "rl/" + hashId("apikey:" + sess.u, env("QM_SECRET")), 10, 86400)) return reply({ error: "That's ten new keys today. Try again tomorrow." }, 429);
@@ -291,7 +298,7 @@ async function changeEmail(req, s, sess) {
   if (out.error) { await s.delete(emailKey(email)).catch(() => {}); return reply({ error: out.error }, out.status || 400); }
   if (old) await s.delete(emailKey(old)).catch(() => {});
   const sent = await sendConfirm(s, sess.u, out.acct).catch(() => false);
-  return reply({ ok: true, email, email_ok: false, mail: sent }, 200, hasPaidCookie(req) ? [] : [memberCookie(sess.u)]);
+  return reply({ ok: true, email, email_ok: false, mail: sent }, 200, hasPaidCookie(req) ? [] : ["qm=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"]);
 }
 
 async function resend(req, context, s, sess) {
@@ -306,13 +313,14 @@ async function resend(req, context, s, sess) {
 async function confirm(url, s) {
   const p = readLink(url.searchParams.get("t"), "ec");
   if (!p) return redirectWith("/me/?confirm=expired");
-  let ok = false;
-  await updateAccount(s, p.u, (a) => {
+  let firstConfirmation = false;
+  const result = await updateAccount(s, p.u, (a) => {
     if (!a.email || emailTag(a.email) !== p.e) return { error: "changed" };
-    ok = true;
+    firstConfirmation = !a.email_ok;
     return { ...a, email_ok: true, email_confirmed: a.email_confirmed || new Date().toISOString() };
   });
-  return redirectWith(ok ? "/me/?confirmed=1" : "/me/?confirm=expired");
+  if (firstConfirmation && !result.error) await metric(s, p.u, updateAccount, "verified");
+  return redirectWith(!result.error ? "/me/?confirmed=1" : "/me/?confirm=expired");
 }
 
 async function forgot(req, context, s) {
@@ -386,6 +394,7 @@ export default async (req, context) => {
     if (route === "confirm" && req.method === "GET") return await confirm(url, s);
     if (route === "unsubscribe") return await unsubscribe(req, url, s);
     if (req.method === "GET") {
+      if (route === "research-access") return await researchAccess(req, s, session);
       if (route === "me") {
         const sess = await session(req, s);
         if (!sess) return reply({ signed_in: false, free_until: FREE_UNTIL_LABEL });
@@ -405,6 +414,11 @@ export default async (req, context) => {
     if (route === "reset") return await resetPassword(req, s);
     const sess = await session(req, s);
     if (!sess) return reply({ error: "Sign in first.", signed_in: false }, 401);
+    if (route === "research-view") {
+      if (!sess.acct.email || sess.acct.email_ok !== true) return reply({ok:false}, 403);
+      await metric(s, sess.u, updateAccount, "research");
+      return reply({ok:true});
+    }
     if (route === "follow") return await follow(req, s, sess);
     if (route === "alerts") return await alerts(req, s, sess);
     if (route === "rules") return await rules(req, s, sess);

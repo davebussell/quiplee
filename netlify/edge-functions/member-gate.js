@@ -1,15 +1,6 @@
-/* member-gate.js: the Be The Puck Members paywall.
- *
- * Runs in front of /picks/, /rules/ and every report under /articles/ (the hub and the free
- * pieces on risk and selling stay open). With a valid member cookie the page is served as built. Without one,
- * the page's locked version is served at the same URL: its title and opening
- * line plus a sign-in / join card, built under /locked/<path> by
- * tools/qstrat/members.py. A subscriber whose short-lived cookie has run out
- * is sent to /api/member/refresh, which renews it while PayPal says active.
- *
- * The cookie format is documented in netlify/lib/qm.mjs; this file repeats the
- * check with Web Crypto because edge functions run on Deno.
- */
+// Verified research on the same canonical URLs. Public pages are generated separately.
+// The legacy paid and owner cookies remain valid, but a free account always needs
+// a current, server-verified session. Nothing in this path creates a subscription.
 const enc = new TextEncoder();
 
 function unb64u(s) {
@@ -55,43 +46,77 @@ async function memberState(req) {
     return payload.h === tag ? "member" : "none";
   }
   if (payload.k === "sub" && payload.id) return live ? "member" : "renew";
-  // a Be The Puck account with an email: member tools are free until midnight, January 1, 2027 (Toronto)
-  if (payload.k === "acct" && payload.u) return live && Date.now() < FREE_UNTIL ? "member" : "none";
   return "none";
 }
 
-const FREE_UNTIL = Date.UTC(2027, 0, 1, 5, 0, 0);
-const PRIVATE = { "cache-control": "private, no-store", vary: "cookie" };
-const OLD_HOSTS = new Set(["quiplee.com", "www.quiplee.com"]);
+const PRIVATE = {"cache-control":"private, no-store", "netlify-cdn-cache-control":"no-store", vary:"Cookie"};
+const OPEN = new Set(["build","practice","names","glossary","plays","lookup","chooser"]);
+const OLD_HOSTS = new Set(["quiplee.com","www.quiplee.com"]);
+
+async function internal(req, path) {
+  const proof = req.headers.get("x-btp-snapshot");
+  if (!proof || !/^\/data\/(reads|screen|playset|watch|api)\.json$/.test(path)) return false;
+  const secret = Netlify.env.get("QM_SECRET");
+  if (!secret || !/^\d{10}\.[\w-]{43}$/.test(proof)) return false;
+  const [ts, mac] = proof.split(".");
+  if (Math.abs(Number(ts) - Date.now()/1000) > 60) return false;
+  const key = await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["verify"]);
+  return crypto.subtle.verify("HMAC",key,unb64u(mac),enc.encode("snapshot-v1\n"+ts+"\n"+path));
+}
+
+async function access(req, url) {
+  const pt = readCookie(req, "pt");
+  if (!pt || pt.length > 2000) return 401;
+  try {
+    const response = await fetch(new URL("/api/account/research-access", url), {
+      headers: {cookie:"pt="+pt}, redirect:"error", cache:"no-store"
+    });
+    return response.status;
+  } catch { return 503; }
+}
+
+function response(res) {
+  const headers = new Headers(res.headers);
+  for (const [k,v] of Object.entries(PRIVATE)) headers.set(k,v);
+  headers.delete("etag");
+  headers.delete("last-modified");
+  return new Response(res.body, {status:res.status, headers});
+}
 
 export default async (req, context) => {
   const url = new URL(req.url);
   const path = url.pathname;
-  // the old domain forwards to the same page on bethepuck.com
-  if (OLD_HOSTS.has(url.hostname)) {
-    return new Response(null, { status: 301, headers: { location: "https://bethepuck.com" + path + url.search } });
-  }
-  // directory pages always end in a slash (relative links depend on it)
-  if (!path.endsWith("/") && !/\.[a-z0-9]{1,5}$/i.test(path)) {
-    return new Response(null, { status: 301, headers: { location: path + "/" + url.search } });
-  }
+  if (OLD_HOSTS.has(url.hostname)) return new Response(null,{status:301,headers:{location:"https://bethepuck.com"+path+url.search}});
+  const data = path.startsWith("/data/");
+  if (data && OPEN.has(path.match(/^\/data\/([a-z]+)\.json$/)?.[1])) return context.next();
+  if (!data && !path.endsWith("/") && !/\.[a-z0-9]{1,5}$/i.test(path))
+    return new Response(null, {status:301,headers:{location:path+"/"+url.search}});
+  if (data && await internal(req, path)) return response(await context.next());
   const state = await memberState(req);
-  if (state === "member") {
-    const res = await context.next();
-    const out = new Response(res.body, res);
-    for (const [k, v] of Object.entries(PRIVATE)) out.headers.set(k, v);
-    return out;
+  const status = state === "member" ? 204 : await access(req,url);
+  if (status === 204) return response(await context.next());
+  if (data) return new Response(null,{status:status === 403 ? 403 : status === 401 ? 401 : 503, headers:PRIVATE});
+  if (state === "renew") return new Response(null,{status:302,headers:{...PRIVATE,location:"/api/member/refresh?next="+encodeURIComponent(path)}});
+  // Only canonical directory pages or explicit index files have public variants.
+  // Neither an invalid session nor a missing preview may fall back to live HTML.
+  const canonical = path.replace(/index\.html$/, "");
+  if (!/^\/(?:[a-z0-9_.-]+\/)*$/.test(canonical)) return new Response("Not found",{status:404,headers:PRIVATE});
+  let locked;
+  try {
+    locked = await fetch(new URL("/locked" + canonical, url), {headers:{accept:"text/html"},redirect:"manual"});
+  } catch { return new Response("Research preview unavailable", {status:503,headers:PRIVATE}); }
+  if (locked.status !== 200) {
+    const pair = canonical.match(/^\/stocks\/([a-z0-9_.-]+)\/([a-z0-9-]+)\/$/);
+    if (pair && locked.status === 404) return new Response(null,{status:301,headers:{...PRIVATE,location:"/stocks/"+pair[1]+"/?play="+pair[2]}});
+    return new Response("Not found",{status:locked.status === 404 ? 404 : 503,headers:PRIVATE});
   }
-  if (state === "renew") {
-    return new Response(null, { status: 302, headers: { location: "/api/member/refresh?next=" + encodeURIComponent(path), ...PRIVATE } });
-  }
-  const locked = await fetch(new URL("/locked" + path, url), { headers: { accept: "text/html" } });
-  if (!locked.ok) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", ...PRIVATE } });
-  return new Response(locked.body, { status: 200, headers: { "content-type": "text/html; charset=utf-8", ...PRIVATE } });
+  return new Response(locked.body, {headers:{"content-type":"text/html; charset=utf-8",...PRIVATE}});
 };
 
 export const config = {
-  path: ["/picks", "/picks/*", "/articles/*", "/rules", "/rules/*"],
+  path: ["/", "/index.html", "/stocks", "/stocks/*", "/strategies", "/strategies/*",
+    "/markets", "/markets/*", "/earnings", "/earnings/*", "/watchlist", "/watchlist/*",
+    "/theory", "/theory/*", "/data/*", "/picks", "/picks/*", "/articles/*", "/rules", "/rules/*"],
   // the hub, the free pieces on risk and selling (tools/qstrat/riskpieces.py FREE), before-you-automate (automate.py FREE)
   // what-has-an-edge (edgepiece.py), the two sell-off pieces (selloff.py PATHS) and the Dec 7 pieces (dec2026.py FREE)
   excludedPath: ["/articles/", "/articles/index.html",

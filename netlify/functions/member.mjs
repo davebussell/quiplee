@@ -193,7 +193,7 @@ export default async (req, context) => {
     const m = member(req);
     if (route === "me") {
       if (m.ok && m.kind === "sub") return json({ member: true, kind: "sub" });
-      if (m.ok && m.kind === "acct") return json({ member: true, kind: "acct", free_until: "2027-01-01" });
+      if (m.ok && m.kind === "acct") return json({ member: true, kind: "acct", free_until: null });
       if (m.ok) return json({ member: true, kind: m.kind });
       return json({ member: false, renew: !!m.expired });
     }

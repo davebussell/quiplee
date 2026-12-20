@@ -1,3 +1,4 @@
+import { snapshot } from "../lib/snapshot.mjs";
 /* alerts-nightly.mjs: emails free subscribers when Be The Puck's signal flips (Buy, Hold, Sell).
  *
  * Runs every hour. It does nothing until /data/reads.json carries a new close
@@ -27,7 +28,7 @@ export default async () => {
     console.log("alerts-nightly: RESEND_API_KEY not set, nothing to send");
     return;
   }
-  const r = await fetch(siteUrl() + "/data/reads.json", { cache: "no-store" });
+  const r = await snapshot(siteUrl() + "/data/reads.json", { cache: "no-store" });
   if (!r.ok) throw new Error("reads.json " + r.status);
   const R = await r.json();
   const s = getStore({ name: STORE, consistency: "strong" });
@@ -119,7 +120,7 @@ async function accounts(R, fresh) {
       const member = membership(acct).active;
       if (al.level !== "light" && member) {
         if (!D) {
-          const r = await fetch(siteUrl() + "/data/watch.json", { cache: "no-store" });
+          const r = await snapshot(siteUrl() + "/data/watch.json", { cache: "no-store" });
           D = r.ok ? await r.json() : { plays: [], t: {} };
         }
         const cmp = compare(D, acct.follow, snap.p || null);

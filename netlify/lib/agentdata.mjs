@@ -1,3 +1,4 @@
+import { snapshot } from "../lib/snapshot.mjs";
 /* agentdata.mjs: Be The Puck's answers for AI tools, shared by the public read API (netlify/functions/api.mjs,
  * /api/v1/*) and the MCP server (netlify/functions/mcp.mjs, /mcp). Pure: it reads the site's own public JSON
  * (cached 10 minutes, like account.mjs reads()) and returns plain objects plus a plain-English text for each.
@@ -35,7 +36,7 @@ async function file(origin, k) {
   const url = origin + FILES[k];
   const hit = CACHE.get(url);
   if (hit && Date.now() - hit.at < TTL) return hit.data;
-  const r = await fetch(url, { headers: { accept: "application/json" } });
+  const r = await snapshot(url, { headers: { accept: "application/json" } });
   if (!r.ok) throw new Error(FILES[k] + " " + r.status);
   const data = await r.json();
   CACHE.set(url, { at: Date.now(), data });
@@ -224,9 +225,8 @@ const done = (status, body, text, tier) => {
 export const answer = done;
 export const errorAnswer = (status, message, tier, extra = {}) =>
   done(status, { error: message, ...extra }, message, tier);
-/** A member tool asked for without a member key. freeUntil: account.mjs FREE_UNTIL_LABEL (member tools are free until then). */
-export const membersOnly = (what, freeUntil) => errorAnswer(403, `${what} is part of the Be The Puck membership, with a personal API key from the account page` +
-  (freeUntil ? ` (member tools are free for every account until ${freeUntil}, then $5 a month).` : " ($5 a month)."), "free", { code: "membership_required" });
+/** An API key remains separate from a browser login. */
+export const membersOnly = (what) => errorAnswer(403, what + " requires a personal API key from a verified account.", "free", {code:"membership_required"});
 
 /** get_stock_signal / GET /api/v1/stock/{ticker} */
 export function stock(D, q, { member = false, weights = null } = {}) {
@@ -236,6 +236,11 @@ export function stock(D, q, { member = false, weights = null } = {}) {
     const sug = bannedHit(q) ? [] : search(D, q, { limit: 5 }).body.results || [];
     const text = NOT_COVERED + (sug.length ? " Close matches: " + sug.map((x) => `${x.ticker} (${x.name})`).join(", ") + "." : "");
     return done(404, { error: text, code: "not_covered", ...(sug.length ? { suggestions: sug } : {}), as_of: D.R.asof }, text, tier);
+  }
+  if (!member) {
+    const url = stockUrl(t.u);
+    return done(200, {ticker:t.s,symbol:t.sym,name:t.n,group:t.g,url,tier},
+      t.s + " · " + t.n + ". Sign in for current research or use a personal API key. " + url,tier);
   }
   const P = D.P;
   const asked = weights ? parseWeights(P, weights) : null;
@@ -331,6 +336,10 @@ export function search(D, q, { limit = 10, member = false } = {}) {
     if (r != null) scored.push([r, t]);
   }
   scored.sort((a, b) => a[0] - b[0] || a[1].s.localeCompare(b[1].s));
+  if (!member) {
+    const results = scored.slice(0, limit).map(([,t]) => ({ticker:t.s,symbol:t.sym,name:t.n,group:t.g,url:stockUrl(t.u)}));
+    return done(200,{results,count:scored.length},results.map(x=>x.ticker+" · "+x.name+" "+x.url).join("\n") || NOT_COVERED,tier);
+  }
   const results = scored.slice(0, limit).map(([, t]) => ({ ticker: t.s, symbol: t.sym, name: t.n, group: t.g, market: t.m,
     signal: sigWord(t.S), score: t.sc, held: t.hd, plays_in: { k: t.k, of: t.of }, url: stockUrl(t.u) }));
   const text = results.length
