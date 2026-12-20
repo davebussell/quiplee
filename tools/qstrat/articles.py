@@ -274,7 +274,7 @@ class Articles:
                  f'<span class="muted small">How a car-rental giant fell 85% in a housing crash, and the five checks that sort survivors from casualties.</span></a>')
         body = f"""<section class="pair-head has-art">{page_art(h, PAGE_ART["articles/"], "50% 45%")}<p class="eyebrow">Articles and stories</p><h1 class="h1">Read the market, then the stock</h1>
 <p class="lede">Plain-English pieces built on the same numbers as the rest of Be The Puck. The live ones rebuild every night with the latest close, so they never go stale.</p>
-<p class="mem-note">{member_tag()} <span>The reports are for <a href="{h('members/')}">Be The Puck Members</a>: {PRICE} a month, with the top-picks tracker and alerts on your stocks. The Hertz story stays free.</span></p>
+<p class="mem-note">{member_tag()} <span>The reports are for <a href="{h('members/')}">Be The Puck Members</a> with a free verified account. The Hertz story stays free.</span></p>
 <div class="chips fam-chips" data-art-all>{''.join(f'<a href="#{k}">{e(n)}</a>' for k, n, _ in BUCKETS)}</div></section>
 <section class="art-mine" id="yours" data-art-mine data-src="{e(h('data/articles.json'))}?v={self.s.ver}" data-reads="{e(h('data/reads.json'))}?v={self.s.ver}" data-root="{e(h(''))}" hidden></section>
 <div data-art-all>

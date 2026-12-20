@@ -13,7 +13,7 @@
  *
  * Cookies, all signed with QM_SECRET (see qm.mjs):
  *   pt       {k: "pt", u, v}    the account session (HttpOnly, 180 days)
- *   qm       {k: "acct", u}     member pages, free for every account until FREE_UNTIL
+ *   qm       {k: "acct", u}     member pages, verified account, UI only
  *   bp_name  the display name, readable by the page so the header can say who's in
  * Email links: {k: "ec", u, e} confirm an address (14 days), {k: "pr", u, v} reset a
  * password (1 hour, dies once the password changes), {k: "au", u} stop the emails.
@@ -28,10 +28,8 @@ export const STORE = "paper";
 export const ITER = 310000;
 export const PT = "pt";
 export const PT_DAYS = 180;
-// Member tools are free for every account until midnight on January 1, 2027 (Toronto time).
-export const FREE_UNTIL = Date.UTC(2027, 0, 1, 5, 0, 0);
-export const FREE_UNTIL_LABEL = "January 1, 2027";
-export const freeNow = () => Date.now() < FREE_UNTIL;
+// No scheduled end to free registration.
+export const FREE_UNTIL_LABEL = null;
 export const MAX_FOLLOW = 100;
 export const NAME_RX = /^[A-Za-z0-9_]{3,20}$/;
 export const EMAIL_RX = /^[^\s@<>"',;]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
@@ -73,10 +71,10 @@ export const clearPt = () => `${PT}=; ${base}; HttpOnly; Max-Age=0`;
 export const nameCookie = (name) => `bp_name=${encodeURIComponent(name)}; ${base}; Max-Age=${PT_DAYS * DAY}`;
 export const clearName = () => `bp_name=; ${base}; Max-Age=0`;
 
-/** The member-pages cookie for an account while member tools are free (null after FREE_UNTIL). */
+/** The member-pages cookie for an account for legacy member features. */
 export function memberCookie(u) {
-  if (!freeNow()) return null;
-  const t = now(), exp = Math.min(t + PT_DAYS * DAY, Math.floor(FREE_UNTIL / 1000));
+
+  const t = now(), exp = t + PT_DAYS * DAY;
   return `qm=${sign({ k: "acct", u, iat: t, exp }, env("QM_SECRET"))}; ${base}; HttpOnly; Max-Age=${exp - t}`;
 }
 /** True if the request already carries a paid or owner member cookie, which an account sign-in must not replace. */
@@ -84,10 +82,10 @@ export function hasPaidCookie(req) {
   const p = verify(readCookie(req, "qm"), env("QM_SECRET"));
   return !!(p && (p.k === "pw" || p.k === "sub") && p.exp > now());
 }
-/** Session + display name, and the member cookie for accounts with an email (free until FREE_UNTIL). */
+/** Session + display name, and the member cookie for accounts with a verified email. */
 export function signInCookies(req, u, acct) {
   const out = [ptCookie(u, acct.v || 1), nameCookie(acct.name)];
-  if (acct.email && !hasPaidCookie(req)) { const m = memberCookie(u); if (m) out.push(m); }
+  if (acct.email && acct.email_ok === true && !hasPaidCookie(req)) { const m = memberCookie(u); if (m) out.push(m); }
   return out;
 }
 export function signOutCookies(req) {
@@ -160,10 +158,10 @@ export function crossSite(req) {
   try { return new URL(o).host !== new URL(req.url).host; } catch (e) { return true; }
 }
 
-/** Member status for an account: free until FREE_UNTIL, then a paid subscription (not yet wired). */
+/** Member status for an account: existing paid term, otherwise verified email. */
 export function membership(acct) {
   if (acct && acct.paid_through && Date.parse(acct.paid_through) > Date.now()) return { active: true, kind: "paid", until: acct.paid_through };
-  if (freeNow()) return { active: true, kind: "free", until: new Date(FREE_UNTIL).toISOString() };
+  if (acct?.email && acct.email_ok === true) return {active:true,kind:"free",until:null};
   return { active: false, kind: "none", until: null };
 }
 

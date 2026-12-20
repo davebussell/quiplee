@@ -1,3 +1,4 @@
+import { snapshot } from "../lib/snapshot.mjs";
 /* member-alerts.mjs: the nightly email to members about their own stocks.
  *
  * Runs on a schedule after the nightly refresh and rebuild (prices are
@@ -24,7 +25,7 @@ export default async () => {
     console.log("member-alerts: RESEND_API_KEY not set, nothing to send");
     return;
   }
-  const r = await fetch(siteUrl() + "/data/watch.json", { cache: "no-store" });
+  const r = await snapshot(siteUrl() + "/data/watch.json", { cache: "no-store" });
   if (!r.ok) throw new Error("watch.json " + r.status);
   const D = await r.json();
   const lists = getStore({ name: "qm-lists", consistency: "strong" });

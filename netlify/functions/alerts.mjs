@@ -1,3 +1,4 @@
+import { snapshot } from "../lib/snapshot.mjs";
 /* alerts.mjs: free email alerts when Be The Puck's signal (Buy, Hold, Sell) flips on a reader's stocks.
  *
  *   POST /api/alerts/subscribe   {email, tickers, consent}  -> stores the request and emails a confirm link
@@ -23,7 +24,7 @@ let READS = { at: 0, data: null, origin: "" };
 async function reads(req) {
   const origin = new URL(req.url).origin;
   if (READS.data && READS.origin === origin && Date.now() - READS.at < 10 * 60 * 1000) return READS.data;
-  const r = await fetch(origin + "/data/reads.json", { headers: { accept: "application/json" } });
+  const r = await snapshot(origin + "/data/reads.json", { headers: { accept: "application/json" } });
   if (!r.ok) throw new Error("reads " + r.status);
   READS = { at: Date.now(), data: await r.json(), origin };
   return READS.data;

@@ -10,7 +10,7 @@
  * Only a SHA-256 of a key is kept (like the owner stats token): on the account (u/<name>.apikey = {h, pre, at},
  * pre = the first 8 characters, for display) and as k/<hash> -> {u} in the same Blobs store, written on create
  * and deleted on revoke, so a key is looked up in one read. A key whose account is no longer a member
- * (membership() in account.mjs: free for every account until FREE_UNTIL, $5 a month after) gets the free tier,
+ * (membership() in account.mjs: requires confirmation) gets the free tier,
  * with a note saying so.
  */
 import { createHash, randomBytes } from "node:crypto";
@@ -26,7 +26,7 @@ export const keyHash = (key) => createHash("sha256").update(String(key)).digest(
 export const keyPrefix = (key) => String(key).slice(0, 8);
 
 export const BAD_KEY = "That API key isn't valid: it may have been revoked or mistyped. Make a new one on your account page (https://bethepuck.com/me/#apikey), or leave the key out for the free sample.";
-export const LAPSED = "This API key's account isn't a Be The Puck member right now, so it gets the free sample only. Membership is $5 a month: https://bethepuck.com/members/";
+export const LAPSED = "This API key's account isn't a Be The Puck member right now, so it gets the free sample only. Check account access: https://bethepuck.com/members/";
 export const BUSY = "Be The Puck couldn't check that key just now, so this answer is the free sample. Try again in a minute.";
 
 /** The key a request carries: the MCP secret URL's, else the Authorization header's (Bearer or bare). */

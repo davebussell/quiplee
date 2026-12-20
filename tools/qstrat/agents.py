@@ -22,15 +22,15 @@ e = html.escape
 SITE = BASE.rstrip("/")
 MCP_URL = SITE + "/mcp"
 FREE_PER_DAY, KEY_PER_DAY = 30, 2000          # netlify/lib/agentkeys.mjs FREE_PER_DAY, KEY_PER_DAY
-FREE_UNTIL = "January 1, 2027"                # netlify/lib/account.mjs FREE_UNTIL_LABEL
+
 PRICE = "$5"
 STANCE = ("Be The Puck is not a broker or an adviser and never places trades. An assistant can read the signal and draft an order, "
           "but nothing is placed until you approve it in your own broker, and paper trading comes first.")
 BENCH = (("^GSPC", "S&P 500"), ("^GSPTSE", "TSX"))
 TOOLS = [
-    ("get_stock_signal", "GET /api/v1/stock/{ticker}", "free", "The signal (Buy, Hold or Sell), score, plays in, the plain-English read, the next earnings report and how the market read the last one, on one name. "
+    ("get_stock_signal", "GET /api/v1/stock/{ticker}", "free", "Company profile and link. Live signals, scores and analysis require a key. "
      "Members also get the factor points, the closes that would change the call, and scoring with their own weights (w, buy, sell, plays)."),
-    ("search_stocks", "GET /api/v1/search?q=", "free", "Covered names by ticker or company name, with each one's signal and score."),
+    ("search_stocks", "GET /api/v1/search?q=", "free", "Covered names by ticker or company name, with research links. Scores require a key."),
     ("screen_stocks", "GET /api/v1/screen", "member", "Every public name filtered by signal (buy, hold, sell), market (us, ca, crypto, fund), group and "
      "min_plays (percent of plays in), sorted by score, plays or the next earnings report, up to 50 rows."),
     ("list_plays", "GET /api/v1/plays", "member", "Every play by family, with the people behind it and how often it has been right."),
@@ -126,10 +126,10 @@ def _signal_lines():
 
 def _tier_lines():
     return [
-        f"- Free sample, no key: get_stock_signal and search_stocks (signal, score, plays in and the read), {FREE_PER_DAY} calls a day from one address.",
+        f"- Free sample, no key: get_stock_signal and search_stocks (company names and research links only), {FREE_PER_DAY} calls a day from one address.",
         f"- Members, with a personal API key: every tool, including the screener, factor points, the plays, market conditions, flip prices and "
-        f"custom weights, {KEY_PER_DAY:,} calls a day. A key comes with a Be The Puck membership ({PRICE} a month; member tools are free for every "
-        f"account until {FREE_UNTIL}). Make one on the account page ({SITE}/me/#apikey) once your email is confirmed; it is shown once and can be revoked there.",
+        f"custom weights, {KEY_PER_DAY:,} calls a day. A personal key requires a verified email. "
+        f"Make one on the account page ({SITE}/me/#apikey) once your email is confirmed; it is shown once and can be revoked there.",
         f"- Send the key as `Authorization: Bearer <key>`. For an MCP client that can't set headers (a claude.ai custom connector), use the "
         f"secret URL {MCP_URL}/k/<key> and keep it private like a password.",
     ]
@@ -229,7 +229,7 @@ def openapi_json(site):
                                          [{"name": "ticker", "in": "path", "required": True, "schema": {"type": "string"}, "example": "MU",
                                            "description": "Ticker or name: MU, SHOP.TO, BTC-USD, SPY, Micron."}] + weights, False,
                                          {"$ref": "#/components/schemas/Stock"}),
-            "/api/v1/search": op("searchStocks", "Find a covered name", "Covered names by ticker or company name, with each one's signal and score.",
+            "/api/v1/search": op("searchStocks", "Find a covered name", "Covered names by ticker or company name, with research links. Scores require a key.",
                                  [{"name": "q", "in": "query", "required": True, "schema": {"type": "string"}, "example": "shopify"},
                                   {"name": "limit", "in": "query", "required": False, "schema": {"type": "integer", "minimum": 1, "maximum": 25, "default": 10}}], False),
             "/api/v1/screen": op("screenStocks", "Screen every covered name", "Filter and sort every public name by signal, market, group and share of plays in.",
@@ -287,12 +287,12 @@ def developers_page(site):
 
 <section class="dev dev-tiers">
 <div class="card prose"><p class="eyebrow">Free sample</p><h2 class="h3">No key</h2>
-<ul><li>The signal on one name: Buy, Hold or Sell, the score, plays in and the plain-English read</li><li>Search the covered names</li>
+<ul><li>Company profile and research link only. Live ratings require a verified key.</li><li>Search the covered names</li>
 <li>{FREE_PER_DAY} calls a day from one address</li></ul>
 <p class="small muted">Connect with <code>{e(MCP_URL)}</code> or call <code>{e(SITE)}/api/v1/stock/MU</code>.</p></div>
 <div class="card prose"><p class="eyebrow">Members</p><h2 class="h3">A personal API key</h2>
 <ul><li>Everything: the screener, factor points, all {len(TIMED)} plays, market conditions, the closes that would change a call, and your own weights</li>
-<li>{KEY_PER_DAY:,} calls a day per key</li><li>Part of the membership: {PRICE} a month, and free for every account until {FREE_UNTIL}</li></ul>
+<li>{KEY_PER_DAY:,} calls a day per key</li><li>Separate personal key for a verified account</li></ul>
 <p class="small"><a class="btn sm" href="{h('me/')}#apikey">Get a key on your account page</a></p></div>
 </section>
 

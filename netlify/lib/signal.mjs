@@ -1,3 +1,4 @@
+import { snapshot } from "../lib/snapshot.mjs";
 /* signal.mjs: Your signal on the server, for the alert emails. The same arithmetic as
  * assets/plays.js (score, resolve, count) over the same data/playset.json, so an email
  * says what the reader's own stock page says.
@@ -11,7 +12,7 @@
 import { siteUrl } from "./qm.mjs";
 
 export async function loadPlayset() {
-  const r = await fetch(siteUrl() + "/data/playset.json", { cache: "no-store" });
+  const r = await snapshot(siteUrl() + "/data/playset.json", { cache: "no-store" });
   if (!r.ok) throw new Error("playset.json " + r.status);
   return r.json();
 }

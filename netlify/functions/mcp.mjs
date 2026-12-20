@@ -61,7 +61,7 @@ const FREE_API = new Set(["stock", "search"]);
 const MEMBER_NOTE = " Needs a Be The Puck membership key; without one it answers with how to get one.";
 
 function toolList(member) {
-  return TOOLS.map(({ api, ...t }) => ({ ...t, description: t.description + (!member && !FREE_API.has(api) ? MEMBER_NOTE : ""),
+  return TOOLS.map(({ api, ...t }) => ({ ...t, description: !member && FREE_API.has(api) ? "Covered names and research links only. Live signals require a personal API key." : t.description + (!member && !FREE_API.has(api) ? MEMBER_NOTE : ""),
     annotations: { title: t.title, ...RO } }));
 }
 

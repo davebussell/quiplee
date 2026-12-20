@@ -167,7 +167,7 @@ def foot_cta(h, path=""):
     return (f'<section class="foot-cta" data-signed-out><div class="wrap foot-cta-in"><div><p class="eyebrow">Free account</p>'
             f'<p class="foot-cta-h">Know the moment the light flips on your stocks.</p>'
             f'<p class="muted">Follow your stocks and get an email with the analysis the evening a light flips. '
-            f'Member tools are free until January 1, 2027.</p></div>'
+            f'Verify your email to open live research for free.</p></div>'
             f'<div class="foot-cta-act"><a class="btn primary glow" href="{h("me/")}">Create your free account</a>'
             f'{second}</div></div></section>')
 
