@@ -410,7 +410,7 @@ export default async (req, context) => {
     if (crossSite(req)) return reply({ error: "Cross-site request refused." }, 403);
     if (route === "signup") return await signup(req, context, s);
     if (route === "code") return await requestCode(req, context, s, { nameFromEmail, metric, tellOwner });
-    if (route === "code-verify") return await verifyCode(req, context, s, { metric });
+    if (route === "code-verify") return await verifyCode(req, context, s, { metric, tellOwner });
     if (route === "login") return await login(req, context, s);
     if (route === "logout") return reply({ ok: true }, 200, signOutCookies(req));
     if (route === "forgot") return await forgot(req, context, s);

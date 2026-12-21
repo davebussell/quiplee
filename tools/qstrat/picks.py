@@ -473,5 +473,9 @@ def picks_page(site, state, info):
     import re as _re
     pub = _re.sub(r'<section aria-labelledby="open-h">.*?</section>', LOCK_MARK, body, count=1, flags=_re.S)
     pub = _re.sub(r'<div class="pk-bar">.*?</div>\n', '', pub, count=1, flags=_re.S)
+    pub = pub.replace(' <span class="tag live">Pick</span>', '')          # which ranked names are held
+    pub = _re.sub(r'<div class="card prose"><p class="eyebrow">Review log</p><ul>.*?</ul></div>',
+                  '<div class="card prose"><p class="eyebrow">Review log</p><p>Every review, with the names that went in and out, is open to members.</p></div>',
+                  pub, count=1, flags=_re.S)
     locked_page(site, path, "Top picks tracker", desc, head, what="tracker", preview_html=pub, charts=True)
     site.add(path, site.shell(path, "Top picks tracker", desc, body, active="stocks/", charts=True, scripts=("assets/members.js",)))

@@ -91,12 +91,12 @@ def lock_card(site, depth, next_path, what="report"):
 <div class="lock-top">{member_tag()}<h2 class="h2" id="lock-h">{e(c["title"])}</h2>
 <p class="muted">{e(c["lead"])}</p></div>
 <div class="lock-split">
-<div><form class="lock-form" data-code-gate method="post" action="/api/account/code-form" novalidate>
+<div><form class="lock-form" data-code-gate method="get" action="/me/" novalidate>
 <div data-cg-step="email"><label for="cg-email">{e(c["email_label"])}</label>
-<div class="lock-row"><input id="cg-email" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+<div class="lock-row"><input id="cg-email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
 <button type="submit" class="btn primary">{e(c["send"])}</button></div></div>
 <div data-cg-step="code" hidden><label for="cg-code">{e(c["code_label"])}</label>
-<div class="lock-row"><input id="cg-code" type="text" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456">
+<div class="lock-row"><input id="cg-code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456">
 <button type="submit" class="btn primary">{e(c["verify"])}</button></div>
 <p class="small"><button type="button" class="linkish" data-cg-again>{e(c["again"])}</button></p></div>
 <p class="small" role="status" aria-live="polite" data-cg-msg hidden></p>
@@ -170,6 +170,12 @@ def preview_part(body_html, share=0.7):
             break
         best = (end, open_tags)
     if not best:
+        # one big block (a long paragraph): cut it at the last sentence end before the share
+        if body_html.lstrip().startswith("<p"):
+            limit = int(len(body_html) * share)
+            i = body_html.rfind(". ", 0, limit)
+            if i > 0 and body_html.rfind("<", 0, i) <= body_html.rfind(">", 0, i):
+                return body_html[: i + 1] + "</p>"
         return ""
     end, open_tags = best
     return body_html[:end] + "".join(f"</{t}>" for t in reversed(open_tags))

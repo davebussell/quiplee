@@ -60,8 +60,7 @@ export async function requestCode(req, context, s, { nameFromEmail, metric, tell
       u = found && found.u;
       if (!u) return reply({ error: "Codes can't be sent right now. Try again." }, 409);
     } else {
-      await metric(s, u, updateAccount, "registered");
-      await tellOwner(s, acct).catch((e) => console.error("owner email", e));
+      await metric(s, u, updateAccount, "registered");   // the owner email waits for a verified address (verifyCode)
     }
   }
   const code = sixDigits();
@@ -71,7 +70,7 @@ export async function requestCode(req, context, s, { nameFromEmail, metric, tell
   return reply({ ok: true });
 }
 
-export async function verifyCode(req, context, s, { metric }) {
+export async function verifyCode(req, context, s, { metric, tellOwner }) {
   const b = await readBody(req);
   const email = String(b.email || "").trim();
   const code = String(b.code || "").replace(/\D/g, "");
@@ -93,6 +92,9 @@ export async function verifyCode(req, context, s, { metric }) {
     return { ...a, email_ok: true, email_confirmed: a.email_confirmed || new Date().toISOString() };
   });
   if (out.error) return reply({ error: "That code has expired. Ask for a new one." }, 400);
-  if (first) await metric(s, u, updateAccount, "verified");
+  if (first) {
+    await metric(s, u, updateAccount, "verified");
+    if (out.acct.via === "code" && tellOwner) await tellOwner(s, out.acct).catch((e) => console.error("owner email", e));
+  }
   return reply({ ok: true, name: out.acct.name }, 200, signInCookies(req, u, out.acct));
 }
