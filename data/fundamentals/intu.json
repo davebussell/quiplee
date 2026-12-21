@@ -14,7 +14,7 @@
  "equity": 18992000000.0,
  "equity_date": "2026-07-31",
  "exchange": "NMS",
- "fetched": "2026-12-20",
+ "fetched": "2026-12-21",
  "fiftyTwoWeekHigh": 679.26,
  "fiftyTwoWeekLow": 252.84,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 7711000064,
  "totalRevenue": 21916999680,
  "total_debt_bs": 8421000000.0,
- "trailingEps": 17.57,
- "trailingPE": 15.808765,
+ "trailingEps": 17.81,
+ "trailingPE": 15.595734,
  "trailingPegRatio": null,
  "website": "https://www.intuit.com"
 }

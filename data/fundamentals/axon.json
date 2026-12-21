@@ -14,7 +14,7 @@
  "equity": 3242658000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-20",
+ "fetched": "2026-12-21",
  "fiftyTwoWeekHigh": 665.07,
  "fiftyTwoWeekLow": 289.69,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 2988118016,
  "totalRevenue": 3417011968,
  "total_debt_bs": 1909664000.0,
- "trailingEps": 3.11,
- "trailingPE": 141.73955,
+ "trailingEps": 3.31,
+ "trailingPE": 133.17523,
  "trailingPegRatio": null,
  "website": "https://axon.com"
 }
