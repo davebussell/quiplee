@@ -182,6 +182,13 @@ good one or dropped, and the build log lists what was held back.
 
 ## Fact corrections log
 
+- 2026-12-21, merge `421cdc9d` (PR #3), Netlify deploy `6b2969227bb9291b2c255000`: Dave, Dec 21: "far too much of the site is hidden";
+  keep every main page visible and gate at most 30% of a page's valued content, with an emailed 6-digit code. Undid the Dec 19-20
+  public previews (home, stocks, markets, earnings, strategies, theory, watchlist and /data are open again, with current readings),
+  kept the retired January 1 cutoff. Gated: the five current picks on /picks/, /rules/, and about the last 30% of each member
+  report (`members.preview_part`). Sign-in: `/api/account/code` and `/api/account/code-verify` (`netlify/lib/codegate.mjs`); the
+  gate's words are `GATE_COPY` in members.py. Checked live at 390 and 1280: one h1, no sideways scroll, the gate on the three
+  gated kinds only; the code flow tested end to end on the preview with Dave's address. Policy: `docs/verified-research-rollout.md`.
 - 2026-12-09, commit `01f8628a`, Netlify deploy `6b19b1396fe111ca35fc62f1` (project `bethepuck`, built from this repo's `main`):
   six facts found in Dave's Dec 9 ChatGPT review, each checked at its source. Nvidia's 8-K dates Huang's resignation
   Nov 11; the 2018 Santa window gained 1.3%; wash-sale and superficial-loss rules (IRS, CRA T4037); the 23-hour market
