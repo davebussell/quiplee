@@ -91,7 +91,7 @@ def lock_card(site, depth, next_path, what="report"):
 <div class="lock-top">{member_tag()}<h2 class="h2" id="lock-h">{e(c["title"])}</h2>
 <p class="muted">{e(c["lead"])}</p></div>
 <div class="lock-split">
-<div><form class="lock-form" data-code-gate novalidate>
+<div><form class="lock-form" data-code-gate method="post" action="/api/account/code-form" novalidate>
 <div data-cg-step="email"><label for="cg-email">{e(c["email_label"])}</label>
 <div class="lock-row"><input id="cg-email" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
 <button type="submit" class="btn primary">{e(c["send"])}</button></div></div>

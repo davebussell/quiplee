@@ -36,38 +36,6 @@
       .catch(function () {});
   }
 
-  // PayPal subscription button
-  var box = document.getElementById('pp-box');
-  if (!box) return;
-  var say = box.querySelector('[data-pp-msg]');
-  function tell(t, ok) { say.textContent = t; say.style.color = ok ? 'var(--in)' : 'var(--out)'; say.hidden = false; }
-  var s = document.createElement('script');
-  s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(box.getAttribute('data-client')) + '&vault=true&intent=subscription';
-  s.onerror = function () { tell("PayPal didn't load. Check your connection or ad blocker and refresh."); };
-  s.onload = function () {
-    /* global paypal */
-    paypal.Buttons({
-      style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
-      createSubscription: function (data, actions) {
-        return actions.subscription.create({ plan_id: box.getAttribute('data-plan') });
-      },
-      onApprove: function (data) {
-        tell('Confirming your subscription…', true);
-        return fetch(box.getAttribute('data-api'), {
-          method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ subscriptionID: data.subscriptionID })
-        }).then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
-          .then(function (res) {
-            if (res[0] && res[1].ok) { location.href = '/picks/?welcome=1'; return; }
-            tell((res[1] && res[1].error) || 'We could not confirm the subscription yet. It can take a minute: refresh this page shortly.');
-          })
-          .catch(function () { tell('We could not reach Be The Puck to confirm. Your PayPal subscription is safe; refresh in a minute.'); });
-      },
-      onError: function () { tell('PayPal reported a problem. Nothing was charged; please try again.'); }
-    }).render('#pp-buttons');
-  };
-  document.head.appendChild(s);
-
   // The email-code gate: email -> 6-digit code -> signed in, then reload to open the page.
   [].forEach.call(document.querySelectorAll('[data-code-gate]'), function (form) {
     var stepE = form.querySelector('[data-cg-step=email]'), stepC = form.querySelector('[data-cg-step=code]');
@@ -104,4 +72,36 @@
     var again = form.querySelector('[data-cg-again]');
     if (again) again.addEventListener('click', function () { stepC.hidden = true; stepE.hidden = false; say(''); email.focus(); });
   });
+
+  // PayPal subscription button
+  var box = document.getElementById('pp-box');
+  if (!box) return;
+  var say = box.querySelector('[data-pp-msg]');
+  function tell(t, ok) { say.textContent = t; say.style.color = ok ? 'var(--in)' : 'var(--out)'; say.hidden = false; }
+  var s = document.createElement('script');
+  s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(box.getAttribute('data-client')) + '&vault=true&intent=subscription';
+  s.onerror = function () { tell("PayPal didn't load. Check your connection or ad blocker and refresh."); };
+  s.onload = function () {
+    /* global paypal */
+    paypal.Buttons({
+      style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
+      createSubscription: function (data, actions) {
+        return actions.subscription.create({ plan_id: box.getAttribute('data-plan') });
+      },
+      onApprove: function (data) {
+        tell('Confirming your subscription…', true);
+        return fetch(box.getAttribute('data-api'), {
+          method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ subscriptionID: data.subscriptionID })
+        }).then(function (r) { return r.json().then(function (j) { return [r.ok, j]; }); })
+          .then(function (res) {
+            if (res[0] && res[1].ok) { location.href = '/picks/?welcome=1'; return; }
+            tell((res[1] && res[1].error) || 'We could not confirm the subscription yet. It can take a minute: refresh this page shortly.');
+          })
+          .catch(function () { tell('We could not reach Be The Puck to confirm. Your PayPal subscription is safe; refresh in a minute.'); });
+      },
+      onError: function () { tell('PayPal reported a problem. Nothing was charged; please try again.'); }
+    }).render('#pp-buttons');
+  };
+  document.head.appendChild(s);
 })();
