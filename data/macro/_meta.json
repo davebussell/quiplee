@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-12-21T00:47:37Z",
+ "fetched_at": "2026-12-21T19:53:27Z",
  "failed": [
   "cape",
   "fred:BAA10Y",
-  "fred:T10Y3M"
+  "fred:USREC"
  ]
 }
