@@ -123,54 +123,56 @@ LOCK_MARK = "<!--bp-lock-->"
 
 
 def preview_part(body_html, share=0.7):
-    """The first `share` of an HTML fragment's top-level blocks, by visible text.
+    """The first `share` of an HTML fragment, by visible text, cut at a block boundary.
     Used for locked pages, so a signed-out reader (and a search engine) still gets most
-    of a page: Dave, Dec 21, 2026: at most 30% of a page's valued content behind the gate."""
+    of a page: Dave, Dec 21, 2026: at most 30% of a page's valued content behind the gate.
+    Cuts between top-level blocks, or between the children of one, closing what it cut."""
     from html.parser import HTMLParser
     VOID = {"br", "img", "hr", "input", "meta", "link", "source", "wbr", "col", "area", "base", "embed", "param", "track"}
-
-    class P(HTMLParser):
-        def __init__(self):
-            super().__init__(convert_charrefs=True)
-            self.depth, self.cuts, self.text, self.chars = 0, [], 0, []
-
-        def handle_starttag(self, tag, attrs):
-            if tag not in VOID:
-                self.depth += 1
-
-        def handle_endtag(self, tag):
-            if tag in VOID:
-                return
-            self.depth = max(0, self.depth - 1)
-            if self.depth == 0:
-                self.cuts.append((self.offset_now(), self.text))
-
-        def handle_data(self, d):
-            self.text += len(d.strip())
-
-        def offset_now(self):
-            line, col = self.getpos()
-            return self.line_starts[line - 1] + col
-
-    parser = P()
+    CONTAINERS = {"div", "section", "article", "table", "tbody", "ul", "ol", "dl"}
     starts, pos = [0], 0
     for ln in body_html.split("\n"):
         pos += len(ln) + 1
         starts.append(pos)
-    parser.line_starts = starts
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.stack, self.cuts, self.text = [], [], 0
+
+        def handle_starttag(self, tag, attrs):
+            if tag not in VOID:
+                self.stack.append(tag)
+
+        def handle_endtag(self, tag):
+            if tag in VOID or tag not in self.stack:
+                return
+            while self.stack and self.stack.pop() != tag:
+                pass
+            if len(self.stack) <= 4 and (not self.stack or self.stack[-1] in CONTAINERS):
+                line, col = self.getpos()
+                off = starts[line - 1] + col
+                self.cuts.append((body_html.find(">", off) + 1, self.text, list(self.stack)))
+
+        def handle_data(self, d):
+            self.text += len(d.strip())
+
+    p = P()
     try:
-        parser.feed(body_html)
-        parser.close()
+        p.feed(body_html)
+        p.close()
     except Exception:
-        return body_html[: int(len(body_html) * share)].rsplit("</p>", 1)[0] + "</p>"
-    total = parser.text or 1
-    keep = 0
-    for off, txt in parser.cuts:
-        end = body_html.find(">", off) + 1
+        return ""
+    total = p.text or 1
+    best = None
+    for end, txt, open_tags in p.cuts:
         if txt / total > share:
             break
-        keep = end
-    return body_html[:keep] if keep else ""
+        best = (end, open_tags)
+    if not best:
+        return ""
+    end, open_tags = best
+    return body_html[:end] + "".join(f"</{t}>" for t in reversed(open_tags))
 
 
 def locked_page(site, path, title, desc, head_html, what="report", active=None, crumbs="", preview_html=None, charts=False):
