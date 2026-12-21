@@ -251,8 +251,11 @@ def why_changed(A):
 <tr><td><b>Now: {e(mix)}</b></td><td class="r">{pct(new_r.get('buys_beat'))}</td><td class="r">{pct(new_r.get('avoids_beat'))}</td><td class="r"><b>{pts(new_r.get('edge', 0))}</b></td><td>All of it</td></tr>
 </tbody></table></div>
 <p class="small muted">Each month since {since}, every stock got its points from numbers public at the time; a Buy (60 or more) or an Avoid (40 or less) was then checked against the stock's market over the next year. Since October 27, 2026 the market includes dividends (SPY, or XIU for Canadian names), which lowered every edge here (<a href="{h('articles/old-vs-new-signal/')}#measuring-stick">a fairer measuring stick</a>). The "before" row can only be graded on its plays half. Edges this size are normal and small: a better default tilts the odds a few points, it doesn't remove risk. The test uses today's list of covered stocks, which flatters every rule alike.</p>
-<h2 class="h2">How the weights change the result</h2>
-<p>Compare the standard weights with a single-factor view under <a href="{h('guides/your-plays/')}">Your plays</a>. Sign in to compare the <a href="{h('stocks/')}">current readings</a>.</p>
+<h2 class="h2">What it did to the signals tonight</h2>
+<div class="tbl-wrap"><table class="tbl" data-nosort><thead><tr><th>Signal</th><th class="r">Old standard</th><th class="r">New standard</th></tr></thead><tbody>{tbl}</tbody></table></div>
+<p>{len(moved)} of {len(rows)} names changed signal with the {s.asof.strftime('%b %-d')} close. {why_moved(s, down, up_)}</p>
+{f'<p class="eyebrow">Moved down the most</p><ul class="flip-list">{lst(down)}</ul>' if down else ''}
+{f'<p class="eyebrow">Moved up the most</p><ul class="flip-list">{lst(up_)}</ul>' if up_ else ''}
 <h2 class="h2">October 21: two rules on top of the weights</h2>
 <p>A week later, two of the refinements <a href="{h('articles/old-vs-new-signal/')}">tested month by month since 2006</a> went into the standard (model version 3). The <b>market guard</b>: while a stock's own market is 15% or more below its 1-year high, Off the high, Trend and 1-year momentum stand down and the rest of the weights decide, so the exit rule doesn't sell a whole market at its bottom; it {"lifted" if mc_edge("guard") > mc_edge("new") else "moved"} the 20-year edge from {pts(mc_edge("new"))} to {pts(mc_edge("guard"))}. <b>Sticky calls</b>, on the standard weights with every play counted: a Buy holds until the score drops below 50, a Sell until it rises above 50, which cut the flips from {mc_flips("guard"):.1f} to {mc_flips("guardsticky"):.1f} a year, with an edge of {pts(mc_edge("guardsticky"))} for the two together. The stock page says when either rule is deciding, and the <a href="{h('articles/calls-graded/')}">weekly scorecard</a> grades each day by the rules in force that day.</p>
 <h2 class="h2">If you set your own weights</h2>
@@ -476,7 +479,18 @@ def old_vs_new(A):
     h = A.h(depth)
     J = load()
     M = J.get("models") or {}
-    live = f"""<p>Use the <a href="{h('stocks/')}">stock directory</a> to open current signals with a verified account. The historical comparisons below use the rules in effect for each test.</p>"""
+    rows = signal_shift(s)
+    word = {1: "Buy", 0: "Hold", -1: "Sell"}
+    ct = {(a, b): sum(1 for r in rows if r["g0"] == a and r["g1"] == b) for a in (1, 0, -1) for b in (1, 0, -1)}
+    scored = sum(ct.values())
+    cross = "".join(f'<tr><td>Old: <b>{word[a]}</b></td>' + "".join(f'<td class="r">{"<b>" if a == b else ""}{ct[(a, b)]}{"</b>" if a == b else ""}</td>' for b in (1, 0, -1))
+                    + f'<td class="r">{sum(ct[(a, b)] for b in (1, 0, -1))}</td></tr>' for a in (1, 0, -1))
+    same = sum(ct[(a, a)] for a in (1, 0, -1))
+    live = f"""<h2 class="h2">Tonight's calls, old and new</h2>
+<p>On the {s.asof.strftime('%B %-d')} close, the two signals agree on {same} of the {scored} names both can score ({pct(same / scored) if scored else '–'}). The old signal called {ct[(1, -1)]} stocks a Buy that the new one calls a Sell, and {ct[(-1, 1)]} a Sell that it now calls a Buy.</p>
+<div class="tbl-wrap"><table class="tbl" data-nosort><thead><tr><th></th><th class="r">New: Buy</th><th class="r">New: Hold</th><th class="r">New: Sell</th><th class="r">All</th></tr></thead><tbody>{cross}
+<tr><td>All</td>{"".join(f'<td class="r">{sum(ct[(a, b)] for a in (1, 0, -1))}</td>' for b in (1, 0, -1))}<td class="r">{scored}</td></tr></tbody></table></div>
+<p class="small muted">Rows are the old standard (plays 50, analysts' upside 50), columns the new one, on tonight's numbers. The <a href="{h('articles/why-your-signal-changed/')}">names that moved most</a> are listed with the change.</p>"""
     if not M:
         body = f'<div class="prose">{live}</div>'
         A.shell(path, "risk", PIECES[4][1], PIECES[4][2], body, live=True, free=True,

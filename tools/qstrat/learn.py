@@ -556,22 +556,24 @@ class Learn:
         h = lambda x: self.s.href(depth, x)
         sym, slug = "SPY", "ten-month-sma"
         t = next(x for x in TICKERS if x["sym"] == sym)
-
+        x = self.r(sym, slug)
+        from .render import next_move, dlong
+        nm = next_move(x, PLAY[slug], t)
         a, b = self.full(sym, slug), self.full(sym, slug, "bh")
         page = h(self.s.pair_link(t, PLAY[slug]))
-
+        state = "IN" if x["state"] == 1 else "OUT"
         body = f"""
 <section class="prose">
-<p>Every page on Be The Puck that pairs a play with a stock answers three questions: what does the play say right now, what would make it change its mind, and how has it done in the past? This lesson walks through a real one: <a href="{page}">Meb Faber's 10-month moving average on the S&amp;P 500 ETF (SPY)</a>. The example below uses fictional numbers. Sign in for the current readings.</p>
+<p>Every page on Be The Puck that pairs a play with a stock answers three questions: what does the play say right now, what would make it change its mind, and how has it done in the past? This lesson walks through a real one: <a href="{page}">Meb Faber's 10-month moving average on the S&amp;P 500 ETF (SPY)</a>. Open it in another tab and follow along.</p>
 </section>
 <section class="prose" id="call">
 <h2 class="h2">1. The call: IN or OUT</h2>
 <p>The first box tells you the play's current position. <b>IN</b> means the play holds the stock. <b>OUT</b> means it has sold and is sitting in cash, which Be The Puck assumes earns the interest rate on US Treasury bills.</p>
-<p>Suppose the play moved IN three months ago. The date under the call tells you when to start measuring the subsequent return. A gain or loss before that date belongs to the previous call.</p>
+<p>Right now the 10-month play on SPY is <b>{state}</b>, and has been since {dlong(x['since'])}. The line underneath shows how much SPY has moved since that call, so you can see whether the call has been working.</p>
 </section>
 <section class="prose" id="next-move">
 <h2 class="h2">2. The next move</h2>
-<p>The next box gives the closing price that would flip the call at its next check. In a fictional example, the price could stand at $105 with a trigger of $100. A monthly rule waits for the month-end close.</p>
+<p>The second box is the most useful thing on the page. It gives the closing price that would flip the play's call at its next check. For SPY it currently reads: <i>"{nm['headline']}"</i></p>
 <p>Be The Puck finds that number by asking the play itself what it would say at a range of possible closes. If SPY closes beyond it on the check date, the play changes its call; if not, nothing happens. The percentage beside it tells you how far the price would have to move. A level 1% away means the call is fragile; one 15% away means it would take a big move.</p>
 <p>Some plays can't flip on a single close: an RSI crossover might need the indicator to dip first, and a calendar play only cares about the date. The box says so instead of showing a level.</p>
 <p>The box also tells you <b>when</b> the play next looks. This one only checks once a month, on the last trading day, so a dip below the line in the middle of the month doesn't count.</p>

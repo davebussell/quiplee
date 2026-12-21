@@ -39,6 +39,7 @@ import {
 import { checkPassword } from "../lib/qm.mjs";
 import { metric } from "../lib/research-metrics.mjs";
 import { researchAccess } from "../lib/research-access.mjs";
+import { requestCode, verifyCode } from "../lib/codegate.mjs";
 import { confirmMsg, resetMsg, ownerMsg } from "../lib/accountmail.mjs";
 import { enqueue, VALID, EXCLUDED } from "../lib/watchq.mjs";
 import { createKey, revokeKey } from "../lib/agentkeys.mjs";
@@ -408,6 +409,8 @@ export default async (req, context) => {
     if (req.method !== "POST") return reply({ error: "method" }, 405);
     if (crossSite(req)) return reply({ error: "Cross-site request refused." }, 403);
     if (route === "signup") return await signup(req, context, s);
+    if (route === "code") return await requestCode(req, context, s, { nameFromEmail, metric, tellOwner });
+    if (route === "code-verify") return await verifyCode(req, context, s, { metric, tellOwner });
     if (route === "login") return await login(req, context, s);
     if (route === "logout") return reply({ ok: true }, 200, signOutCookies(req));
     if (route === "forgot") return await forgot(req, context, s);

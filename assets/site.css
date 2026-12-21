@@ -2357,3 +2357,7 @@ a.glance-i:hover { text-decoration: none; border-color: var(--line-2); backgroun
 :where(p, li) > a:not([class]), .foot-disclaim a, .note-line a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 /* One-letter tickers (X, F, T) get a 24px-wide target (WCAG 2.5.8). */
 .stick .sym { display: inline-block; min-width: 24px; }
+/* the email-code gate on locked pages (members.py lock_card, members.js) */
+.linkish { background: none; border: 0; padding: 0; color: var(--violet); font: inherit; cursor: pointer; text-decoration: underline; }
+[data-cg-msg].err { color: #e0566b; }
+@media (max-width: 480px) { [data-code-gate] .lock-row { flex-wrap: wrap; } [data-code-gate] .lock-row .btn { width: 100%; } }

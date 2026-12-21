@@ -78,7 +78,10 @@ test("anonymous visitors see the corresponding public preview at canonical URLs"
     assert.equal(preview.redirect, "manual");
   }
   assert.deepEqual(f.released, []);
-  assert.ok(config.path.includes("/data/*") && config.path.includes("/stocks/*"));
+  // Dec 21, 2026: main pages and their data stay open; only member pages are routed through the gate.
+  assert.ok(config.path.includes("/picks/*") && config.path.includes("/articles/*") && config.path.includes("/rules/*"));
+  for (const open of ["/", "/stocks/*", "/markets/*", "/earnings/*", "/strategies/*", "/theory/*", "/watchlist/*", "/data/*"])
+    assert.ok(!config.path.includes(open), open + " must stay open");
   assert.ok(config.excludedPath.includes("/articles/when-to-sell/"));
 });
 

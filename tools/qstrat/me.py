@@ -9,7 +9,7 @@ tester, the member tools (free after verification) and your account settings.
 import html
 
 from .media import page_art, PAGE_ART
-from .public_research import PERMITTED_USE
+from .members import PERMITTED_USE
 
 e = html.escape
 
