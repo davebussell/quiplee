@@ -439,13 +439,13 @@ class Guides:
             rows += (f'<tr><td><a class="play-nm" href="{h("guides/" + p["slug"] + "/")}">{play_name_html(p)}</a><span class="sym-sub">{e(credit(p))}</span></td>'
                      f'<td data-v="{m["beat_sh"] / m["n"]:.4f}">{self.share(m["beat_sh"], m["n"])}</td><td data-v="{m["cut"] / m["n"]:.4f}">{self.share(m["cut"], m["n"])}</td>'
                      f'<td data-v="{m["beat_cg"] / m["n"]:.4f}">{self.share(m["beat_cg"], m["n"])}</td><td class="r">{pct(m["bat"], sign=False, d=0)}</td>'
-                     f'<td class="r">{m["sw"]:.1f}</td><td class="r">{pct(m["inv"], sign=False, d=0)}</td></tr>')
+                     f'<td class="r">{m["sw"]:.1f}</td><td class="r">{pct(m["inv"], sign=False, d=0)}</td><td class="r">{m["in_now"]}/{len(self.univ)}</td></tr>')
         reg_head = "".join(f"<th class='c'>{e(lab)}</th>" for lab, _, _ in WINDOWS)
         grp = sorted(fm["groups"], key=lambda z: -(z[2] / z[1]))
         grows = "".join(f'<tr><td>{e(gname)}</td><td data-v="{k / n:.4f}">{self.share(k, n)}</td><td class="r" data-v="{gap:.4f}">{gap:+.2f}</td></tr>' for gname, n, k, gap in grp)
         ev = "".join(f"<li>{e(x)}</li>" for x in g["evidence"])
         use = "".join(f"<li>{e(x)}</li>" for x in g["use"])
-
+        share_now = fm["in_now"] / fm["slots"] if fm["slots"] else 0
         lesson = LESSON.get(fk)
         body = f"""
 <nav class="crumbs"><a href="{h('guides/')}">Guides</a><span>/</span><span>{e(name)}</span></nav>
@@ -456,7 +456,7 @@ class Guides:
 <div class="card prose"><h2 class="h3">What the research says</h2><ul>{ev}</ul></div></section>
 
 <section><div class="sec-head"><h2 class="h2">Every {e(name.lower())} play, ranked</h2><p>Share of stocks where each play did better than holding, since 2005 or as long as the stock has traded, after costs. <span class="wide-only">Click a column to sort.</span><span class="narrow-only">Sort with the menu above the list.</span></p></div>
-<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Play</th><th data-sort-first="desc">Beat holding, risk-adjusted</th><th data-sort-first="desc">Cut the worst fall</th><th data-sort-first="desc">Beat holding on return</th><th class="r">Calls right</th><th class="r">Switches / yr</th><th class="r">Time in</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Play</th><th data-sort-first="desc">Beat holding, risk-adjusted</th><th data-sort-first="desc">Cut the worst fall</th><th data-sort-first="desc">Beat holding on return</th><th class="r">Calls right</th><th class="r">Switches / yr</th><th class="r">Time in</th><th class="r">In now</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 
 <section><div class="sec-head"><h2 class="h2">When it worked</h2><p>{self.regime_sentence(fm['regimes'], 'The family')} Median gap in return against holding (per year over stretches longer than 18 months; crypto excluded).</p></div>
 <div class="tbl-wrap"><table class="tbl tops" data-nosort><thead><tr><th></th>{reg_head}</tr></thead><tbody><tr><td>{e(name)}</td>{self.regime_cells(fm['regimes'])}</tr></tbody></table></div></section>
@@ -465,7 +465,7 @@ class Guides:
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Group</th><th data-sort-first="desc">Beat holding, risk-adjusted</th><th class="r" data-sort-first="desc">Sharpe gap</th></tr></thead><tbody>{grows}</tbody></table></div></section>
 
 <section class="split"><div class="card prose"><h2 class="h3">How traders use it</h2><ul>{use}</ul>{f'<p><a href="{h("learn/" + lesson + "/")}">Learn it step by step</a></p>' if lesson else ''}</div>
-<div class="card prose"><h2 class="h3">Current positions</h2><p>Verify your email for free to compare the latest readings across stocks.</p>
+<div class="card prose"><h2 class="h3">Right now</h2><p>The {e(name.lower())} plays hold {round(100 * share_now)}% of the stock-and-play combinations Be The Puck tracks ({fm['in_now']:,} of {fm['slots']:,}) as of the {dlong(self.s.asof)} close.</p>
 <p><a href="{h('stocks/?view=families')}">See which stocks each family holds</a> · <a href="{h('strategies/')}#fam-{fk}">The plays and their rules</a></p></div></section>
 <p class="small muted">{DISCLAIMER}</p>
 """
@@ -498,7 +498,15 @@ class Guides:
         best = "".join(stock_li(r) for r in ranked[:6])
         worst = "".join(stock_li(r) for r in ranked[-6:][::-1])
         tips = "".join(f"<li>{x.replace('{light}', h('guides/your-plays/') + '#your-signal')}</li>" for x in self.tips(p, m))
-
+        recent = []
+        for t in self.univ:
+            x = self.s.R.get((t["sym"], p["slug"]))
+            c = (x or {}).get("last_call")
+            if c and c["date"] >= self.s.asof - pd.Timedelta(days=10):
+                recent.append((c["date"], t, c))
+        recent.sort(key=lambda z: z[0], reverse=True)
+        rec_html = "".join(f'<li><a href="{h(self.s.pair_link(t, p))}">{e(t["short"])}</a> <span class="muted small">{"went in" if c["state"] == 1 else "went out"} {e(dlong(d))}</span></li>'
+                           for d, t, c in recent[:8])
         body = f"""
 <nav class="crumbs"><a href="{h('guides/')}">Guides</a><span>/</span><a href="{h('guides/' + p['family'] + '/')}">{e(fname)}</a><span>/</span><span>{e(p['name'])}</span></nav>
 <section class="pair-head"><p class="eyebrow">Guide · {e(fname)}</p><h1 class="h1">Does {e(p['name'])} work?</h1>
@@ -518,7 +526,8 @@ class Guides:
 <section class="split"><div class="card"><h2 class="h3">Where it helped most</h2><p class="small muted">Sharpe ratio gap against holding, stocks with 3+ years of history</p><ol class="g-list">{best}</ol></div>
 <div class="card"><h2 class="h3">Where it hurt most</h2><p class="small muted">Sharpe ratio gap against holding, stocks with 3+ years of history</p><ol class="g-list">{worst}</ol></div></section>
 
-<section class="card prose"><h2 class="h3">Current positions</h2><p>Verify your email for free to see the latest calls for {e(p['name'])}.</p>
+<section class="card prose"><h2 class="h3">Right now</h2><p>{e(p['name'])} holds {m['in_now']} of {len(self.univ)} names as of the {dlong(self.s.asof)} close.</p>
+{f'<p>Changed its call in the last two weeks:</p><ul class="g-recent">{rec_html}</ul>' if rec_html else '<p>No changes of call in the last two weeks.</p>'}
 <p><a href="{h('strategies/' + p['slug'] + '/')}">What it says on every stock</a></p></section>
 <p class="small muted">Backtest results since 2005 (or as long as each stock has traded), against holding the same stock over the same dates, after 0.05% per switch. Past results don't promise future ones. {DISCLAIMER}</p>
 """

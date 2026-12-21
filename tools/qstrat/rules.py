@@ -116,9 +116,32 @@ def _pill(L):
 
 
 def _example(site, pre, depth):
-    return """<section class="card ru-example"><p class="eyebrow">Fictional example</p>
-<h2 class="h3">How a threshold changes a rule</h2>
-<p>Suppose six out of ten plays hold a fictional stock. A rule that starts at 60% agreement can turn on. A rule that requires 70% needs one more play. Set a separate lower threshold for when to stop.</p></section>"""
+    """A worked example for the locked page: eight well-known names, the site's light and
+    the light under whichever ready-made rule differs most on them."""
+    h = lambda x: site.href(depth, x)
+    names = [next((t for t in TICKERS if t["sym"] == s), None) for s in EXAMPLE]
+    names = [t for t in names if t and (t["sym"], "buy-and-hold") in site.R]
+    if not names:
+        return ""
+    best = None
+    for key, label, desc, slugs in pre:
+        if key not in ("best", "protect", "trend"):
+            continue
+        for on in (0.6, 0.7):
+            ls = [custom_light(site, t, slugs, on, LIGHT_OFF) for t in names]
+            diff = sum(1 for t, L in zip(names, ls) if L["state"] != site.light(t)["state"])
+            mixed = len({L["state"] for L in ls}) > 1      # an example with both lights reads better
+            if best is None or (mixed, diff) > best[0]:
+                best = ((mixed, diff), label, on, slugs, ls)
+    (_, diff), label, on, slugs, ls = best
+    more = " and needs more of them to agree before a stock turns Start" if on > LIGHT_ON else ""
+    rows = "".join(f'<tr{" class=ru-diff" if L["state"] != site.light(t)["state"] else ""}><td><a href="{h("stocks/" + t["slug"] + "/")}"><b>{e(t["short"])}</b></a> '
+                   f'<span class="muted small">{e(t["name"])}</span></td><td>{light_badge(site.light(t))}</td><td>{_pill(L)}</td>'
+                   f'<td class="r nowrap">{L["k"]} of {L["n"]}</td></tr>' for t, L in zip(names, ls))
+    return f"""<section class="card ru-example"><p class="eyebrow">Example, from the {dlong(site.asof)} close</p>
+<h2 class="h3">"{e(label)}", Start at {round(on * 100)}%, Stop at {round(LIGHT_OFF * 100)}%</h2>
+<p class="small muted">The site's light counts all {len(TIMED)} plays. This rule counts {len(slugs)} of them{more}; it changes the light on {diff} of these {len(names)} names.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Stock</th><th>Site's light</th><th>Under this rule</th><th class="r">Plays in</th></tr></thead><tbody>{rows}</tbody></table></div></section>"""
 
 
 def rules_page(site, guides):

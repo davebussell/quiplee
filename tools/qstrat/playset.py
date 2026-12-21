@@ -120,9 +120,18 @@ def signal_section(site, h):
         return f' · <b class="{"up" if r["edge"] >= 0.03 else "down" if r["edge"] <= 0 else ""}">edge {ptx(r["edge"])}</b> over a year{part}'
     presets = "".join(f'<li><button type="button" class="chip-btn" data-ps-wset="{k}">{e(n)}</button> <span class="small muted">'
                       + e(", ".join(f"{fname[f]} {w}" for f, w in sorted(w.items(), key=lambda z: -z[1]))) + pedge(k) + '</span></li>' for k, n, w in PRESETS)
-    ex = ('<p><b>Fictional example.</b> Suppose a stock scores 70 for plays, 40 for distance from its high and 50 for trend. '
-          'At weights of 40%, 30% and 30%, the combined score is 55. Giving all the weight to plays would instead produce 70. '
-          'The inputs are the same. The weights explain the difference.</p>')
+    ex = ""
+    t = next((x for x in TICKERS if x["sym"] == "SHOP.TO"), None)
+    if t and (t["sym"], "buy-and-hold") in site.R:
+        s1, g1, p1 = score(site, t)
+        s2, g2, _ = score(site, t, {"plays": 100})
+        part = {x["k"]: x for x in p1}
+        pl, oh, tr = part.get("plays"), part.get("offhigh"), part.get("trend")
+        if s1 is not None and s2 is not None and pl and oh and tr and None not in (pl["p"], oh["p"], tr["p"]):
+            ex = (f'<p><b>An example.</b> On the {dlong(site.asof)} close, {pl["v"]} of the plays held {e(t["name"])} ({e(t["short"])}), which scores {pl["p"]}. '
+                  f'Off the high: {e(oh["v"])}, which scores {oh["p"]}. Trend: {e(tr["v"])}, which scores {tr["p"]}. '
+                  f'With the standard weights its score is {s1}: {SIG_WORD[g1]}. Put every weight on the plays and it scores {s2}: {SIG_WORD[g2]}. '
+                  f'Neither is right or wrong; the weights say what you think matters.</p>')
     return f"""<section class="card prose" id="your-signal"><p class="eyebrow">Your signal</p><h2 class="h2">Build your own Buy, Hold and Sell</h2>
 <p><b>Your signal</b> is Be The Puck's one call on a stock, and it's yours to set: weight any of {len(FACTORS)} factors, from the plays and analysts to P/E, growth, debt, trend and crash exposure. Each factor scores a stock from 0 to 100, higher meaning more in favour of buying. Your score is the weighted average of the factors you weight, and your lines turn it into a signal: <b>Buy</b> at {BUY} or more, <b>Sell</b> at {SELL} or less and <b>Hold</b> in between, unless you move them.</p>
 <p>Company numbers like P/E score by rank: a P/E lower than 80% of the {n_stocks()} stocks we cover scores 80. A loss-maker scores 0 on P/E. A stock with no number for a factor (a fund has no P/E) is scored on the rest, and gets no score if less than half your weight applies. The standard weights are {e(default_words())}: only factors with a tested record, and most of the weight on the price's own exit rules, so a stock that keeps falling loses its Buy. Put every weight on the plays and you get the old plays-only reading.</p>

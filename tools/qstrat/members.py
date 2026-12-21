@@ -64,17 +64,45 @@ def pw_details(next_path, uid):
             f'<button type="submit" class="btn">Sign in</button></div><p class="lock-msg small" data-login-msg hidden></p></form></details>')
 
 
+# The sign-in gate's words, in one place (Dec 21, 2026). Dave asked for "Prove you are not a robot
+# to view content"; the lead also says plainly that the code makes a free account and that the
+# site remembers what the reader opens, so nobody is signed up without knowing it.
+GATE_COPY = {
+    "title": "Prove you're not a robot to keep reading",
+    "lead": "Enter your email and we'll send you a 6-digit code. It's free: entering the code creates your Be The Puck account, "
+            "and the site remembers what you read, like any signed-in reader.",
+    "email_label": "Your email",
+    "send": "Email me a code",
+    "code_label": "The 6-digit code from the email",
+    "verify": "Verify and keep reading",
+    "again": "Send a new code",
+    "fine": "No password and no payment. We won't send you newsletters or alerts unless you turn them on in your account.",
+}
+
+
 def lock_card(site, depth, next_path, what="report"):
     h = lambda x: site.href(depth, x)
     perks = "".join(f"<li>{x}</li>" for x in (
         "The top-picks tracker, reviewed every Friday", "Every report and plain-English stock brief",
         "Portfolio limits checked against your own rules", "Play-by-play emails on the stocks you follow",
         f'Be The Puck\'s full data in Claude, ChatGPT and other AI tools (<a href="{h("developers/")}">how</a>)'))
+    c = GATE_COPY
     return f"""<section class="card lock-card" id="lock" aria-labelledby="lock-h">
-<div class="lock-top">{member_tag()}<h2 class="h2" id="lock-h">This {e(what)} is for members, and it’s free with a verified email</h2>
-<p class="muted">Sign in and confirm your email to open this page. No payment is required.</p></div>
+<div class="lock-top">{member_tag()}<h2 class="h2" id="lock-h">{e(c["title"])}</h2>
+<p class="muted">{e(c["lead"])}</p></div>
 <div class="lock-split">
-<div><a class="btn primary" data-research-login href="{h('me/')}">Sign in or create an account</a></div>
+<div><form class="lock-form" data-code-gate novalidate>
+<div data-cg-step="email"><label for="cg-email">{e(c["email_label"])}</label>
+<div class="lock-row"><input id="cg-email" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+<button type="submit" class="btn primary">{e(c["send"])}</button></div></div>
+<div data-cg-step="code" hidden><label for="cg-code">{e(c["code_label"])}</label>
+<div class="lock-row"><input id="cg-code" type="text" name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456">
+<button type="submit" class="btn primary">{e(c["verify"])}</button></div>
+<p class="small"><button type="button" class="linkish" data-cg-again>{e(c["again"])}</button></p></div>
+<p class="small" role="status" aria-live="polite" data-cg-msg hidden></p>
+<p class="small muted">{e(c["fine"])}</p>
+</form>
+<p class="small muted">Have a password? <a data-research-login href="{h('me/')}">Sign in on your account page</a>.</p></div>
 <div class="lock-join"><p class="eyebrow">Members get</p><ul class="check-list">{perks}</ul>
 <p class="small muted">The screener, the Theory tester, your signal and its flip emails are free for good. <a href="{h('members/')}">What's included</a></p>
 {pw_details(next_path, "lock-pw")}</div>
@@ -82,18 +110,90 @@ def lock_card(site, depth, next_path, what="report"):
 </section>"""
 
 
-def locked_page(site, path, title, desc, head_html, what="report", active=None, crumbs=""):
-    """The locked version of `path`: its header plus the sign-in card. Rendered at
-    the real path's depth (it is served at the real URL) and stored under locked/."""
+PERMITTED_USE = (
+    "A free account permits personal use of the site's protected live analysis. "
+    "Except where permitted by applicable law or by a separate agreement, you need "
+    "prior written permission for automated access (including AI agents, scripts and bulk "
+    "scraping), reproduction, redistribution, resale or use for training AI. "
+    "Third-party data providers retain their rights. This notice does not change "
+    "existing paid subscriber or API rights."
+)
+
+LOCK_MARK = "<!--bp-lock-->"
+
+
+def preview_part(body_html, share=0.7):
+    """The first `share` of an HTML fragment's top-level blocks, by visible text.
+    Used for locked pages, so a signed-out reader (and a search engine) still gets most
+    of a page: Dave, Dec 21, 2026: at most 30% of a page's valued content behind the gate."""
+    from html.parser import HTMLParser
+    VOID = {"br", "img", "hr", "input", "meta", "link", "source", "wbr", "col", "area", "base", "embed", "param", "track"}
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.depth, self.cuts, self.text, self.chars = 0, [], 0, []
+
+        def handle_starttag(self, tag, attrs):
+            if tag not in VOID:
+                self.depth += 1
+
+        def handle_endtag(self, tag):
+            if tag in VOID:
+                return
+            self.depth = max(0, self.depth - 1)
+            if self.depth == 0:
+                self.cuts.append((self.offset_now(), self.text))
+
+        def handle_data(self, d):
+            self.text += len(d.strip())
+
+        def offset_now(self):
+            line, col = self.getpos()
+            return self.line_starts[line - 1] + col
+
+    parser = P()
+    starts, pos = [0], 0
+    for ln in body_html.split("\n"):
+        pos += len(ln) + 1
+        starts.append(pos)
+    parser.line_starts = starts
+    try:
+        parser.feed(body_html)
+        parser.close()
+    except Exception:
+        return body_html[: int(len(body_html) * share)].rsplit("</p>", 1)[0] + "</p>"
+    total = parser.text or 1
+    keep = 0
+    for off, txt in parser.cuts:
+        end = body_html.find(">", off) + 1
+        if txt / total > share:
+            break
+        keep = end
+    return body_html[:keep] if keep else ""
+
+
+def locked_page(site, path, title, desc, head_html, what="report", active=None, crumbs="", preview_html=None, charts=False):
+    """The locked version of `path`, served at the real URL to signed-out readers.
+    By default its header plus the sign-in card. With preview_html, that HTML instead
+    (most of the page), with the sign-in card where it holds LOCK_MARK or at its end.
+    Rendered at the real path's depth and stored under locked/."""
     depth = path.count("/")
+    card = lock_card(site, depth, path, what)
+    if preview_html is None:
+        inner = head_html + "\n" + card
+    elif LOCK_MARK in preview_html:
+        inner = preview_html.replace(LOCK_MARK, card, 1)
+    else:
+        inner = preview_html + "\n" + card
     body = f"""{crumbs}
 <article class="article is-locked">
-{head_html}
-{lock_card(site, depth, path, what)}
+{inner}
 <p class="note-line">This analysis does not constitute trading advice. Please meet with an advisor or independently review sources before making any decision. Be The Puck reports what published rules and public data say; it doesn't know your goals, taxes or timeline.</p>
 </article>"""
     # the base keeps relative links right if the locked copy is ever opened at /locked/<path>
-    page = site.shell(path, title, desc, body, active=active, scripts=("assets/members.js",), link=False)
+    extra = {"charts": True} if charts else {}
+    page = site.shell(path, title, desc, body, active=active, scripts=("assets/members.js",), link=False, **extra)
     if not site.preview:
         page = page.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="/{e(path)}">', 1)
     site.add("locked/" + path, page)

@@ -34,7 +34,7 @@ import pandas as pd
 
 from . import stockview as sv
 from .content import TIMED
-from .members import locked_page, member_tag
+from .members import LOCK_MARK, locked_page, member_tag
 from .render import money, pct, dir_cls, count_in, next_move, chart_block, key_line, dlong, dshort, sig, _days
 
 e = html.escape
@@ -342,8 +342,8 @@ def picks_page(site, state, info):
     head = f"""<header class="pair-head"><p class="eyebrow">Members · Top picks</p><h1 class="h1">Top picks tracker</h1>
 <p class="lede">Five stocks picked by rule from the strongest setups and tracked from the close they go in. Reviewed after every Friday close; a pick stays while it ranks in the top {HOLD_RANK}.</p></header>"""
     desc = "Five stocks picked by rule from Be The Puck's strongest setups, tracked against the S&P 500 from the close they go in. For Be The Puck Members."
-    locked_page(site, path, "Top picks tracker", desc, head, what="tracker",
-                crumbs=f'<nav class="crumbs"><a href="{h("stocks/")}">Stocks</a><span>/</span><span>Top picks</span></nav>')
+    crumbs = f'<nav class="crumbs"><a href="{h("stocks/")}">Stocks</a><span>/</span><span>Top picks</span></nav>'
+    locked_page(site, path, "Top picks tracker", desc, head, what="tracker", crumbs=crumbs)
 
     if state is None:
         body = (f'<nav class="crumbs"><a href="{h("stocks/")}">Stocks</a><span>/</span><span>Top picks</span></nav>{head}'
@@ -469,4 +469,9 @@ def picks_page(site, state, info):
 <li><b>Prices.</b> In and out at the review day's close. No fees, taxes, dividends or slippage.</li>
 </ol><p class="small muted">A hypothetical model run by fixed rules, not a record of real trades. This analysis does not constitute trading advice. Please meet with an advisor or independently review sources before making any decision. Be The Puck takes no positions in the names it covers.</p></div>
 </section>"""
+    # Signed out: the whole tracker but the five current picks (Dave, Dec 21: gate at most 30%)
+    import re as _re
+    pub = _re.sub(r'<section aria-labelledby="open-h">.*?</section>', LOCK_MARK, body, count=1, flags=_re.S)
+    pub = _re.sub(r'<div class="pk-bar">.*?</div>\n', '', pub, count=1, flags=_re.S)
+    locked_page(site, path, "Top picks tracker", desc, head, what="tracker", preview_html=pub, charts=True)
     site.add(path, site.shell(path, "Top picks tracker", desc, body, active="stocks/", charts=True, scripts=("assets/members.js",)))

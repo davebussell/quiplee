@@ -674,11 +674,7 @@
 
   // ------------------------------------------------------------ start
   if (location.protocol === 'file:') return;
-  var needsSession = /^\/(?:me|articles|guides)\//.test(location.pathname);
-  var chooseURL = needsSession && window.BPAuth ? window.BPAuth.me().then(function (a) {
-    return a && a.email_ok ? DATA_URL : DATA_URL.replace('playset.json', 'chooser.json');
-  }) : Promise.resolve(DATA_URL);
-  chooseURL.then(function (url) { return fetch(url); }).then(function (r) { return r.json(); }).then(function (d) {
+  fetch(DATA_URL).then(function (r) { return r.json(); }).then(function (d) {
     D = d;
     D.plays.forEach(function (p, i) { IDX[p.s] = i; });
     D.fams.forEach(function (f, i) { FAMI[f[0]] = i; });

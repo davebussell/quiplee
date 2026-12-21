@@ -67,4 +67,41 @@
     }).render('#pp-buttons');
   };
   document.head.appendChild(s);
+
+  // The email-code gate: email -> 6-digit code -> signed in, then reload to open the page.
+  [].forEach.call(document.querySelectorAll('[data-code-gate]'), function (form) {
+    var stepE = form.querySelector('[data-cg-step=email]'), stepC = form.querySelector('[data-cg-step=code]');
+    var msg = form.querySelector('[data-cg-msg]'), email = form.querySelector('#cg-email'), code = form.querySelector('#cg-code');
+    var busy = false;
+    function say(t, bad) { msg.textContent = t; msg.hidden = !t; msg.classList.toggle('err', !!bad); }
+    function post(route, body) {
+      return fetch('/api/account/' + route, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._ok = r.ok; return j; }); });
+    }
+    function send() {
+      var v = (email.value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { say("That email address doesn't look right.", true); email.focus(); return; }
+      busy = true; say('Sending your code...');
+      post('code', { email: v }).then(function (j) {
+        busy = false;
+        if (!j._ok || !j.ok) { say(j.error || 'The code could not be sent. Try again in a minute.', true); return; }
+        stepE.hidden = true; stepC.hidden = false; code.value = ''; code.focus();
+        say('We sent a code to ' + v + '. It can take a minute, and it may land in spam.');
+      }).catch(function () { busy = false; say('The code could not be sent. Check your connection and try again.', true); });
+    }
+    function verify() {
+      var c = (code.value || '').replace(/\D/g, '');
+      if (c.length !== 6) { say('Enter the 6-digit code from the email.', true); code.focus(); return; }
+      busy = true; say('Checking...');
+      post('code-verify', { email: email.value.trim(), code: c }).then(function (j) {
+        busy = false;
+        if (!j._ok || !j.ok) { say(j.error || "That code isn't right.", true); return; }
+        say("You're in. Opening the page...");
+        location.reload();
+      }).catch(function () { busy = false; say('That did not go through. Check your connection and try again.', true); });
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); if (busy) return; if (stepC.hidden) send(); else verify(); });
+    var again = form.querySelector('[data-cg-again]');
+    if (again) again.addEventListener('click', function () { stepC.hidden = true; stepE.hidden = false; say(''); email.focus(); });
+  });
 })();

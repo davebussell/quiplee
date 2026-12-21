@@ -1,4 +1,4 @@
-// Verified research on the same canonical URLs. Public pages are generated separately.
+// Member pages on the same canonical URLs. Signed-out readers get the locked version (most of the page).
 // The legacy paid and owner cookies remain valid, but a free account always needs
 // a current, server-verified session. Nothing in this path creates a subscription.
 const enc = new TextEncoder();
@@ -114,9 +114,10 @@ export default async (req, context) => {
 };
 
 export const config = {
-  path: ["/", "/index.html", "/stocks", "/stocks/*", "/strategies", "/strategies/*",
-    "/markets", "/markets/*", "/earnings", "/earnings/*", "/watchlist", "/watchlist/*",
-    "/theory", "/theory/*", "/data/*", "/picks", "/picks/*", "/articles/*", "/rules", "/rules/*"],
+  // Dec 21, 2026 (Dave): every main page stays open, with at most 30% of a page's valued content gated.
+  // Gated: the top-picks tracker (its five current picks), Your rules (a tool) and the member reports,
+  // whose locked versions keep about 70% of the page (tools/qstrat/members.py preview_part).
+  path: ["/picks", "/picks/*", "/articles/*", "/rules", "/rules/*"],
   // the hub, the free pieces on risk and selling (tools/qstrat/riskpieces.py FREE), before-you-automate (automate.py FREE)
   // what-has-an-edge (edgepiece.py), the two sell-off pieces (selloff.py PATHS) and the Dec 7 pieces (dec2026.py FREE)
   excludedPath: ["/articles/", "/articles/index.html",

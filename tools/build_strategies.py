@@ -420,8 +420,6 @@ def main():
         site.out = out
         site.on_page = lambda path, html: note_banned(path + "index.html", html)
         pages = site.build()
-        from qstrat.public_research import build_previews
-        build_previews(site)
         print(f"rendered and wrote {len(pages)} pages in {time.time() - t1:.0f}s", flush=True)
         return site, pages
     site, pages = stage("render", 4, render)
