@@ -174,6 +174,14 @@ headline, a retired page that doesn't forward, or data older than four days.
 `.github/workflows/smoke.yml` runs it against the live site after every deploy and daily,
 so GitHub emails Dave when something breaks.
 
+## Names whose prices end
+
+When a covered stock is bought out or delisted, the price feed keeps only its last row. `engine.RETIRED` collects those names and
+`write_retired` (tools/build_strategies.py) leaves a short noindex page ("No longer covered", with the last price date) at
+`/stocks/<slug>/` and `/articles/stocks/<slug>/`; play addresses land on it too. Nothing to do by hand. Since 2026-12-25 (Dave by voice:
+fix the missing pages people land on), commit `6ea6c35`, deploy `6b2eb6ce2dee4d5b6d985bfe`: WBD, JWEL, LB, ATH, HWX, NG, TXG.
+Names left out on purpose are not in `TICKERS`, so they never get a page.
+
 ## Data quality
 
 `tools/qstrat/quality.py` checks fundamentals before they're published (P/E over 1,000,
