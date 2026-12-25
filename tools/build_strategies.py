@@ -213,6 +213,23 @@ def write_404(site, out):
         f.write(html)
 
 
+def write_retired(site, out):
+    """A short page at the old addresses of a name whose prices ended (engine.RETIRED): its stock page and its brief.
+    The brief also gets a copy under locked/, which is what the member gate serves to signed-out readers."""
+    for t, last in engine.RETIRED:
+        for path in (f"stocks/{t['slug']}/", f"articles/stocks/{t['slug']}/"):
+            html = site.retired_html(path, t, last)
+            note_banned(path + "index.html", html)
+            for folder in (path, "locked/" + path) if path.startswith("articles/") else (path,):
+                fp = os.path.join(out, folder, "index.html")
+                if os.path.exists(fp):
+                    continue
+                os.makedirs(os.path.dirname(fp), exist_ok=True)
+                with open(fp, "w", encoding="utf-8") as f:
+                    f.write(html)
+    print(f"retired names: {', '.join(t['sym'] for t, _ in engine.RETIRED) or 'none'}", flush=True)
+
+
 def pages_without_disclaimer(out):
     """Every page a reader can open must carry the disclaimer (Dave's rule; render.DISCLAIMER).
     Returns the pages that don't. Files with no <body> (fragments, verification files) don't count."""
@@ -440,6 +457,7 @@ def main():
             f.write(sm)
         print("glossary-linked:", ", ".join(link_static_pages(out)), flush=True)
         write_404(site, out)
+        write_retired(site, out)
     stage("finish", 7, finish)
 
     def disclaimer_check():

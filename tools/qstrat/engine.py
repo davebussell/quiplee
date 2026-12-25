@@ -83,6 +83,9 @@ def _drop_partial(d, crypto, now):
     return d
 
 
+RETIRED = []     # covered names whose price history ended (bought out, delisted): (ticker, last close date); see write_retired
+
+
 def load_all(now=None, base=PRICE_DIR):
     """Prices for every ticker that has enough history. Tickers without a usable
     price file (e.g. a reader request whose download failed) are dropped from the
@@ -90,6 +93,7 @@ def load_all(now=None, base=PRICE_DIR):
     now = now or dt.datetime.now(ET)
     irx = _read("^IRX", base)["close"] / 100.0
     prices, keep = {}, []
+    RETIRED.clear()
     for t in TICKERS:
         try:
             d = _drop_partial(_read(t["sym"], base), t["crypto"], now)
@@ -105,6 +109,10 @@ def load_all(now=None, base=PRICE_DIR):
             print(f"price check {t['sym']}: left out of every graded record ({why})")
         if len(d) < 60:
             print(f"skipping {t['sym']}: only {len(d)} sessions of history")
+            # The feed keeps a closed name's last row only. More rows means it just listed; the gap is measured against the
+            # feed's own latest day, so a stalled feed closes nothing.
+            if 0 < len(d) <= 5 and not t.get("requested") and (irx.index[-1] - d.index[-1]).days > 7:
+                RETIRED.append((t, d.index[-1].date()))
             continue
         prices[t["sym"]] = d
         keep.append(t)

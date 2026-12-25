@@ -740,6 +740,21 @@ class Site:
         # <base> has to come before every relative URL in the head, or the stylesheet loads from the wrong folder
         return page.replace(f'<link rel="canonical" href="{BASE}">\n', "").replace("<head>\n", '<head>\n<base href="/">\n', 1)
 
+    def retired_html(self, path, t, last):
+        """The page left at a covered name's old address once its prices end, so a saved link or a link from
+        another site says what happened instead of "page not found". Kept out of search and the sitemap."""
+        h = lambda x: self.href(path.count("/"), x)
+        body = f"""
+<section class="pair-head"><p class="eyebrow">No longer covered</p><h1 class="h1">{e(t["name"])} ({e(t["short"])})</h1>
+<p class="lede">The last price we have for {e(t["short"])} is from {dlong(last)}. Without new prices there is no signal to work out, so its page and its plays have been taken down.</p></section>
+<section class="card prose"><ul>
+<li><a href="{h('stocks/')}"><b>All stocks</b></a> <span class="muted">Your signal on the {len(universe())} stocks and funds covered today</span></li>
+<li><a href="{h('strategies/')}"><b>Plays</b></a> <span class="muted">Every published play and how often it has been right</span></li>
+<li><a href="{h('watchlist/')}"><b>Watchlist</b></a> <span class="muted">The stocks you follow, in one list</span></li>
+</ul></section>"""
+        return self.shell(path, f"{t['name']} ({t['short']}) is no longer covered", f"Prices for {t['name']} ended on {dlong(last)}, so Be The Puck no longer covers it.",
+                          body, active="stocks/", link=False, extra_head='<meta name="robots" content="noindex">\n')
+
     # ----- aggregates -----
     def strat_summary(self, s):
         if s["slug"] in self._sum:
