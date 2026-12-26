@@ -6,7 +6,7 @@
  "currency": "CAD",
  "currentRatio": null,
  "debtToEquity": null,
- "dividendYield": 3.37,
+ "dividendYield": 3.35,
  "earningsGrowth": 0.094,
  "ebit": null,
  "ebitda": null,
@@ -14,7 +14,7 @@
  "equity": 64129000000.0,
  "equity_date": "2025-10-31",
  "exchange": "TOR",
- "fetched": "2026-12-25",
+ "fetched": "2026-12-26",
  "fiftyTwoWeekHigh": 172.87,
  "fiftyTwoWeekLow": 124.33,
  "financialCurrency": "CAD",
@@ -56,8 +56,8 @@
  "totalDebt": 301846986752,
  "totalRevenue": 30592999424,
  "total_debt_bs": 227761000000.0,
- "trailingEps": 10.63,
- "trailingPE": 14.269049,
+ "trailingEps": 10.48,
+ "trailingPE": 14.473283,
  "trailingPegRatio": null,
  "website": "https://www.cibc.com"
 }

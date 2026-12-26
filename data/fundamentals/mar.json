@@ -6,7 +6,7 @@
  "currency": "USD",
  "currentRatio": 0.525,
  "debtToEquity": null,
- "dividendYield": 0.73,
+ "dividendYield": 0.72,
  "earningsGrowth": 0.139,
  "ebit": 4203000000.0,
  "ebitda": 4940000256,
@@ -14,7 +14,7 @@
  "equity": -3771000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-25",
+ "fetched": "2026-12-26",
  "fiftyTwoWeekHigh": 435.5,
  "fiftyTwoWeekLow": 308.31,
  "financialCurrency": "USD",
@@ -56,8 +56,8 @@
  "totalDebt": 17678000128,
  "totalRevenue": 7581000192,
  "total_debt_bs": 17083000000.0,
- "trailingEps": 10.03,
- "trailingPE": 40.22433,
+ "trailingEps": 9.78,
+ "trailingPE": 41.25256,
  "trailingPegRatio": null,
  "website": "https://www.marriott.com"
 }
