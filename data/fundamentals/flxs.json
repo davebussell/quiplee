@@ -14,7 +14,7 @@
  "equity": 133495000.0,
  "equity_date": "2026-06-30",
  "exchange": "NMS",
- "fetched": "2026-12-26",
+ "fetched": "2026-12-27",
  "fiftyTwoWeekHigh": 90.65,
  "fiftyTwoWeekLow": 38.22,
  "financialCurrency": "USD",
@@ -48,7 +48,7 @@
  "sector": "Consumer Cyclical",
  "sharesOutstanding": 4161973,
  "shortName": "Flexsteel Industries, Inc.",
- "shortPercentOfFloat": 0.0586,
+ "shortPercentOfFloat": 0.0627,
  "targetHighPrice": 88.0,
  "targetLowPrice": 86.0,
  "targetMeanPrice": 87.0,
@@ -56,8 +56,8 @@
  "totalDebt": 49843000,
  "totalRevenue": 462704992,
  "total_debt_bs": 51896000.0,
- "trailingEps": 6.0,
- "trailingPE": 9.673333,
+ "trailingEps": 5.87,
+ "trailingPE": 9.887565,
  "trailingPegRatio": null,
  "website": "https://www.flexsteel.com"
 }

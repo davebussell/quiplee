@@ -14,7 +14,7 @@
  "equity": 29857000000.0,
  "equity_date": "2025-12-31",
  "exchange": "TOR",
- "fetched": "2026-12-26",
+ "fetched": "2026-12-27",
  "fiftyTwoWeekHigh": 96.27,
  "fiftyTwoWeekLow": 59.54,
  "financialCurrency": "CAD",
@@ -41,7 +41,7 @@
  "quickRatio": 21.136,
  "quoteType": "EQUITY",
  "recommendationKey": "buy",
- "recommendationMean": 2.23077,
+ "recommendationMean": 2.30769,
  "returnOnAssets": 0.0065499996,
  "returnOnEquity": 0.14362,
  "revenueGrowth": 0.06,
@@ -56,8 +56,8 @@
  "totalDebt": 9852999680,
  "totalRevenue": 36912001024,
  "total_debt_bs": 13415000000.0,
- "trailingEps": 4.86,
- "trailingPE": 19.440329,
+ "trailingEps": 4.87,
+ "trailingPE": 19.400412,
  "trailingPegRatio": null,
  "website": "https://www.greatwestlifeco.com"
 }

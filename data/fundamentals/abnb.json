@@ -14,7 +14,7 @@
  "equity": 8199000000.0,
  "equity_date": "2025-12-31",
  "exchange": "NMS",
- "fetched": "2026-12-26",
+ "fetched": "2026-12-27",
  "fiftyTwoWeekHigh": 197.87,
  "fiftyTwoWeekLow": 115.53,
  "financialCurrency": "USD",
@@ -48,7 +48,7 @@
  "sector": "Consumer Cyclical",
  "sharesOutstanding": 424579862,
  "shortName": "Airbnb, Inc.",
- "shortPercentOfFloat": 0.0324,
+ "shortPercentOfFloat": 0.032,
  "targetHighPrice": 245.0,
  "targetLowPrice": 164.0,
  "targetMeanPrice": 208.2545,
@@ -56,8 +56,8 @@
  "totalDebt": 2515000064,
  "totalRevenue": 13932999680,
  "total_debt_bs": 2067000000.0,
- "trailingEps": 5.33,
- "trailingPE": 34.637897,
+ "trailingEps": 5.31,
+ "trailingPE": 34.76836,
  "trailingPegRatio": null,
  "website": "https://www.airbnb.com"
 }
