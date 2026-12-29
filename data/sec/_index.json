@@ -116,6 +116,10 @@
 718940,
 "BCE INC"
 ],
+"BEP-UN.TO": [
+2154631,
+"Brookfield Renewable Partners Inc."
+],
 "BIP-UN.TO": [
 2155396,
 "Brookfield Infrastructure Partners Inc."
@@ -861,7 +865,7 @@
 "XCEL ENERGY INC"
 ]
 },
-"map_date": "2026-12-21",
+"map_date": "2026-12-29",
 "no_cik": [
 "AAV.TO",
 "ABRA.TO",
@@ -1005,5 +1009,5 @@
 "X.TO",
 "XOM"
 ],
-"run": "2026-12-28T20:55Z"
+"run": "2026-12-29T04:07Z"
 }
