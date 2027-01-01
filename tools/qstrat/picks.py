@@ -247,13 +247,16 @@ def _at(ser, day):
 
 
 def growth(site, p, upto=None):
-    """Price growth factor of a pick from its entry close to its exit close (or `upto`, or the latest close)."""
+    """Price growth factor of a pick from its entry close to `upto`, else its exit close, else the latest close.
+    `upto` comes first: the daily curve asks for a pick's value on a day before it left."""
     ser = _close(site, p["sym"])
     a = _at(ser, p["entry"])
-    end = p["exit"] or upto
+    end = upto or p["exit"]
     b = _at(ser, end) if end else (float(ser.iloc[-1]) if ser is not None and len(ser) else None)
     if a and b:
         return b / a
+    if upto and p["exit"] and pd.Timestamp(upto) < pd.Timestamp(p["exit"]):
+        return 1.0                  # no prices left for this name: flat until the day it left
     if p["exit"] and p["px_out"] and p["px_in"]:
         return p["px_out"] / p["px_in"]
     return 1.0

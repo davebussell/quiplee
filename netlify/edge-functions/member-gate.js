@@ -119,7 +119,8 @@ export const config = {
   // whose locked versions keep about 70% of the page (tools/qstrat/members.py preview_part).
   path: ["/picks", "/picks/*", "/articles/*", "/rules", "/rules/*"],
   // the hub, the free pieces on risk and selling (tools/qstrat/riskpieces.py FREE), before-you-automate (automate.py FREE)
-  // what-has-an-edge (edgepiece.py), the two sell-off pieces (selloff.py PATHS) and the Dec 7 pieces (dec2026.py FREE)
+  // what-has-an-edge (edgepiece.py), the two sell-off pieces (selloff.py PATHS), the Dec 7 pieces (dec2026.py FREE)
+  // and 2026-in-review (review2026.py FREE)
   excludedPath: ["/articles/", "/articles/index.html",
     "/articles/why-your-signal-changed", "/articles/why-your-signal-changed/", "/articles/why-your-signal-changed/index.html",
     "/articles/when-to-sell", "/articles/when-to-sell/", "/articles/when-to-sell/index.html",
@@ -133,5 +134,6 @@ export const config = {
     "/articles/correction-to-coin-flip", "/articles/correction-to-coin-flip/", "/articles/correction-to-coin-flip/index.html",
     "/articles/trading-the-holidays", "/articles/trading-the-holidays/", "/articles/trading-the-holidays/index.html",
     "/articles/choosing-stocks-when-ai-gets-cheaper", "/articles/choosing-stocks-when-ai-gets-cheaper/", "/articles/choosing-stocks-when-ai-gets-cheaper/index.html",
+    "/articles/2026-in-review", "/articles/2026-in-review/", "/articles/2026-in-review/index.html",
     "/articles/the-23-hour-market", "/articles/the-23-hour-market/", "/articles/the-23-hour-market/index.html"],
 };
